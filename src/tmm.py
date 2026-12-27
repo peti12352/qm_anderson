@@ -118,7 +118,15 @@ def make_tmm_fns(
     E: float = 0.0,
     t: float = 1.0,
     qr_method: str = "auto",
+    qr_interval: int = 1,
+    burn_in: int = 0,
 ):
+    if qr_interval < 1:
+        raise ValueError("qr_interval must be positive")
+    if burn_in < 0:
+        raise ValueError("burn_in must be nonnegative")
+    if burn_in % qr_interval != 0:
+        raise ValueError("burn_in must be a multiple of qr_interval")
     """
     Factory: create JIT-compiled TMM functions for given (M, lattice, E, t).
 
@@ -193,28 +201,82 @@ def make_tmm_fns(
         Q0         = jnp.eye(dim, dtype=_mat_dtype)
         log_norms0 = jnp.zeros(dim, dtype=jnp.float64)
 
-        def body(n, carry):
-            Q, log_norms = carry
-
-            # Per-slice keys derived via fold_in - no (L,N) pre-allocation.
-            k_dis      = jax.random.fold_in(key_dis, n)
-            k_dil      = jax.random.fold_in(key_dil, n)
-            dis_slice  = jax.random.uniform(k_dis, (N,), minval=-W / 2.0, maxval=W / 2.0)
+        def transfer_at(n):
+            k_dis = jax.random.fold_in(key_dis, n)
+            k_dil = jax.random.fold_in(key_dil, n)
+            dis_slice = jax.random.uniform(k_dis, (N,), minval=-W / 2.0, maxval=W / 2.0)
             mask_slice = jax.random.uniform(k_dil, (N,)) < p
+            return build_T(dis_slice, mask_slice)
 
-            T  = build_T(dis_slice, mask_slice)   # (2N,2N) float64 or complex128
-            QT = T @ Q
+        def advance(n, Q):
+            Q, diag_r = _orthogonalize(transfer_at(n) @ Q)
+            return Q, diag_r
 
-            Q, diag_r = _orthogonalize(QT)
+        if qr_interval == 1:
+            # fori_loop compiles as a plain while-loop; L is dynamic (not static),
+            # so one kernel covers all bar lengths - no recompilation when L changes.
+            def production(n, carry):
+                Q, log_norms = carry
+                Q, diag_r = advance(n, Q)
+                return Q, log_norms + jnp.log(diag_r)
 
-            log_norms = log_norms + jnp.log(diag_r)
-            return (Q, log_norms)
+            if burn_in == 0:
+                _, log_norms = jax.lax.fori_loop(0, L, production, (Q0, log_norms0))
+            else:
+                def warmup(n, Q):
+                    Q, _ = advance(n, Q)
+                    return Q
 
-        # fori_loop compiles as a plain while-loop; L is dynamic (not static),
-        # so one kernel covers all bar lengths - no recompilation when L changes.
-        _, log_norms = jax.lax.fori_loop(0, L, body, (Q0, log_norms0))
+                Q_warm = jax.lax.fori_loop(0, burn_in, warmup, Q0)
+                _, log_norms = jax.lax.fori_loop(
+                    burn_in, L, production, (Q_warm, log_norms0)
+                )
+        else:
+            # Experimental exact-arithmetic optimization: multiply qr_interval
+            # transfer matrices before QR.  With qr_interval=2 and the 1e6 t
+            # vacancy energy the intermediate product remains within float64
+            # range.  Larger intervals are numerically unsafe and must not be
+            # used without independent validation.
+            n_blocks = L // qr_interval
+            warm_blocks = burn_in // qr_interval
 
-        gamma = log_norms / L
+            def body_block(block, carry, record):
+                Q, log_norms = carry
+                product = Q
+                for offset in range(qr_interval):
+                    product = transfer_at(block * qr_interval + offset) @ product
+                Q, diag_r = _orthogonalize(product)
+                if record:
+                    log_norms = log_norms + jnp.log(diag_r)
+                return Q, log_norms
+
+            Q_warm, _ = jax.lax.fori_loop(
+                0, warm_blocks,
+                lambda block, carry: body_block(block, carry, False),
+                (Q0, log_norms0),
+            )
+            Q, log_norms = jax.lax.fori_loop(
+                warm_blocks, n_blocks,
+                lambda block, carry: body_block(block, carry, True),
+                (Q_warm, log_norms0),
+            )
+            remainder = L % qr_interval
+
+            def finish_remainder(_):
+                product = Q
+
+                def body_remainder(offset, product):
+                    return transfer_at(n_blocks * qr_interval + offset) @ product
+
+                product = jax.lax.fori_loop(0, remainder, body_remainder, product)
+                _, diag_r = _orthogonalize(product)
+                return log_norms + jnp.log(diag_r)
+
+            log_norms = jax.lax.cond(
+                remainder > 0, finish_remainder, lambda _: log_norms, operand=None
+            )
+
+        gamma = log_norms / (L - burn_in)
         return jnp.sort(gamma)[::-1]
 
     # L is no longer static: fori_loop accepts a dynamic upper bound.

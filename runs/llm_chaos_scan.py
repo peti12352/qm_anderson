@@ -54,6 +54,7 @@ def _config_hash(args: argparse.Namespace, M: int, x_index: int) -> str:
         "E": args.E, "L": args.L, "W": args.W, "p": args.p,
         "n_real": args.n_real, "batch_size": args.batch_size,
         "seed": args.seed, "qr_method": args.qr_method, "t": 1.0,
+        "qr_interval": args.qr_interval, "burn_in": args.burn_in,
         "grid": _grid(args),
     }
     digest.update(json.dumps(payload, sort_keys=True).encode())
@@ -114,6 +115,8 @@ def main() -> None:
     parser.add_argument("--batch-size", type=int, default=100)
     parser.add_argument("--seed", type=int, default=20261227)
     parser.add_argument("--qr-method", choices=["auto", "classical", "mgs", "householder"], default="auto")
+    parser.add_argument("--qr-interval", type=int, default=1)
+    parser.add_argument("--burn-in", type=int, default=0)
     parser.add_argument("--values", default=None, help="comma-separated p or W grid")
     parser.add_argument("--minimum", type=float, default=None)
     parser.add_argument("--maximum", type=float, default=None)
@@ -134,6 +137,10 @@ def main() -> None:
         raise ValueError("batch-size must be between 1 and n-real")
     if args.L < 1 or args.n_real < 1:
         raise ValueError("L and n-real must be positive")
+    if args.burn_in >= args.L:
+        raise ValueError("burn-in must be smaller than L")
+    if args.burn_in % args.qr_interval != 0:
+        raise ValueError("burn-in must be a multiple of qr-interval")
 
     plan = []
     for M in widths:
@@ -157,7 +164,8 @@ def main() -> None:
         "lattice": args.lattice, "mode": args.mode, "M_list": widths,
         "x_values": values, "E": args.E, "L": args.L, "n_real": args.n_real,
         "batch_size": args.batch_size, "seed": args.seed,
-        "qr_method": args.qr_method, "output": str(args.output),
+        "qr_method": args.qr_method, "qr_interval": args.qr_interval,
+        "burn_in": args.burn_in, "output": str(args.output),
         "completed": [],
     }
     _write_manifest(manifest_path, manifest)
@@ -166,7 +174,10 @@ def main() -> None:
     active_widths = sorted({M for M, _, _ in plan})
     run_t0 = time.time()
     for M in active_widths:
-        _, batched = make_tmm_fns(M, args.lattice, E=args.E, qr_method=args.qr_method)
+        _, batched = make_tmm_fns(
+            M, args.lattice, E=args.E, qr_method=args.qr_method,
+            qr_interval=args.qr_interval, burn_in=args.burn_in,
+        )
         base_key = jax.random.PRNGKey(args.seed)
 
         # Compile once at the production batch size; discard the warmup result.
@@ -230,6 +241,7 @@ def main() -> None:
         "lattice": args.lattice, "E": args.E, "t": 1.0, "L": args.L,
         "n_real": args.n_real, "run_type": args.mode, "seed": args.seed,
         "batch_size": args.batch_size, "qr_method": args.qr_method,
+        "qr_interval": args.qr_interval, "burn_in": args.burn_in,
         "code_commit": manifest["code_commit"], "host": manifest["host"],
         "config_hash": _config_hash(args, complete_M[0], 0),
         "started_utc": manifest["started_utc"], "finished_utc": manifest["finished_utc"],

@@ -1,12 +1,14 @@
 #!/bin/bash
-# Run M=16 for SC Dilution
-# Expected runtime: ~26 hours on HPC (RTX 5090 equivalent or strong CPU cluster depending on backend)
-# This script should be pushed to the HPC and executed there (e.g., via slurm or nohup).
-
-echo "Starting M=16 SC Dilution Run..."
-echo "This will take approximately 26 hours to complete."
-
-# Run the updated sc_dilution.py which now has M_LIST=[8, 10, 12, 16]
-pixi run python runs/sc_dilution.py
-
-echo "Run complete! You can now pull the data back locally."
+# SC large-width dilution run at the published validation energy.
+# Set M, L, and N after the length-convergence gate; defaults are conservative.
+set -euo pipefail
+PY="${PY:-LLM_chaos}"
+M="${M:-16}"
+L="${L:-20000}"
+N="${N:-500}"
+exec "$PY" runs/llm_chaos_scan.py \
+  --lattice sc --mode dilution --M "$M" --E 3.1 \
+  --L "$L" --n-real "$N" --batch-size 100 \
+  --minimum 0.48 --maximum 0.54 --n-values 13 \
+  --output "data/sc_dilution_E3p1_M${M}.h5" \
+  --checkpoint-dir "data/checkpoints/sc_dilution_E3p1_M${M}"

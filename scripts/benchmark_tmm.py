@@ -34,15 +34,19 @@ def main() -> None:
     parser.add_argument("--repeats", type=int, default=3)
     parser.add_argument("--seed", type=int, default=20261227)
     parser.add_argument("--qr-method", default="auto")
+    parser.add_argument("--qr-interval", type=int, default=1)
+    parser.add_argument("--burn-in", type=int, default=0)
     parser.add_argument("--output", default=None)
     args = parser.parse_args()
 
     keys = jax.random.split(jax.random.PRNGKey(args.seed), args.n_real)
     _, batched = make_tmm_fns(
-        args.M, args.lattice, E=args.E, qr_method=args.qr_method
+        args.M, args.lattice, E=args.E, qr_method=args.qr_method,
+        qr_interval=args.qr_interval, burn_in=args.burn_in,
     )
     print(f"Compiling {args.lattice} M={args.M} dim={2*args.M**2} "
-          f"L={args.L} batch={args.n_real} qr={args.qr_method}", flush=True)
+          f"L={args.L} batch={args.n_real} qr={args.qr_method} "
+          f"interval={args.qr_interval} burn={args.burn_in}", flush=True)
     t0 = time.time()
     warm = np.asarray(batched(keys, args.L, args.W, args.p).block_until_ready())
     compile_seconds = time.time() - t0
@@ -56,6 +60,7 @@ def main() -> None:
     row = {
         "lattice": args.lattice, "M": args.M, "E": args.E, "W": args.W, "p": args.p,
         "L": args.L, "n_real": args.n_real, "qr_method": args.qr_method,
+        "qr_interval": args.qr_interval, "burn_in": args.burn_in,
         "compile_seconds": float(compile_seconds),
         "times_seconds": [float(t) for t in times],
         "best_seconds": float(min(times)),

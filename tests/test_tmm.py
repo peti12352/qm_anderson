@@ -309,6 +309,19 @@ class TestIndependentReferences:
         assert abs(g1[n - 1] - g2[n - 1]) / abs(g2[n - 1]) < 1e-6
 
     @pytest.mark.slow
+    def test_qr_interval_two_agrees_with_full_qr(self):
+        """Two-step QR is an optimization and must preserve gamma_min."""
+        from src.tmm import make_tmm_fns
+        M, L, E, p = 4, 10_000, 3.1, 0.5
+        key = jax.random.PRNGKey(11)
+        full, _ = make_tmm_fns(M, "sc", E=E, qr_interval=1)
+        interval, _ = make_tmm_fns(M, "sc", E=E, qr_interval=2)
+        g1 = np.asarray(full(key, L, 0.0, p))
+        g2 = np.asarray(interval(key, L, 0.0, p))
+        n = M * M
+        assert abs(g1[n - 1] - g2[n - 1]) / abs(g1[n - 1]) < 1e-4
+
+    @pytest.mark.slow
     def test_bcc_qr_methods_agree_at_production_length(self):
         """The real untwisted BCC path must agree with Householder at L=10000."""
         from src.tmm import make_tmm_fns

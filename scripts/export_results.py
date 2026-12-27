@@ -31,11 +31,9 @@ DATA_DIR    = Path("data")
 RESULTS_DIR = Path("results")
 RESULTS_DIR.mkdir(exist_ok=True)
 
-DATASETS = [
-    ("sc_benchmark.h5",  "sc_benchmark.csv"),
-    ("sc_dilution.h5",   "sc_dilution.csv"),
-    ("bcc_dilution.h5",  "bcc_dilution.csv"),
-]
+# The generic sc_dilution.h5 is an exact E=3.1 duplicate and is intentionally
+# not exported under a second, misleading name.
+SKIP_DATASETS = {"sc_dilution.h5"}
 
 
 def export_dataset(h5_path: Path, csv_path: Path) -> None:
@@ -70,14 +68,13 @@ def export_dataset(h5_path: Path, csv_path: Path) -> None:
 
 def main() -> None:
     found = 0
-    for h5_name, csv_name in DATASETS:
-        h5_path  = DATA_DIR / h5_name
-        csv_path = RESULTS_DIR / csv_name
-        if not h5_path.exists():
-            print(f"  Skipping {h5_name} (not found)")
+    for h5_path in sorted(DATA_DIR.glob("*.h5")):
+        if h5_path.name in SKIP_DATASETS:
+            print(f"  Skipping {h5_path.name} (known duplicate)")
             continue
-        found += 1
+        csv_path = RESULTS_DIR / f"{h5_path.stem}.csv"
         export_dataset(h5_path, csv_path)
+        found += 1
 
     if found == 0:
         print("No data files found in data/. Run benchmark/dilution scripts first.")

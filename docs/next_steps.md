@@ -20,6 +20,8 @@ Use odd BCC widths with untwisted transverse periodic boundaries. This matches t
 
 ## Ordered run plan
 
+**Length convergence is now an active gate.** Paired scans with identical disorder keys show that the mean `Lambda_M` at `L=10000` is still changing: for SC M=10 at E=3.1, p=0.505 it changes by 1.58% from L=3000 to L=10000; for BCC M=7 at E=3.1, p=0.50 the change is 3.20%. Extended L=20000 and L=50000 checks are therefore required before fixing the production length. Do not assume the archived L=10000 data are asymptotic.
+
 ### 1. SC size convergence at E=3.1
 
 Run M=16 first, and M=14 if the timing budget permits, with `L=10000`, 500 realizations, and a fine p grid around 0.48-0.54. Retain a coarse grid to detect spurious crossings.

@@ -17,6 +17,6 @@ run_case() {
 run_case sc 8  3.1 0.0 0.505 1000 100 auto
 run_case sc 10 3.1 0.0 0.505 1000 100 auto
 run_case sc 12 3.1 0.0 0.505 1000 50  auto
-run_case bcc 6 3.1 0.0 0.80  1000 100 auto
-run_case bcc 8 3.1 0.0 0.80  1000 50  auto
-run_case bcc 10 3.1 0.0 0.80 1000 50  auto
+run_case bcc 5 3.1 0.0 0.50  1000 100 auto
+run_case bcc 7 3.1 0.0 0.50  1000 100 auto
+run_case bcc 9 3.1 0.0 0.50  1000 50  auto

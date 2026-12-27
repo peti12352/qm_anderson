@@ -60,6 +60,21 @@ The archived implementation uses one-pass classical Gram-Schmidt. At `L=10000`, 
 
 The archived SC solver is therefore numerically validated for the tested production setup. Large +/- pair residuals at finite L are not by themselves a failure criterion for `gamma_min`; the direct QR comparison is the relevant test.
 
+### Finite-length drift of the ensemble mean
+
+QR-method agreement does not imply that `L=10000` is asymptotically long. Paired scans using identical disorder keys found:
+
+| Case | Lambda(L=1000) | Lambda(L=3000) | Lambda(L=10000) | Change 3000 -> 10000 |
+|---|---:|---:|---:|---:|
+| SC M=10, E=3.1, p=0.505, N=100 | 0.502659 | 0.533759 | 0.542176 | 1.58% |
+| BCC M=7, E=3.1, p=0.50, N=100 | 2.591241 | 2.787778 | 2.876911 | 3.20% |
+
+The BCC extension to `L=20000,50000` gives `Lambda=2.899895` and `2.907818`, respectively. The 0.273% change is only about 1.1 paired standard errors, while `L=10000` is about 1.1% below `L=50000`. Thus `L=20000` is a reasonable production candidate for BCC, with `L=50000` retained as a convergence check.
+
+The paired mean differences are several standard errors, so this is a real finite-length effect. Extended `L=20000,50000` scans are required before choosing the production length. The archived data remain valid at their stated finite length, but their threshold fits must carry an L-convergence systematic.
+
+As a reproducibility check, the new deterministic SC M=10 run at `p=0.505`, `L=10000`, N=100 gives `Lambda=0.542176 +/- 0.001482`; the archived N=500 value at the same point is `0.543220 +/- 0.000634`. The difference is about 0.6 combined standard errors.
+
 ### Body-centered cubic
 
 At short lengths, different valid QR algorithms can produce different finite-length estimates because the Lyapunov spectrum has not yet equilibrated. This was observed for complex BCC matrices and is not a physics discrepancy.

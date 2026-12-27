@@ -4,7 +4,7 @@ Transfer matrix construction for SC and BCC tight-binding lattices.
 Each lattice provides a factory `make_transfer_matrix_fn(M, lattice, E, t)`
 that returns a JIT-compiled function:
 
-    transfer_matrix(disorder: (N,), mask: (N,)) -> (2N, 2N) complex128
+    transfer_matrix(disorder: (N,), mask: (N,)) -> (2N, 2N) float64 or complex128
 
 where N = M*M is the number of sites in the M×M cross-section.
 
@@ -14,7 +14,10 @@ Transfer matrix form (both lattices):
           [        I              0  ]
 
 For SC:  V = -t·I  →  V^{-1}(E·I - H_n) = (H_n - E·I)/t
-For BCC: V = sum of 4 shift permutations (pre-inverted once at factory time)
+For BCC: V = sum of 4 shift permutations (pre-inverted once at factory time).
+Untwisted BCC matrices are real symmetric and use float64.  For M divisible by
+4, a twist in both transverse directions removes the zero eigenvalues of V and
+requires complex128.  Production BCC scans use odd, untwisted M.
 
 Site dilution is encoded solely in H_n: absent sites (mask=False) receive
 on-site energy ABSENT_ENERGY >> bandwidth, effectively decoupling them.
@@ -29,8 +32,9 @@ we apply a twisted boundary condition with phase φ = π/(2M) in BOTH x and y
 directions, giving:
     λ_{kx,ky} = -4t·cos(π/(2M)+2πkx/M)·cos(π/(2M)+2πky/M)
 which is never zero (the zero-condition kx=(M-1)/4+nM/2 has no integer solutions).
-M ∈ {6, 10} are non-problematic and recommended for BCC; M ∈ {4, 8, 12} require
-twisted BC (applied automatically).
+Odd M are untwisted and recommended for production, matching the BCC benchmark
+literature.  Even M not divisible by four are also real in this convention;
+M ∈ {4,8,12,...} require the twisted complex path and are not used for production.
 """
 from __future__ import annotations
 
