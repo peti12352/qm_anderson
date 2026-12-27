@@ -63,6 +63,7 @@ Acceptance requires:
 - Use `src/fss_vp.py` with multi-start fits and raw per-realization bootstrap samples.
 - Report pairwise crossings and crossing extrapolation alongside FSS.
 - Compare literature-motivated `y` values and model orders; use the spread as a systematic uncertainty.
+- The final error budget must include statistical, bar-length, vacancy-regulator, QR-method, boundary-condition, and FSS-model systematics separately.
 - Do not use the Harris criterion as a validation gate.
 - Do not transfer the SC ratio `p_q/p_c` to BCC.
 - Treat `p_q/p_c` as a descriptive material parameter, not a universal ratio.

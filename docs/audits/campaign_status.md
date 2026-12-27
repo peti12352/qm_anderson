@@ -4,8 +4,8 @@ Updated 2026-12-27. All GPU processes are launched through `LLM_chaos` interpret
 
 ## DGX Spark (`spark`)
 
-- Active: SC dilution M=14 pilot, E=3.1, L=20000, N=100, batch=50, two-step QR, Vabs=1e7, p=0.48..0.54.
-  - Log: `results/sc_dilution_M14_pilot.log`
+- Active: SC dilution M=14 pilot, E=3.1, L=20000, N=100, batch=50, full QR, Vabs=1e7, p=0.48..0.54. The two-step-QR kernel was stopped after >2h of compilation without a point; the validated full-QR path is used instead.
+  - Log: `results/sc_dilution_M14_pilot_k1.log`
   - Output: `data/sc_dilution_E3p1_M14_pilot.h5`
 - Queued after M14: BCC Anderson M=11, E=0, L=20000, N=200, batch=50, two-step QR, W=20.3..21.5.
   - Log: `results/bcc_anderson_M11_L20000.log`
