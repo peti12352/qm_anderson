@@ -29,13 +29,13 @@ def load_combined(paths: list[Path], window: tuple[float, float]) -> dict:
             "samples": [r[2] for r in rows], "sources": [r[3] for r in rows]}
 
 
-def fit(data: dict, order: int, bootstrap: int, window: tuple[float, float]) -> dict:
+def fit(data: dict, order: int, bootstrap: int, window: tuple[float, float], y: float) -> dict:
     samples = data["samples"]
     mean = np.array([s.mean() for s in samples])
     stderr = np.array([s.std(ddof=1) / np.sqrt(len(s)) for s in samples])
     result, details = fit_fss_vp(
         data["M"], data["x"], mean, stderr, x_c_guess=20.85, nu_guess=1.57,
-        poly_order=order, n_boot=bootstrap, x_range=window, y_irrel=2.8,
+        poly_order=order, n_boot=bootstrap, x_range=window, y_irrel=y,
         n_corrections=1, lambda_samples=samples, seed=20261227,
     )
     return {
@@ -52,20 +52,24 @@ def main() -> None:
     parser.add_argument("inputs", nargs="+", type=Path)
     parser.add_argument("--window", nargs=2, type=float, default=(20.3, 21.5))
     parser.add_argument("--bootstrap", type=int, default=200)
+    parser.add_argument("--y", type=float, default=2.8)
+    parser.add_argument("--orders", default="2,3")
     parser.add_argument("--output", type=Path, default=None)
     args = parser.parse_args()
+    orders = [int(x) for x in args.orders.split(",")]
     window = tuple(args.window)
-    report = {"inputs": [str(p) for p in args.inputs], "window": window, "individual": {}, "combined": {}}
+    report = {"inputs": [str(p) for p in args.inputs], "window": window, "y": args.y,
+              "orders": orders, "individual": {}, "combined": {}}
     for path in args.inputs:
         data = load_combined([path], window)
         report["individual"][path.name] = {
             "widths": sorted(set(data["M"].tolist())),
-            "fits": {str(order): fit(data, order, args.bootstrap, window) for order in (2, 3)},
+            "fits": {str(order): fit(data, order, args.bootstrap, window, args.y) for order in orders},
         }
     combined = load_combined(args.inputs, window)
     report["combined"] = {
         "widths": sorted(set(combined["M"].tolist())),
-        "fits": {str(order): fit(combined, order, args.bootstrap, window) for order in (2, 3)},
+        "fits": {str(order): fit(combined, order, args.bootstrap, window, args.y) for order in orders},
     }
     print(json.dumps(report, indent=2, default=lambda x: x.tolist() if isinstance(x, np.ndarray) else float(x)))
     if args.output:

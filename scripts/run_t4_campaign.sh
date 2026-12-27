@@ -29,3 +29,10 @@ cd "$(dirname "$0")/.."
   --lattice sc --M 10 --E 0 --W 16.54 --p 1.0 \
   --lengths 20000,50000 --n-real 100 --batch-size 50 \
   --output results/conv_sc_anderson_m10_x11.json
+
+"$PY" runs/llm_chaos_scan.py \
+  --lattice sc --mode dilution --M 14 --E 3.1 \
+  --L 20000 --n-real 100 --batch-size 50 --qr-interval 1 --absent-energy 1e7 \
+  --values 0.50 \
+  --output data/sc_dilution_E3p1_M14_fullqr_check.h5 \
+  --checkpoint-dir data/checkpoints/sc_dilution_E3p1_M14_fullqr_check

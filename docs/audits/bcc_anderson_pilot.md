@@ -16,7 +16,7 @@ order 3: W_c = 20.653 +/- 0.104 (stat), nu = 1.753 +/- 0.152 (stat), chi2/dof = 
 order 4: W_c = 20.733 +/- 0.171 (stat), nu = 1.794 +/- 0.204 (stat), chi2/dof = 1.874
 ```
 
-The central values are compatible with the literature benchmark at the current precision. The exponent is higher than 1.61 but consistent within about one standard error for the lower-order fits. The raw curves have the expected metallic/localized ordering, but the M=7,9 pair shows multiple small crossings due to finite-size/statistical wiggles; a crossing extrapolation is not stable.
+The central values are compatible with the literature benchmark at the current precision. Across polynomial orders 2-5, the y=2.8 fits give W_c=20.65-20.73 and nu=1.67-1.79; the legacy y=1.12 fits give W_c=20.39-20.51. This model spread is a systematic, not a statistical error. The exponent is higher than 1.61 but consistent within about one to two standard errors. The raw curves have the expected metallic/localized ordering, but the M=7,9 pair shows multiple small crossings due to finite-size/statistical wiggles; a crossing extrapolation is not stable.
 
 ## Assessment
 
