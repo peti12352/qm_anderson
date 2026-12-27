@@ -130,7 +130,7 @@ On the DGX Spark, SC M=10, L=1000, N=100:
 
 Two-step QR gives about a 1.8x speedup for SC. BCC M=7 also speeds up by about 1.7x, with a 0.095% change in the N=100 mean `gamma_min`. At the production regulator `Vabs=1e7`, an SC M=8 test changes `gamma_min` by 0.17%, so two-step QR is used for pilots and large scans while selected final points are repeated with full QR as a numerical systematic. Batch size 50 has higher throughput than 100 or 200 for SC M=10, so production uses batch size 50 unless a larger-width benchmark shows otherwise.
 
-The Tesla T4 is roughly 1.9x slower than the DGX Spark for the SC cases measured. Both GPUs are useful; the Spark is preferred for the largest widths.
+The Tesla T4 is roughly 1.3-1.9x slower than the DGX Spark for the SC cases measured, depending on width. Both GPUs are useful; the Spark is preferred for the largest widths.
 
 ## 6. Consequences for production
 

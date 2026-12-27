@@ -5,6 +5,13 @@ PY="${PY:-/home/grego/LLM_chaos_lab/x11/.pixi/envs/default/bin/LLM_chaos}"
 cd "$(dirname "$0")/.."
 
 "$PY" runs/llm_chaos_scan.py \
+  --lattice bcc --mode anderson --M 7 --E 0 \
+  --L 20000 --n-real 200 --batch-size 50 --qr-interval 2 --absent-energy 1e7 \
+  --values 20.3,20.45,20.6,20.75,20.9,21.05,21.2,21.35,21.5 \
+  --output data/bcc_anderson_M7_L20000.h5 \
+  --checkpoint-dir data/checkpoints/bcc_anderson_M7_L20000
+
+"$PY" runs/llm_chaos_scan.py \
   --lattice bcc --mode dilution --M 7,9 --E 3.1 \
   --L 10000 --n-real 50 --batch-size 50 --qr-interval 2 --absent-energy 1e7 \
   --values 0.28,0.32,0.36,0.40,0.44,0.48,0.52 \

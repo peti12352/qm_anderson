@@ -8,15 +8,15 @@ Validate the BCC geometry, bandwidth, disorder normalization, transfer matrix, a
 
 ## Results
 
-The variable-projection fit with y=2.8 and a cubic scaling function gives
+The variable-projection fits with y=2.8 give
 
 ```
-W_c = 20.7335 +/- 0.1715 (stat)
-nu  = 1.7937 +/- 0.2035 (stat)
-chi2/dof = 1.874
+order 2: W_c = 20.660 +/- 0.111 (stat), nu = 1.666 +/- 0.130 (stat), chi2/dof = 1.808
+order 3: W_c = 20.653 +/- 0.104 (stat), nu = 1.753 +/- 0.152 (stat), chi2/dof = 1.846
+order 4: W_c = 20.733 +/- 0.171 (stat), nu = 1.794 +/- 0.204 (stat), chi2/dof = 1.874
 ```
 
-The central values are compatible with the literature benchmark at the current precision. The exponent is higher than 1.61 but consistent within about one standard error. The raw curves have the expected metallic/localized ordering, but the M=7,9 pair shows multiple small crossings due to finite-size/statistical wiggles; a crossing extrapolation is not stable.
+The central values are compatible with the literature benchmark at the current precision. The exponent is higher than 1.61 but consistent within about one standard error for the lower-order fits. The raw curves have the expected metallic/localized ordering, but the M=7,9 pair shows multiple small crossings due to finite-size/statistical wiggles; a crossing extrapolation is not stable.
 
 ## Assessment
 

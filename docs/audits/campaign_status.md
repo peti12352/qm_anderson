@@ -1,0 +1,29 @@
+# GPU campaign status
+
+Updated 2026-12-27. All GPU processes are launched through `LLM_chaos` interpreter symlinks.
+
+## DGX Spark (`spark`)
+
+- Active: SC dilution M=14 pilot, E=3.1, L=20000, N=100, batch=50, two-step QR, Vabs=1e7, p=0.48..0.54.
+  - Log: `results/sc_dilution_M14_pilot.log`
+  - Output: `data/sc_dilution_E3p1_M14_pilot.h5`
+- Queued after M14: BCC Anderson M=11, E=0, L=20000, N=200, batch=50, two-step QR, W=20.3..21.5.
+  - Log: `results/bcc_anderson_M11_L20000.log`
+
+## Tesla T4 (`x11`)
+
+- Complete: BCC Anderson pilot M=5,7,9, E=0, L=10000, N=100. Provisional W_c=20.73 +/- 0.17, nu=1.79 +/- 0.20.
+- Active: optimization benchmark suite.
+- Queued after benchmarks: BCC Anderson M=9, E=0, L=20000, N=200, batch=50, two-step QR, W=20.3..21.5.
+- Queued after M9: BCC Anderson M=7 at L=20000, N=200, followed by BCC dilution pilots at E=3.1 and E=4.13, M=7,9, L=10000, N=50, batch=50, two-step QR, Vabs=1e7.
+- Queued after pilots: SC Anderson M=10 length check at W=16.54, L=20000,50000, N=100.
+
+## Completed numerical gates
+
+- SC solver vs Householder QR at L=10000: relative gamma_min agreement ~1e-9.
+- BCC real path vs Householder QR at L=10000: ~1e-5.
+- Clean SC/BCC Bloch limits: absolute gamma error <3e-4.
+- SC M=10 length extrapolation: Lambda_inf ~0.5465-0.5473; L=20000 is about 0.7% low.
+- BCC M=7 length extrapolation: Lambda_inf ~2.91-2.92; L=20000 is about 0.3-0.8% low.
+- Two-step QR speedup: ~1.8x SC, ~1.7x BCC; selected final points must be repeated with full QR.
+- Vacancy regulator: production Vabs=1e7; precision SC M>=8, BCC M>=9.
