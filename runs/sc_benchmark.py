@@ -110,7 +110,6 @@ def main(fast: bool = False) -> None:
         lam_by_W = {W: float(lambda_M(jnp.array(all_gammas[M][W]), M)[0])
                     for W in done_W}
 
-        lam_by_W = {}
         t_M = time.time()
         with tqdm(remaining_W, desc=f"  M={M:2d}", unit="W", ncols=100,
                   initial=len(done_W), total=len(W_LIST)) as pbar:

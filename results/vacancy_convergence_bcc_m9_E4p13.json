@@ -10,7 +10,7 @@
     "qr_interval": 1,
     "gamma_min": 0.10809861060022723,
     "gamma_max_negative": -0.10792964089325535,
-    "pair_residual": 0.2160282514934826
+    "pair_residual": 0.00016896970697187486
   },
   {
     "lattice": "bcc",
@@ -23,7 +23,7 @@
     "qr_interval": 1,
     "gamma_min": 0.1080510270198246,
     "gamma_max_negative": -0.10788236339087023,
-    "pair_residual": 0.21593339041069481
+    "pair_residual": 0.00016866362895436027
   },
   {
     "lattice": "bcc",
@@ -36,6 +36,6 @@
     "qr_interval": 1,
     "gamma_min": 0.10804267753977094,
     "gamma_max_negative": -0.10787397448646825,
-    "pair_residual": 0.2159166520262392
+    "pair_residual": 0.00016870305330268787
   }
 ]

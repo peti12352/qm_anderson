@@ -22,9 +22,15 @@ def analyse(path: Path, widths: list[int], window: tuple[float, float], guess: f
             bootstrap: int = 200) -> None:
     data = load_lambda_samples(path, widths)
     keep = np.isin(data["M"], widths) & (data["x"] >= window[0]) & (data["x"] <= window[1])
-    samples = data["samples"][keep]
-    mean = np.mean(samples, axis=1)
-    stderr = np.std(samples, axis=1, ddof=1) / np.sqrt(samples.shape[1])
+    raw_samples = data["samples"]
+    if isinstance(raw_samples, np.ndarray):
+        samples = raw_samples[keep]
+        mean = np.mean(samples, axis=1)
+        stderr = np.std(samples, axis=1, ddof=1) / np.sqrt(samples.shape[1])
+    else:
+        samples = [s for s, k in zip(raw_samples, keep) if k]
+        mean = np.array([np.mean(s) for s in samples])
+        stderr = np.array([np.std(s, ddof=1) / np.sqrt(len(s)) for s in samples])
     result, details = fit_fss_vp(
         data["M"][keep], data["x"][keep], mean, stderr,
         x_c_guess=guess, nu_guess=1.57, poly_order=4, n_boot=bootstrap,

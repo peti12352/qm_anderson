@@ -45,7 +45,7 @@ def main() -> None:
                 "p": args.p, "vacancy_energy": vacancy, "qr_method": qr_method,
                 "qr_interval": args.qr_interval,
                 "gamma_min": float(gamma[n - 1]), "gamma_max_negative": float(gamma[n]),
-                "pair_residual": float(gamma[n - 1] - gamma[n]),
+                "pair_residual": float(gamma[n - 1] + gamma[n]),
             }
             rows.append(row)
             print(json.dumps(row), flush=True)

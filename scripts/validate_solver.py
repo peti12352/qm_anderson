@@ -155,7 +155,8 @@ def compare_one(lattice: str, M: int, L: int = 200, W: float = 5.0,
                 p: float = 0.8, E: float = 0.0, absent_energy: float = 1e6,
                 physical_twist: bool = False, qr_method: str = "auto") -> dict:
     key = jax.random.PRNGKey(20261227 + M)
-    single, _ = make_tmm_fns(M, lattice, E=E, qr_method=qr_method)
+    single, _ = make_tmm_fns(M, lattice, E=E, qr_method=qr_method,
+                             absent_energy=absent_energy)
     actual = np.asarray(single(key, L, W, p))
     reference = numpy_lyapunov(
         lattice, M, key, L, W, p, E=E, absent_energy=absent_energy,

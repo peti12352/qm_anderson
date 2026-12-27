@@ -43,7 +43,8 @@ _cache_dir = Path(os.environ.get(
 _cache_dir.mkdir(parents=True, exist_ok=True)
 jax.config.update("jax_compilation_cache_dir", str(_cache_dir))
 
-# Physical constant: on-site energy assigned to absent (diluted) sites.
-# Must be >> max disorder + bandwidth. For SC bandwidth ≈ 12t (W=25t max),
-# 1e6 t is safely irrelevant. Wavefunction amplitude at absent sites ~ t/ABSENT_ENERGY.
+# Physical constant: default on-site energy assigned to absent sites.
+# The legacy default is retained so archived May 2026 SC data (Vabs=1e6)
+# remain reproducible.  Production scans explicitly pass Vabs=1e7 through
+# runs/llm_chaos_scan.py; see docs/audits/solver_validation.md.
 ABSENT_ENERGY: float = 1e6

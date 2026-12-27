@@ -1,0 +1,12 @@
+diff --git a/src/config.py b/src/config.py
+--- a/src/config.py
++++ b/src/config.py
+@@ -46,4 +46,5 @@ jax.config.update("jax_compilation_cache_dir", str(_cache_dir))
+ # Physical constant: on-site energy assigned to absent (diluted) sites.
+-# Must be >> max disorder + bandwidth. For SC bandwidth ≈ 12t (W=25t max),
+-# 1e6 t is safely irrelevant. Wavefunction amplitude at absent sites ~ t/ABSENT_ENERGY.
+-ABSENT_ENERGY: float = 1e6
++# Must be >> max disorder + bandwidth. Production uses 1e7 t (matching
++# llm_chaos_scan.py and the solver-validation audit); archived May SC data
++# used 1e6. Wavefunction amplitude at absent sites ~ t/ABSENT_ENERGY.
++ABSENT_ENERGY: float = 1e7

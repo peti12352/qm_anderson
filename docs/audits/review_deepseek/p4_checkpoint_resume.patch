@@ -1,0 +1,38 @@
+diff --git a/runs/sc_benchmark.py b/runs/sc_benchmark.py
+--- a/runs/sc_benchmark.py
++++ b/runs/sc_benchmark.py
+@@ -109,8 +109,7 @@ def main(fast: bool = False) -> None:
+         remaining_W = [W for W in W_LIST if W not in done_W]
+         lam_by_W = {W: float(lambda_M(jnp.array(all_gammas[M][W]), M)[0])
+                     for W in done_W}
+ 
+-        lam_by_W = {}
+         t_M = time.time()
+         with tqdm(remaining_W, desc=f"  M={M:2d}", unit="W", ncols=100,
+                   initial=len(done_W), total=len(W_LIST)) as pbar:
+diff --git a/runs/sc_dilution.py b/runs/sc_dilution.py
+--- a/runs/sc_dilution.py
++++ b/runs/sc_dilution.py
+@@ -217,7 +217,8 @@ def main() -> None:
+             print(f"  M={M} | resumed {len(done_p)}/{len(P_LIST)} p values from partial checkpoint")
+ 
+         remaining_P = [p for p in P_LIST if p not in done_p]
+-        lam_by_p = {}
++        lam_by_p = {p: float(lambda_M(jnp.array(all_gammas[M][p]), M)[0])
++                    for p in done_p}
+         t_M = time.time()
+         with tqdm(remaining_P, desc=f"  M={M:2d}", unit="p", ncols=100,
+                   initial=len(done_p), total=len(P_LIST)) as pbar:
+diff --git a/runs/bcc_dilution.py b/runs/bcc_dilution.py
+--- a/runs/bcc_dilution.py
++++ b/runs/bcc_dilution.py
+@@ -205,7 +205,8 @@ def main() -> None:
+             print(f"  M={M} | resumed {len(done_p)}/{len(P_LIST)} p values from partial checkpoint")
+ 
+         remaining_P = [p for p in P_LIST if p not in done_p]
+-        lam_by_p = {}
++        lam_by_p = {p: float(lambda_M(jnp.array(all_gammas[M][p]), M)[0])
++                    for p in done_p}
+         t_M = time.time()
+         with tqdm(remaining_P, desc=f"  M={M:2d} BCC", unit="p", ncols=100,
+                   initial=len(done_p), total=len(P_LIST)) as pbar:

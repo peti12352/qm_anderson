@@ -87,9 +87,12 @@ def main() -> None:
     for vacancy in values:
         gamma = run(args.M, args.L, args.E, args.p, vacancy, args.seed)
         print(f"Vabsent={vacancy:.0e} gamma_min={gamma:.12f}", flush=True)
-    single, _ = make_tmm_fns(args.M, "sc", E=args.E)
-    gamma = float(single(jax.random.PRNGKey(args.seed), args.L, 0.0, args.p)[args.M * args.M - 1])
-    print(f"JAX float64 Vabsent=1e6 gamma_min={gamma:.12f}", flush=True)
+    for vacancy in values:
+        single, _ = make_tmm_fns(args.M, "sc", E=args.E, absent_energy=vacancy)
+        gamma = float(
+            single(jax.random.PRNGKey(args.seed), args.L, 0.0, args.p)[args.M * args.M - 1]
+        )
+        print(f"JAX float64 Vabsent={vacancy:.0e} gamma_min={gamma:.12f}", flush=True)
 
 
 if __name__ == "__main__":

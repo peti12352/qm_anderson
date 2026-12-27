@@ -217,7 +217,8 @@ def main() -> None:
             print(f"  M={M} | resumed {len(done_p)}/{len(P_LIST)} p values from partial checkpoint")
 
         remaining_P = [p for p in P_LIST if p not in done_p]
-        lam_by_p = {}
+        lam_by_p = {p: float(lambda_M(jnp.array(all_gammas[M][p]), M)[0])
+                    for p in done_p}
         t_M = time.time()
         with tqdm(remaining_P, desc=f"  M={M:2d}", unit="p", ncols=100,
                   initial=len(done_p), total=len(P_LIST)) as pbar:

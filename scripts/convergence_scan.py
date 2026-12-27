@@ -31,6 +31,8 @@ def main() -> None:
     parser.add_argument("--seed", type=int, default=20261227)
     parser.add_argument("--qr-interval", type=int, default=1)
     parser.add_argument("--burn-in", type=int, default=0)
+    parser.add_argument("--absent-energy", type=float,
+                        default=src.config.ABSENT_ENERGY)
     parser.add_argument("--output", required=True)
     args = parser.parse_args()
     lengths = [int(x) for x in args.lengths.split(",")]
@@ -38,6 +40,7 @@ def main() -> None:
     _, batched = make_tmm_fns(
         args.M, args.lattice, E=args.E,
         qr_interval=args.qr_interval, burn_in=args.burn_in,
+        absent_energy=args.absent_energy,
     )
     rows = []
     previous = None
@@ -49,7 +52,8 @@ def main() -> None:
         lam = 1.0 / (args.M * gammas[:, args.M * args.M - 1])
         row = {
             "lattice": args.lattice, "M": args.M, "E": args.E, "W": args.W, "p": args.p,
-            "L": L, "n_real": args.n_real, "lambda_mean": float(lam.mean()),
+            "L": L, "n_real": args.n_real, "absent_energy": args.absent_energy,
+            "lambda_mean": float(lam.mean()),
             "lambda_stderr": float(lam.std(ddof=1) / np.sqrt(len(lam))),
             "seconds": float(time.time() - t0),
         }

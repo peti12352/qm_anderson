@@ -21,8 +21,12 @@ def load_combined(paths: list[Path], window: tuple[float, float]) -> dict:
         data = load_lambda_samples(path)
         keep_x = (data["x"] >= window[0]) & (data["x"] <= window[1])
         keep = keep_x
-        samples = data["samples"][keep]
-        for M, x, sample in zip(data["M"][keep], data["x"][keep], samples):
+        raw_samples = data["samples"]
+        if isinstance(raw_samples, np.ndarray):
+            selected_samples = raw_samples[keep]
+        else:
+            selected_samples = [s for s, k in zip(raw_samples, keep) if k]
+        for M, x, sample in zip(data["M"][keep], data["x"][keep], selected_samples):
             rows.append((int(M), float(x), np.asarray(sample), str(path)))
     rows.sort(key=lambda row: (row[0], row[1]))
     return {"M": np.array([r[0] for r in rows]), "x": np.array([r[1] for r in rows]),

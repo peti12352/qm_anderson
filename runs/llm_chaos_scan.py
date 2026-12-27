@@ -216,8 +216,14 @@ def main() -> None:
                 p = 1.0 if args.mode == "anderson" else current_x
                 for start in range(0, args.n_real, args.batch_size):
                     chunk_keys = point_keys[start:start + args.batch_size]
+                    valid = len(chunk_keys)
+                    if valid < args.batch_size:
+                        # Keep the compiled batch shape fixed.  Padding keys are
+                        # discarded and never enter the saved realization array.
+                        padding = jnp.repeat(chunk_keys[:1], args.batch_size - valid, axis=0)
+                        chunk_keys = jnp.concatenate([chunk_keys, padding], axis=0)
                     chunk = np.asarray(batched(chunk_keys, args.L, W, p).block_until_ready())
-                    chunks.append(chunk)
+                    chunks.append(chunk[:valid])
                 gammas = np.concatenate(chunks, axis=0)
                 _save_checkpoint(path, gammas, point_hash)
                 elapsed = time.time() - t0
@@ -243,7 +249,8 @@ def main() -> None:
         {x for M in complete_M for x in all_gammas[M]}
     )
     if not complete_M:
-        raise RuntimeError("No complete width to assemble")
+        print("No complete width to assemble; checkpoints and manifest were saved.", flush=True)
+        return
     temporary_output = args.output.with_suffix(".tmp.h5")
     metadata = {
         "lattice": args.lattice, "E": args.E, "t": 1.0, "L": args.L,

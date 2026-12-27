@@ -8,7 +8,7 @@
     "vacancy_energy": 100000.0,
     "gamma_min": 0.16179694379925885,
     "gamma_max_negative": -0.1617238490596909,
-    "pair_residual": 0.32352079285894975
+    "pair_residual": 7.30947395679582e-05
   },
   {
     "lattice": "sc",
@@ -19,7 +19,7 @@
     "vacancy_energy": 1000000.0,
     "gamma_min": 0.1620989833701993,
     "gamma_max_negative": -0.1620258998215588,
-    "pair_residual": 0.3241248831917581
+    "pair_residual": 7.308354864049571e-05
   },
   {
     "lattice": "sc",
@@ -30,7 +30,7 @@
     "vacancy_energy": 10000000.0,
     "gamma_min": 0.16195551696000798,
     "gamma_max_negative": -0.1618824332248737,
-    "pair_residual": 0.3238379501848817
+    "pair_residual": 7.308373513428834e-05
   },
   {
     "lattice": "sc",
@@ -41,6 +41,6 @@
     "vacancy_energy": 100000000.0,
     "gamma_min": 0.16194794935789553,
     "gamma_max_negative": -0.16187489884501682,
-    "pair_residual": 0.32382284820291235
+    "pair_residual": 7.30505128787029e-05
   }
 ]

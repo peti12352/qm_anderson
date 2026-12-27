@@ -36,3 +36,14 @@ cd "$(dirname "$0")/.."
   --values 0.50 \
   --output data/sc_dilution_E3p1_M14_fullqr_check.h5 \
   --checkpoint-dir data/checkpoints/sc_dilution_E3p1_M14_fullqr_check
+
+for M in 8 10 12; do
+  "$PY" runs/llm_chaos_scan.py \
+    --lattice sc --mode dilution --M "$M" --E 3.1 \
+    --L 20000 --n-real 100 --batch-size 25 --qr-interval 1 --absent-energy 1e7 \
+    --values 0.50,0.505,0.51,0.515 \
+    --output "data/sc_dilution_M${M}_matched_controls.h5" \
+    --checkpoint-dir "data/checkpoints/sc_dilution_M${M}_matched_controls"
+done
+
+bash scripts/run_bcc_dilution_production.sh

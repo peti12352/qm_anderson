@@ -10,6 +10,6 @@
     "qr_interval": 2,
     "gamma_min": 0.32037042801791504,
     "gamma_max_negative": -0.3180145200402732,
-    "pair_residual": 0.6383849480581882
+    "pair_residual": 0.002355907977641847
   }
 ]
