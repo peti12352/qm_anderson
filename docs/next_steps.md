@@ -7,8 +7,8 @@ Updated 27 December 2026 after the independent data, manuscript, literature, and
 - The SC transfer-matrix solver is numerically validated at `L=10000` against Householder QR for the tested Anderson and dilution setups. Clean SC/BCC Bloch limits also pass.
 - The archived SC Anderson data are usable. With the literature-motivated correction exponent `y=2.8`, the quartic fit gives `W_c=16.47965`, `nu=1.57258`, `chi2/dof=2.651`. The legacy `y=1.12` fit is model-dependent and should not be the default.
 - The archived SC dilution data are pilot data only. Crossings are `0.482239` (M=8,10) and `0.502232` (M=10,12); the two-width `p_q=0.51670` is not a controlled measurement.
-- `data/sc_dilution.h5` is an exact duplicate of `data/sc_dilution_E3p1.h5`, not an E=0 dataset. No genuine archived E=0 dilution file or BCC file exists.
-- No BCC dilution simulation has been run. The BCC Anderson pilot (M=5,7,9, L=10000, N=100) gives `W_c=20.65 +/- 0.10`, `nu=1.75 +/- 0.15` (cubic, y=2.8), a provisional pass against `20.85`, `1.61`. M=9 and M=11 runs at L=20000, N=200 are queued.
+- `data/sc_dilution.h5` is an exact duplicate of `data/sc_dilution_E3p1.h5`, not an E=0 dataset. No genuine archived E=0 dilution file exists. The BCC Anderson pilot is new and is not an archived dilution result.
+- No BCC dilution simulation has been run. The BCC Anderson pilot (M=5,7,9, L=10000, N=100) gives `W_c=20.65 +/- 0.10`, `nu=1.75 +/- 0.15` (cubic, y=2.8), a provisional pass against `20.85`, `1.61`. M=9 production is active and M=11 is queued at L=20000, N=200.
 
 Details: `docs/audits/archived_data_audit.md`, `docs/audits/manuscript_physics_audit.md`, and `docs/audits/solver_validation.md`.
 
@@ -26,7 +26,7 @@ Vacant sites are represented by a large finite onsite energy as a numerical regu
 
 ### 1. SC size convergence at E=3.1
 
-Run M=14 first, and M=16 if the timing budget permits, with `L=20000`, 100 realizations for the pilot, `Vabs=1e7`, two-step QR, and batch size 50. Use a fine p grid around 0.48-0.54. Retain a coarse grid to detect spurious crossings. Precision fits exclude archived M=4,6 because the vacancy regulator is not converged there.
+Run M=14 first, and M=16 if the timing budget permits, with `L=20000`, 100 realizations for the pilot, `Vabs=1e7`, full QR, and batch size 50. Use a fine p grid around 0.48-0.54. Retain a coarse grid to detect spurious crossings. Precision fits exclude archived M=4,6 because the vacancy regulator is not converged there.
 
 Combine with archived M=8,10,12 data. Acceptance requires a new crossing near the published SC value `p_q=0.50628` and a stable extrapolation when the largest width is added. Do not force agreement by changing the fit window after seeing the result.
 
