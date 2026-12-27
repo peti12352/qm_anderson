@@ -24,6 +24,8 @@ T_l = \begin{pmatrix} \frac{H_l - E\mathbf{I}}{t} & -\mathbf{I} \\ \mathbf{I} & 
 \end{equation}
 Here, $\mathbf{I}$ is the identity matrix.
 
+For the body-centred cubic lattice, successive slices alternate between the corner and body-centre sublattices. Each slice has no internal nearest-neighbour bonds, and the forward connectivity matrix couples each site to four sites in the next slice. The clean band is $[-8t,8t]$. We use odd transverse widths with untwisted periodic boundaries, matching the convention of Eilmes, Fischer, and Römer \cite{Eilmes2008} and preserving time-reversal symmetry. Before interpreting BCC dilution data, we benchmark the fully occupied BCC Anderson model at $E=0$ against $W_c\simeq20.85$ and $\nu\simeq1.6$.
+
 We study two different disorder configurations on the SC lattice:
 \begin{enumerate}
     \item \textbf{Anderson Disorder Model:} The lattice is fully occupied. The diagonal entries of $H_l$ are the on-site potential energies $\epsilon_i$ drawn randomly from a uniform distribution $[-W/2, W/2]$. The off-diagonal entries represent nearest-neighbor hoppings $-t$ within the slice.

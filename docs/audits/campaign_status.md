@@ -12,7 +12,7 @@ Updated 2026-12-27. All GPU processes are launched through `LLM_chaos` interpret
 
 ## Tesla T4 (`x11`)
 
-- Complete: BCC Anderson pilot M=5,7,9, E=0, L=10000, N=100. Provisional W_c=20.73 +/- 0.17, nu=1.79 +/- 0.20.
+- Complete: BCC Anderson pilot M=5,7,9, E=0, L=10000, N=100. Cubic y=2.8 fit: W_c=20.65 +/- 0.10, nu=1.75 +/- 0.15 (provisional pass).
 - Active: optimization benchmark suite.
 - Queued after benchmarks: BCC Anderson M=9, E=0, L=20000, N=200, batch=50, two-step QR, W=20.3..21.5.
 - Queued after M9: BCC Anderson M=7 at L=20000, N=200, followed by BCC dilution pilots at E=3.1 and E=4.13, M=7,9, L=10000, N=50, batch=50, two-step QR, Vabs=1e7.

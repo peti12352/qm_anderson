@@ -20,7 +20,8 @@ Anderson disorder means every site is occupied and the onsite energy is uniform 
 - The archived SC Anderson data reproduce the literature benchmark when the literature-motivated correction exponent `y=2.8` is used: `W_c=16.47965`, `nu=1.57258`.
 - The archived SC dilution data are pilot data. They do not establish an asymptotic threshold; the May two-width result `p_q=0.51670` is withdrawn as a measurement.
 - `data/sc_dilution.h5` is an exact duplicate of the E=3.1 file, not an E=0 dataset.
-- No BCC data exist yet. BCC production will use odd, untwisted widths and must first pass the BCC Anderson benchmark `W_c ~ 20.85`.
+- BCC Anderson pilot (M=5,7,9, L=10000, N=100) provisionally reproduces `W_c=20.65 +/- 0.10`, `nu=1.75 +/- 0.15`; larger-width L=20000 production checks are running.
+- No BCC dilution result exists yet. BCC production will use odd, untwisted widths and must first pass the BCC Anderson benchmark `W_c ~ 20.85`.
 - The finite vacancy energy is a regulated binary-alloy approximation. Production uses `Vabs=1e7`; precision SC fits use M>=8 and BCC fits use M>=9, with regulator and length systematics tracked explicitly.
 
 See `docs/next_steps.md` and `docs/audits/` for the full assessment.
