@@ -91,7 +91,7 @@ Twisted widths divisible by four show slow QR-transient convergence and are not 
 
 ### Vacancy-energy regulator
 
-The finite onsite energy used for vacant sites is a numerical regulator and must be converged separately from QR and bar length. Extended-precision and Householder checks show:
+The finite onsite energy used for vacant sites is a numerical regulator and must be converged separately from QR and bar length. Exact deletion produces zero-transmission cuts at fixed width, so the finite-V calculation is a controlled binary-alloy regularization rather than an exact hard-deletion finite-strip spectrum. The physically relevant limit is obtained by increasing both transverse size and the regulator. Extended-precision and Householder checks show:
 
 - M=4 is strongly regulator-dependent; M=6 changes by about 1.8% between `Vabs=1e6` and `1e8`.
 - SC M=8 at p=0.505 is converged: `gamma_min` changes by less than `1e-7` relative over `Vabs=1e5..1e8`.
@@ -128,7 +128,7 @@ On the DGX Spark, SC M=10, L=1000, N=100:
 | Householder | 1 | 103.23 | <1e-12 |
 | Householder | 2 | 54.95 | <1e-12 |
 
-Two-step QR gives about a 1.8x speedup for SC. BCC M=7 also speeds up by about 1.7x, with a 0.095% change in the N=100 mean `gamma_min`. Batch size 50 has higher throughput than 100 or 200 for SC M=10, so production uses batch size 50 unless a larger-width benchmark shows otherwise.
+Two-step QR gives about a 1.8x speedup for SC. BCC M=7 also speeds up by about 1.7x, with a 0.095% change in the N=100 mean `gamma_min`. At the production regulator `Vabs=1e7`, an SC M=8 test changes `gamma_min` by 0.17%, so two-step QR is used for pilots and large scans while selected final points are repeated with full QR as a numerical systematic. Batch size 50 has higher throughput than 100 or 200 for SC M=10, so production uses batch size 50 unless a larger-width benchmark shows otherwise.
 
 The Tesla T4 is roughly 1.9x slower than the DGX Spark for the SC cases measured. Both GPUs are useful; the Spark is preferred for the largest widths.
 

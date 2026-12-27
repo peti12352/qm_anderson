@@ -26,6 +26,7 @@ def main() -> None:
     parser.add_argument("--seed", type=int, default=11)
     parser.add_argument("--vacancies", default="1e5,1e6,1e7,1e8")
     parser.add_argument("--qr-methods", default="auto")
+    parser.add_argument("--qr-interval", type=int, default=1)
     parser.add_argument("--output", type=Path, default=None)
     args = parser.parse_args()
     key = jax.random.PRNGKey(args.seed)
@@ -35,13 +36,14 @@ def main() -> None:
             jax.clear_caches()
             single, _ = make_tmm_fns(
                 args.M, args.lattice, E=args.E, absent_energy=vacancy,
-                qr_method=qr_method,
+                qr_method=qr_method, qr_interval=args.qr_interval,
             )
             gamma = np.asarray(single(key, args.L, 0.0, args.p))
             n = args.M * args.M
             row = {
                 "lattice": args.lattice, "M": args.M, "L": args.L, "E": args.E,
                 "p": args.p, "vacancy_energy": vacancy, "qr_method": qr_method,
+                "qr_interval": args.qr_interval,
                 "gamma_min": float(gamma[n - 1]), "gamma_max_negative": float(gamma[n]),
                 "pair_residual": float(gamma[n - 1] - gamma[n]),
             }

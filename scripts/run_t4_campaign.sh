@@ -1,0 +1,24 @@
+#!/bin/bash
+# T4 campaign after the BCC Anderson production benchmark.
+set -euo pipefail
+PY="${PY:-/home/grego/LLM_chaos_lab/x11/.pixi/envs/default/bin/LLM_chaos}"
+cd "$(dirname "$0")/.."
+
+"$PY" runs/llm_chaos_scan.py \
+  --lattice bcc --mode dilution --M 7,9 --E 3.1 \
+  --L 10000 --n-real 50 --batch-size 50 --qr-interval 2 --absent-energy 1e7 \
+  --values 0.28,0.32,0.36,0.40,0.44,0.48,0.52 \
+  --output data/bcc_dilution_E3p1_pilot.h5 \
+  --checkpoint-dir data/checkpoints/bcc_dilution_E3p1_pilot
+
+"$PY" runs/llm_chaos_scan.py \
+  --lattice bcc --mode dilution --M 7,9 --E 4.13 \
+  --L 10000 --n-real 50 --batch-size 50 --qr-interval 2 --absent-energy 1e7 \
+  --values 0.36,0.40,0.44,0.48,0.52,0.56,0.60 \
+  --output data/bcc_dilution_E4p13_pilot.h5 \
+  --checkpoint-dir data/checkpoints/bcc_dilution_E4p13_pilot
+
+"$PY" scripts/convergence_scan.py \
+  --lattice sc --M 10 --E 0 --W 16.54 --p 1.0 \
+  --lengths 20000,50000 --n-real 100 --batch-size 50 \
+  --output results/conv_sc_anderson_m10_x11.json

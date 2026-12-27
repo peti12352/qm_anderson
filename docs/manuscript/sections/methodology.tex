@@ -27,7 +27,7 @@ Here, $\mathbf{I}$ is the identity matrix.
 We study two different disorder configurations on the SC lattice:
 \begin{enumerate}
     \item \textbf{Anderson Disorder Model:} The lattice is fully occupied. The diagonal entries of $H_l$ are the on-site potential energies $\epsilon_i$ drawn randomly from a uniform distribution $[-W/2, W/2]$. The off-diagonal entries represent nearest-neighbor hoppings $-t$ within the slice.
-    \item \textbf{Site-Diluted Quantum Percolation Model:} Sites are randomly removed with probability $1-p$. For occupied sites, $\epsilon_i = 0$. For vacant sites, $\epsilon_i = V_{\text{absent}} \to \infty$, and all associated hopping terms to neighboring sites are set to $0$ to completely decouple them.
+    \item \textbf{Site-Diluted Quantum Percolation Model:} Sites are randomly removed with probability $1-p$. For occupied sites, $\epsilon_i = 0$. Vacant sites are represented by a large finite onsite energy $V_{\text{abs}}$, with all in-plane hopping terms to neighboring vacant sites set to $0$. The regulator is converged explicitly; production calculations use $V_{\text{abs}}=10^7 t$ and precision fits retain only widths where the remaining regulator dependence is below the target systematic uncertainty.
 \end{enumerate}
 
 The global transmission across the system is defined by the macroscopic matrix product $\mathcal{M}_L$:
