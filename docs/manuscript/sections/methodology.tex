@@ -70,4 +70,4 @@ For robust numerical fitting, the non-linear scaling function $F$ in Eq. \ref{eq
 \end{equation}
 where $a_{j,k}$ are the expansion coefficients, and the scaling variables are expanded as polynomials $\chi_r(x) = \sum b_m (x - x_c)^m$ and $\chi_i(x) = \sum c_m (x - x_c)^m$.
 
-To compute confidence intervals for $x_c$ and $\nu$, we resample the stored per-realization $\Lambda_M$ values and refit the model. Polynomial and correction coefficients are profiled by weighted linear least squares, leaving only $x_c$, $\nu$, and optionally the irrelevant exponent as nonlinear parameters.
+To compute confidence intervals for $x_c$ and $\nu$, we resample the stored per-realization $\Lambda_M$ values and refit the model. Polynomial and correction coefficients are profiled by weighted linear least squares, leaving only $x_c$, $\nu$, and optionally the irrelevant exponent as nonlinear parameters. Bar-length, vacancy-regulator, QR-method, boundary-condition, and fit-model variations are evaluated separately and are not included in the statistical bootstrap error.
