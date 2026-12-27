@@ -90,10 +90,12 @@ def main() -> None:
         def fit_values(xs, start):
             def residual(theta):
                 return (theta[0] + theta[1] * m ** (-theta[2]) - xs) / span
+            lower = np.array([float(np.min(xs) - span), -100 * span, 0.05])
+            upper = np.array([float(np.max(xs) + span), 100 * span, 5.0])
+            start = np.clip(np.asarray(start, dtype=float), lower + 1e-12, upper - 1e-12)
             return least_squares(
                 residual, start,
-                bounds=([float(np.min(xs) - span), -100 * span, 0.05],
-                        [float(np.max(xs) + span), 100 * span, 5.0]),
+                bounds=(lower, upper),
                 max_nfev=5000,
             )
 

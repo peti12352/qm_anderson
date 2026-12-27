@@ -8,7 +8,7 @@ Updated 27 December 2026 after the independent data, manuscript, literature, and
 - The archived SC Anderson data are usable. With the literature-motivated correction exponent `y=2.8`, the quartic fit gives `W_c=16.47965`, `nu=1.57258`, `chi2/dof=2.651`. The legacy `y=1.12` fit is model-dependent and should not be the default.
 - The archived SC dilution data are pilot data only. Crossings are `0.482239` (M=8,10) and `0.502232` (M=10,12); the two-width `p_q=0.51670` is not a controlled measurement.
 - `data/sc_dilution.h5` is an exact duplicate of `data/sc_dilution_E3p1.h5`, not an E=0 dataset. No genuine archived E=0 dilution file or BCC file exists.
-- No BCC simulation has been run. The BCC solver now has clean-lattice and QR references, but still needs the published Anderson benchmark before dilution production.
+- No BCC dilution simulation has been run. The BCC Anderson pilot (M=5,7,9, L=10000, N=100) gives `W_c=20.73 +/- 0.17`, `nu=1.79 +/- 0.20`, a provisional pass against `20.85`, `1.61`. M=9 and M=11 runs at L=20000, N=200 are queued.
 
 Details: `docs/audits/archived_data_audit.md`, `docs/audits/manuscript_physics_audit.md`, and `docs/audits/solver_validation.md`.
 

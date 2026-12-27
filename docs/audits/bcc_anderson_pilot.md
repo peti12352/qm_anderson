@@ -1,0 +1,25 @@
+# BCC Anderson pilot
+
+Date: 2026-12-27. Data: `data/bcc_anderson_pilot.h5`, produced on the Tesla T4 with odd widths M=5,7,9, E=0, L=10000, N=100 per point, and W=20.30..21.50.
+
+## Purpose
+
+Validate the BCC geometry, bandwidth, disorder normalization, transfer matrix, and FSS against Eilmes, Fischer, and Römer (2008): W_c=20.85(1), nu=1.61(1).
+
+## Results
+
+The variable-projection fit with y=2.8 and a cubic scaling function gives
+
+```
+W_c = 20.7335 +/- 0.1715 (stat)
+nu  = 1.7937 +/- 0.2035 (stat)
+chi2/dof = 1.874
+```
+
+The central values are compatible with the literature benchmark at the current precision. The exponent is higher than 1.61 but consistent within about one standard error. The raw curves have the expected metallic/localized ordering, but the M=7,9 pair shows multiple small crossings due to finite-size/statistical wiggles; a crossing extrapolation is not stable.
+
+## Assessment
+
+- **Operational geometry/solver sanity: pass.** Smooth Lambda(W), expected ordering with M, finite checkpoints, and small statistical errors.
+- **Literature benchmark: provisional pass.** W_c and nu are compatible at the quoted precision, but the result is not yet a robust precision validation.
+- **Next step:** M=9 and M=11 production runs at L=20000, N=200 are queued. These should reduce length and size systematics and provide a cleaner benchmark before BCC dilution production.

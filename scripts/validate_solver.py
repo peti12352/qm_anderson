@@ -167,6 +167,7 @@ def compare_one(lattice: str, M: int, L: int = 200, W: float = 5.0,
     reference_gamma = reference[n - 1]
     return {
         "lattice": lattice, "M": M, "L": L, "W": W, "p": p, "E": E,
+        "absent_energy": absent_energy,
         "actual_gamma_min": float(actual_gamma),
         "reference_gamma_min": float(reference_gamma),
         "relative_error": float(abs(actual_gamma - reference_gamma) / abs(reference_gamma)),

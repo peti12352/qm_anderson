@@ -322,6 +322,19 @@ class TestIndependentReferences:
         assert abs(g1[n - 1] - g2[n - 1]) / abs(g1[n - 1]) < 1e-4
 
     @pytest.mark.slow
+    def test_vacancy_regulator_converged_at_m8(self):
+        """The production dilution regulator must be converged at M=8."""
+        from src.tmm import make_tmm_fns
+        M, L, E, p = 8, 10_000, 3.1, 0.505
+        key = jax.random.PRNGKey(11)
+        f1, _ = make_tmm_fns(M, "sc", E=E, absent_energy=1e6)
+        f2, _ = make_tmm_fns(M, "sc", E=E, absent_energy=1e8)
+        g1 = np.asarray(f1(key, L, 0.0, p))
+        g2 = np.asarray(f2(key, L, 0.0, p))
+        n = M * M
+        assert abs(g1[n - 1] - g2[n - 1]) / abs(g2[n - 1]) < 1e-5
+
+    @pytest.mark.slow
     def test_bcc_qr_methods_agree_at_production_length(self):
         """The real untwisted BCC path must agree with Householder at L=10000."""
         from src.tmm import make_tmm_fns

@@ -1,0 +1,1762 @@
+{
+  "title": "SC dilution E=3.1 size-convergence analysis",
+  "reference": {
+    "name": "Ujfalusi-Varga PRB 90, 174203 (2014), Table II",
+    "p_q": 0.50628,
+    "literature_interval": [
+      0.50606,
+      0.50647
+    ]
+  },
+  "input_inventory": {
+    "inputs": [
+      {
+        "path": "data\\sc_dilution_E3p1.h5",
+        "exists": true,
+        "role": "archived",
+        "widths_present": [
+          4,
+          6,
+          8,
+          10,
+          12
+        ],
+        "widths_loaded": [
+          8,
+          10,
+          12
+        ],
+        "new_widths_loaded": [
+          8,
+          10,
+          12
+        ],
+        "metadata": {
+          "E": 3.1,
+          "L": 10000,
+          "M_list": [
+            4,
+            6,
+            8,
+            10,
+            12
+          ],
+          "W": 0.0,
+          "lattice": "sc",
+          "n_real": 500,
+          "run_type": "quantum_percolation",
+          "t": 1.0,
+          "x_values": [
+            0.4,
+            0.41294117647058826,
+            0.4258823529411765,
+            0.4388235294117647,
+            0.45176470588235296,
+            0.4647058823529412,
+            0.47,
+            0.475,
+            0.4776470588235294,
+            0.48,
+            0.485,
+            0.49,
+            0.49058823529411766,
+            0.495,
+            0.5,
+            0.5035294117647059,
+            0.505,
+            0.51,
+            0.515,
+            0.5164705882352941,
+            0.52,
+            0.525,
+            0.5294117647058824,
+            0.53,
+            0.535,
+            0.54,
+            0.5423529411764706,
+            0.5552941176470588,
+            0.5682352941176471,
+            0.5811764705882353,
+            0.5941176470588235,
+            0.6070588235294118,
+            0.62
+          ]
+        }
+      },
+      {
+        "path": "data\\sc_dilution_E3p1_M14_pilot.h5",
+        "exists": false,
+        "role": "optional"
+      },
+      {
+        "path": "data\\sc_dilution_E3p1_M16.h5",
+        "exists": false,
+        "role": "optional"
+      }
+    ],
+    "widths_loaded": [
+      8,
+      10,
+      12
+    ],
+    "excluded_widths_present": [
+      4,
+      6
+    ],
+    "exclusion_reason": "M=4 and M=6 are excluded from precision crossings and FSS because the vacancy regulator is not converged at those widths.",
+    "duplicate_policy": "Inputs are considered in archived-then-optional order. Identical duplicate (M,p) rows are ignored; conflicting duplicates keep the earlier input and produce a warning. Unique p points for an existing width are merged.",
+    "merge_warnings": [],
+    "jax_import_shim_used": false
+  },
+  "crossing_window": [
+    0.46,
+    0.54
+  ],
+  "crossings": [
+    {
+      "M1": 8,
+      "M2": 10,
+      "x": 0.4822391887432613,
+      "bracket": [
+        0.48,
+        0.485
+      ],
+      "delta_from_reference": -0.024040811256738626,
+      "n_shared_points": 33,
+      "lambda_M1_left": 0.3993477856969745,
+      "lambda_M2_left": 0.3977854923043146,
+      "lambda_M1_right": 0.4218650763667885,
+      "lambda_M2_right": 0.42379130844426033,
+      "delta_lambda_left": 0.001562293392659897,
+      "delta_lambda_right": -0.0019262320774718344,
+      "L_M1": 10000,
+      "L_M2": 10000,
+      "source_M1": "data\\sc_dilution_E3p1.h5",
+      "source_M2": "data\\sc_dilution_E3p1.h5"
+    },
+    {
+      "M1": 8,
+      "M2": 12,
+      "x": 0.49050362212623966,
+      "bracket": [
+        0.49,
+        0.49058823529411766
+      ],
+      "delta_from_reference": -0.015776377873760294,
+      "n_shared_points": 33,
+      "lambda_M1_left": 0.4462656647342501,
+      "lambda_M2_left": 0.44510600931630157,
+      "lambda_M1_right": 0.44878237605215354,
+      "lambda_M2_right": 0.4489772088711405,
+      "delta_lambda_left": 0.0011596554179485463,
+      "delta_lambda_right": -0.00019483281898696747,
+      "L_M1": 10000,
+      "L_M2": 10000,
+      "source_M1": "data\\sc_dilution_E3p1.h5",
+      "source_M2": "data\\sc_dilution_E3p1.h5"
+    },
+    {
+      "M1": 10,
+      "M2": 12,
+      "x": 0.5022322712841056,
+      "bracket": [
+        0.5,
+        0.5035294117647059
+      ],
+      "delta_from_reference": -0.0040477287158943165,
+      "n_shared_points": 33,
+      "lambda_M1_left": 0.5102727388869114,
+      "lambda_M2_left": 0.5088965546275516,
+      "lambda_M1_right": 0.5330680530493341,
+      "lambda_M2_right": 0.5338677337710686,
+      "delta_lambda_left": 0.001376184259359814,
+      "delta_lambda_right": -0.0007996807217344193,
+      "L_M1": 10000,
+      "L_M2": 10000,
+      "source_M1": "data\\sc_dilution_E3p1.h5",
+      "source_M2": "data\\sc_dilution_E3p1.h5"
+    }
+  ],
+  "crossing_pair_status": [
+    {
+      "M1": 8,
+      "M2": 10,
+      "n_shared_points": 33,
+      "n_crossings": 1,
+      "status": "crossing_found"
+    },
+    {
+      "M1": 8,
+      "M2": 12,
+      "n_shared_points": 33,
+      "n_crossings": 1,
+      "status": "crossing_found"
+    },
+    {
+      "M1": 10,
+      "M2": 12,
+      "n_shared_points": 33,
+      "n_crossings": 1,
+      "status": "crossing_found"
+    }
+  ],
+  "adjacent_width_drift": {
+    "selected_adjacent_crossings": [
+      {
+        "M1": 8,
+        "M2": 10,
+        "x": 0.4822391887432613,
+        "bracket": [
+          0.48,
+          0.485
+        ],
+        "delta_from_reference": -0.024040811256738626,
+        "n_candidate_crossings": 1,
+        "selection_rule": "largest absolute secant slope; literature value not used for branch selection"
+      },
+      {
+        "M1": 10,
+        "M2": 12,
+        "x": 0.5022322712841056,
+        "bracket": [
+          0.5,
+          0.5035294117647059
+        ],
+        "delta_from_reference": -0.0040477287158943165,
+        "n_candidate_crossings": 1,
+        "selection_rule": "largest absolute secant slope; literature value not used for branch selection"
+      }
+    ],
+    "drifts": [
+      {
+        "from_pair": [
+          8,
+          10
+        ],
+        "to_pair": [
+          10,
+          12
+        ],
+        "from_x": 0.4822391887432613,
+        "to_x": 0.5022322712841056,
+        "delta_x": 0.01999308254084431,
+        "delta_M_eff": 2.020202020202019,
+        "slope_per_M": 0.00989657585771794
+      }
+    ]
+  },
+  "fss_settings": {
+    "y_irrel": 2.8,
+    "y_fitted": false,
+    "poly_orders": [
+      2,
+      3,
+      4
+    ],
+    "windows": [
+      [
+        0.46,
+        0.54
+      ],
+      [
+        0.48,
+        0.54
+      ],
+      [
+        0.48,
+        0.52
+      ],
+      [
+        0.49,
+        0.53
+      ],
+      [
+        0.5,
+        0.54
+      ]
+    ],
+    "n_corrections": 1,
+    "bootstrap": 50,
+    "crossing_bootstrap": 0,
+    "seed": 20261227
+  },
+  "fits": [
+    {
+      "width_set": "all_available",
+      "widths": [
+        8,
+        10,
+        12
+      ],
+      "window": [
+        0.46,
+        0.54
+      ],
+      "poly_order": 2,
+      "y_irrel": 2.8,
+      "y_fitted": false,
+      "n_data": 63,
+      "n_data_by_width": {
+        "8": 21,
+        "10": 21,
+        "12": 21
+      },
+      "n_realizations_by_width": {
+        "8": [
+          500
+        ],
+        "10": [
+          500
+        ],
+        "12": [
+          500
+        ]
+      },
+      "n_params": 6,
+      "dof": 57,
+      "chi2": 289.4216374306504,
+      "chi2_dof": 5.077572586502638,
+      "converged": true,
+      "x_c": 0.5139436791494398,
+      "nu": 1.5330829781594384,
+      "b": -16.575313427865566,
+      "b_err": 0.44041795604854006,
+      "polynomial_coefficients": [
+        0.6335442823429099,
+        0.847286248376422,
+        0.4669132146661542
+      ],
+      "bootstrap": {
+        "n_requested": 50,
+        "method": "independent nonparametric resampling of raw Lambda_M realizations at each (M,p); central standard errors kept as weights",
+        "x_c": {
+          "n_valid": 50,
+          "std": 0.0004992619224694977,
+          "ci68": [
+            0.5133649912149926,
+            0.5142881957907628
+          ],
+          "ci95": [
+            0.5128431531698477,
+            0.5145486681339797
+          ],
+          "fraction_near_xc_bound": 0.0
+        },
+        "nu": {
+          "n_valid": 50,
+          "std": 0.011805507876605571,
+          "ci68": [
+            1.5230139118988844,
+            1.544988602521065
+          ],
+          "ci95": [
+            1.515024576026202,
+            1.5583691745885704
+          ]
+        },
+        "b_std": 0.44041795604854006,
+        "error": null
+      },
+      "reference_comparison": {
+        "name": "Ujfalusi-Varga PRB 90, 174203 (2014), Table II",
+        "p_q": 0.50628,
+        "delta_x_c": 0.007663679149439884,
+        "delta_over_bootstrap_std": 15.350017304610477,
+        "bootstrap_ci95": [
+          0.5128431531698477,
+          0.5145486681339797
+        ],
+        "bootstrap_ci95_contains_reference": false
+      },
+      "lengths_in_fit": [
+        10000
+      ],
+      "mixed_lengths": false,
+      "warnings": [
+        "VP FSS chi2/dof=5.078; model/window may be inadequate"
+      ],
+      "scope": "finite_size_pilot_constraint",
+      "asymptotic_claim": false
+    },
+    {
+      "width_set": "all_available",
+      "widths": [
+        8,
+        10,
+        12
+      ],
+      "window": [
+        0.46,
+        0.54
+      ],
+      "poly_order": 3,
+      "y_irrel": 2.8,
+      "y_fitted": false,
+      "n_data": 63,
+      "n_data_by_width": {
+        "8": 21,
+        "10": 21,
+        "12": 21
+      },
+      "n_realizations_by_width": {
+        "8": [
+          500
+        ],
+        "10": [
+          500
+        ],
+        "12": [
+          500
+        ]
+      },
+      "n_params": 7,
+      "dof": 56,
+      "chi2": 84.46648040692321,
+      "chi2_dof": 1.5083300072664858,
+      "converged": true,
+      "x_c": 0.514498902751914,
+      "nu": 1.5697035262404717,
+      "b": -16.748859574678146,
+      "b_err": 0.3578814463552221,
+      "polynomial_coefficients": [
+        0.636615397530659,
+        0.8842780550901489,
+        0.5825611135172791,
+        0.17609460564330007
+      ],
+      "bootstrap": {
+        "n_requested": 50,
+        "method": "independent nonparametric resampling of raw Lambda_M realizations at each (M,p); central standard errors kept as weights",
+        "x_c": {
+          "n_valid": 50,
+          "std": 0.00043855361448004,
+          "ci68": [
+            0.5141010437417757,
+            0.5149934261145342
+          ],
+          "ci95": [
+            0.5137913386976488,
+            0.515285608754903
+          ],
+          "fraction_near_xc_bound": 0.0
+        },
+        "nu": {
+          "n_valid": 50,
+          "std": 0.0098420718488146,
+          "ci68": [
+            1.5622229925507987,
+            1.5796456296128076
+          ],
+          "ci95": [
+            1.5572168551164474,
+            1.592539496405093
+          ]
+        },
+        "b_std": 0.3578814463552221,
+        "error": null
+      },
+      "reference_comparison": {
+        "name": "Ujfalusi-Varga PRB 90, 174203 (2014), Table II",
+        "p_q": 0.50628,
+        "delta_x_c": 0.008218902751914059,
+        "delta_over_bootstrap_std": 18.74093036870439,
+        "bootstrap_ci95": [
+          0.5137913386976488,
+          0.515285608754903
+        ],
+        "bootstrap_ci95_contains_reference": false
+      },
+      "lengths_in_fit": [
+        10000
+      ],
+      "mixed_lengths": false,
+      "warnings": [],
+      "scope": "finite_size_pilot_constraint",
+      "asymptotic_claim": false
+    },
+    {
+      "width_set": "all_available",
+      "widths": [
+        8,
+        10,
+        12
+      ],
+      "window": [
+        0.46,
+        0.54
+      ],
+      "poly_order": 4,
+      "y_irrel": 2.8,
+      "y_fitted": false,
+      "n_data": 63,
+      "n_data_by_width": {
+        "8": 21,
+        "10": 21,
+        "12": 21
+      },
+      "n_realizations_by_width": {
+        "8": [
+          500
+        ],
+        "10": [
+          500
+        ],
+        "12": [
+          500
+        ]
+      },
+      "n_params": 8,
+      "dof": 55,
+      "chi2": 81.66790703257129,
+      "chi2_dof": 1.4848710369558418,
+      "converged": true,
+      "x_c": 0.5145544453660869,
+      "nu": 1.5696707962346133,
+      "b": -16.776742539080914,
+      "b_err": 0.407094617713419,
+      "polynomial_coefficients": [
+        0.6369642434928258,
+        0.8829916139576357,
+        0.5871855220758901,
+        0.2398707526000542,
+        0.10447465322003464
+      ],
+      "bootstrap": {
+        "n_requested": 50,
+        "method": "independent nonparametric resampling of raw Lambda_M realizations at each (M,p); central standard errors kept as weights",
+        "x_c": {
+          "n_valid": 50,
+          "std": 0.00046188930929023334,
+          "ci68": [
+            0.514131017769237,
+            0.5149675060038242
+          ],
+          "ci95": [
+            0.5136763447026704,
+            0.5153458727870892
+          ],
+          "fraction_near_xc_bound": 0.0
+        },
+        "nu": {
+          "n_valid": 50,
+          "std": 0.013312222821650864,
+          "ci68": [
+            1.5539502831550456,
+            1.580089171844989
+          ],
+          "ci95": [
+            1.5470431150418726,
+            1.5921447745615003
+          ]
+        },
+        "b_std": 0.407094617713419,
+        "error": null
+      },
+      "reference_comparison": {
+        "name": "Ujfalusi-Varga PRB 90, 174203 (2014), Table II",
+        "p_q": 0.50628,
+        "delta_x_c": 0.008274445366086902,
+        "delta_over_bootstrap_std": 17.91434700838153,
+        "bootstrap_ci95": [
+          0.5136763447026704,
+          0.5153458727870892
+        ],
+        "bootstrap_ci95_contains_reference": false
+      },
+      "lengths_in_fit": [
+        10000
+      ],
+      "mixed_lengths": false,
+      "warnings": [],
+      "scope": "finite_size_pilot_constraint",
+      "asymptotic_claim": false
+    },
+    {
+      "width_set": "all_available",
+      "widths": [
+        8,
+        10,
+        12
+      ],
+      "window": [
+        0.48,
+        0.54
+      ],
+      "poly_order": 2,
+      "y_irrel": 2.8,
+      "y_fitted": false,
+      "n_data": 51,
+      "n_data_by_width": {
+        "8": 17,
+        "10": 17,
+        "12": 17
+      },
+      "n_realizations_by_width": {
+        "8": [
+          500
+        ],
+        "10": [
+          500
+        ],
+        "12": [
+          500
+        ]
+      },
+      "n_params": 6,
+      "dof": 45,
+      "chi2": 81.18100772737269,
+      "chi2_dof": 1.8040223939416153,
+      "converged": true,
+      "x_c": 0.5152849628639892,
+      "nu": 1.5091753200169478,
+      "b": -17.549516826952193,
+      "b_err": 0.4009323190773569,
+      "polynomial_coefficients": [
+        0.6443723661023589,
+        0.847131120592317,
+        0.49511307404367316
+      ],
+      "bootstrap": {
+        "n_requested": 50,
+        "method": "independent nonparametric resampling of raw Lambda_M realizations at each (M,p); central standard errors kept as weights",
+        "x_c": {
+          "n_valid": 50,
+          "std": 0.00046618373619943074,
+          "ci68": [
+            0.514929913276735,
+            0.5157638507384794
+          ],
+          "ci95": [
+            0.5144567190953092,
+            0.5160683614567737
+          ],
+          "fraction_near_xc_bound": 0.0
+        },
+        "nu": {
+          "n_valid": 50,
+          "std": 0.010433302913046756,
+          "ci68": [
+            1.4973254862088863,
+            1.518858162705316
+          ],
+          "ci95": [
+            1.488302633616377,
+            1.525371395608355
+          ]
+        },
+        "b_std": 0.4009323190773569,
+        "error": null
+      },
+      "reference_comparison": {
+        "name": "Ujfalusi-Varga PRB 90, 174203 (2014), Table II",
+        "p_q": 0.50628,
+        "delta_x_c": 0.009004962863989219,
+        "delta_over_bootstrap_std": 19.31633852652669,
+        "bootstrap_ci95": [
+          0.5144567190953092,
+          0.5160683614567737
+        ],
+        "bootstrap_ci95_contains_reference": false
+      },
+      "lengths_in_fit": [
+        10000
+      ],
+      "mixed_lengths": false,
+      "warnings": [],
+      "scope": "finite_size_pilot_constraint",
+      "asymptotic_claim": false
+    },
+    {
+      "width_set": "all_available",
+      "widths": [
+        8,
+        10,
+        12
+      ],
+      "window": [
+        0.48,
+        0.54
+      ],
+      "poly_order": 3,
+      "y_irrel": 2.8,
+      "y_fitted": false,
+      "n_data": 51,
+      "n_data_by_width": {
+        "8": 17,
+        "10": 17,
+        "12": 17
+      },
+      "n_realizations_by_width": {
+        "8": [
+          500
+        ],
+        "10": [
+          500
+        ],
+        "12": [
+          500
+        ]
+      },
+      "n_params": 7,
+      "dof": 44,
+      "chi2": 59.9458233503353,
+      "chi2_dof": 1.362405076143984,
+      "converged": true,
+      "x_c": 0.5153751369786487,
+      "nu": 1.530507709509208,
+      "b": -17.547952271157932,
+      "b_err": 0.5642371797234167,
+      "polynomial_coefficients": [
+        0.6445566287244725,
+        0.8630259350847788,
+        0.5480015991880351,
+        0.12941978112906954
+      ],
+      "bootstrap": {
+        "n_requested": 50,
+        "method": "independent nonparametric resampling of raw Lambda_M realizations at each (M,p); central standard errors kept as weights",
+        "x_c": {
+          "n_valid": 50,
+          "std": 0.0006306558528474137,
+          "ci68": [
+            0.5146574413668066,
+            0.5159770518147658
+          ],
+          "ci95": [
+            0.5143585954838503,
+            0.5165804080232683
+          ],
+          "fraction_near_xc_bound": 0.0
+        },
+        "nu": {
+          "n_valid": 50,
+          "std": 0.017280906741096072,
+          "ci68": [
+            1.5116133427155873,
+            1.546667861299919
+          ],
+          "ci95": [
+            1.500148878110503,
+            1.560394774084751
+          ]
+        },
+        "b_std": 0.5642371797234167,
+        "error": null
+      },
+      "reference_comparison": {
+        "name": "Ujfalusi-Varga PRB 90, 174203 (2014), Table II",
+        "p_q": 0.50628,
+        "delta_x_c": 0.009095136978648721,
+        "delta_over_bootstrap_std": 14.421711837897233,
+        "bootstrap_ci95": [
+          0.5143585954838503,
+          0.5165804080232683
+        ],
+        "bootstrap_ci95_contains_reference": false
+      },
+      "lengths_in_fit": [
+        10000
+      ],
+      "mixed_lengths": false,
+      "warnings": [],
+      "scope": "finite_size_pilot_constraint",
+      "asymptotic_claim": false
+    },
+    {
+      "width_set": "all_available",
+      "widths": [
+        8,
+        10,
+        12
+      ],
+      "window": [
+        0.48,
+        0.54
+      ],
+      "poly_order": 4,
+      "y_irrel": 2.8,
+      "y_fitted": false,
+      "n_data": 51,
+      "n_data_by_width": {
+        "8": 17,
+        "10": 17,
+        "12": 17
+      },
+      "n_realizations_by_width": {
+        "8": [
+          500
+        ],
+        "10": [
+          500
+        ],
+        "12": [
+          500
+        ]
+      },
+      "n_params": 8,
+      "dof": 43,
+      "chi2": 59.866079847681284,
+      "chi2_dof": 1.3922344150623553,
+      "converged": true,
+      "x_c": 0.5153623026284803,
+      "nu": 1.5305213694859183,
+      "b": -17.5412185147299,
+      "b_err": 0.536686343106813,
+      "polynomial_coefficients": [
+        0.6444470688122124,
+        0.8633655728135056,
+        0.5493845524613243,
+        0.1144482402069387,
+        -0.04699837300763464
+      ],
+      "bootstrap": {
+        "n_requested": 50,
+        "method": "independent nonparametric resampling of raw Lambda_M realizations at each (M,p); central standard errors kept as weights",
+        "x_c": {
+          "n_valid": 50,
+          "std": 0.0006075676623671509,
+          "ci68": [
+            0.5146279228504108,
+            0.5158625701118233
+          ],
+          "ci95": [
+            0.5141763615172404,
+            0.5162202971352923
+          ],
+          "fraction_near_xc_bound": 0.0
+        },
+        "nu": {
+          "n_valid": 50,
+          "std": 0.014879213434419227,
+          "ci68": [
+            1.5179209044598558,
+            1.5483344598750082
+          ],
+          "ci95": [
+            1.5016601613359102,
+            1.5566103500616921
+          ]
+        },
+        "b_std": 0.536686343106813,
+        "error": null
+      },
+      "reference_comparison": {
+        "name": "Ujfalusi-Varga PRB 90, 174203 (2014), Table II",
+        "p_q": 0.50628,
+        "delta_x_c": 0.00908230262848031,
+        "delta_over_bootstrap_std": 14.948627438620834,
+        "bootstrap_ci95": [
+          0.5141763615172404,
+          0.5162202971352923
+        ],
+        "bootstrap_ci95_contains_reference": false
+      },
+      "lengths_in_fit": [
+        10000
+      ],
+      "mixed_lengths": false,
+      "warnings": [],
+      "scope": "finite_size_pilot_constraint",
+      "asymptotic_claim": false
+    },
+    {
+      "width_set": "all_available",
+      "widths": [
+        8,
+        10,
+        12
+      ],
+      "window": [
+        0.48,
+        0.52
+      ],
+      "poly_order": 2,
+      "y_irrel": 2.8,
+      "y_fitted": false,
+      "n_data": 36,
+      "n_data_by_width": {
+        "8": 12,
+        "10": 12,
+        "12": 12
+      },
+      "n_realizations_by_width": {
+        "8": [
+          500
+        ],
+        "10": [
+          500
+        ],
+        "12": [
+          500
+        ]
+      },
+      "n_params": 6,
+      "dof": 30,
+      "chi2": 46.454336521251236,
+      "chi2_dof": 1.548477884041708,
+      "converged": true,
+      "x_c": 0.5151751370807551,
+      "nu": 1.5489918156700324,
+      "b": -17.15800863160966,
+      "b_err": 0.6692938718307336,
+      "polynomial_coefficients": [
+        0.6423645984769225,
+        0.8703966836885993,
+        0.506244658586687
+      ],
+      "bootstrap": {
+        "n_requested": 50,
+        "method": "independent nonparametric resampling of raw Lambda_M realizations at each (M,p); central standard errors kept as weights",
+        "x_c": {
+          "n_valid": 50,
+          "std": 0.0007144905350152513,
+          "ci68": [
+            0.5144869527856896,
+            0.5159144874545476
+          ],
+          "ci95": [
+            0.5137796224026677,
+            0.5163320327242105
+          ],
+          "fraction_near_xc_bound": 0.0
+        },
+        "nu": {
+          "n_valid": 50,
+          "std": 0.02494927689196046,
+          "ci68": [
+            1.527020531562593,
+            1.5770252048189652
+          ],
+          "ci95": [
+            1.5100071869949137,
+            1.5963495579031228
+          ]
+        },
+        "b_std": 0.6692938718307336,
+        "error": null
+      },
+      "reference_comparison": {
+        "name": "Ujfalusi-Varga PRB 90, 174203 (2014), Table II",
+        "p_q": 0.50628,
+        "delta_x_c": 0.008895137080755178,
+        "delta_over_bootstrap_std": 12.449621996133658,
+        "bootstrap_ci95": [
+          0.5137796224026677,
+          0.5163320327242105
+        ],
+        "bootstrap_ci95_contains_reference": false
+      },
+      "lengths_in_fit": [
+        10000
+      ],
+      "mixed_lengths": false,
+      "warnings": [],
+      "scope": "finite_size_pilot_constraint",
+      "asymptotic_claim": false
+    },
+    {
+      "width_set": "all_available",
+      "widths": [
+        8,
+        10,
+        12
+      ],
+      "window": [
+        0.48,
+        0.52
+      ],
+      "poly_order": 3,
+      "y_irrel": 2.8,
+      "y_fitted": false,
+      "n_data": 36,
+      "n_data_by_width": {
+        "8": 12,
+        "10": 12,
+        "12": 12
+      },
+      "n_realizations_by_width": {
+        "8": [
+          500
+        ],
+        "10": [
+          500
+        ],
+        "12": [
+          500
+        ]
+      },
+      "n_params": 7,
+      "dof": 29,
+      "chi2": 40.09134694099911,
+      "chi2_dof": 1.382460239344797,
+      "converged": true,
+      "x_c": 0.5152534489453598,
+      "nu": 1.5654061008331828,
+      "b": -17.11404203695716,
+      "b_err": 0.7283083706920481,
+      "polynomial_coefficients": [
+        0.642827675672524,
+        0.8943194675535883,
+        0.6191455808646049,
+        0.2199640460807926
+      ],
+      "bootstrap": {
+        "n_requested": 50,
+        "method": "independent nonparametric resampling of raw Lambda_M realizations at each (M,p); central standard errors kept as weights",
+        "x_c": {
+          "n_valid": 50,
+          "std": 0.0008173710104540062,
+          "ci68": [
+            0.5143414714578536,
+            0.5159826597608848
+          ],
+          "ci95": [
+            0.5139046268255896,
+            0.5166177150495703
+          ],
+          "fraction_near_xc_bound": 0.0
+        },
+        "nu": {
+          "n_valid": 50,
+          "std": 0.029262083255254413,
+          "ci68": [
+            1.5370218482118239,
+            1.589883898983236
+          ],
+          "ci95": [
+            1.5130912534680945,
+            1.6233152524029755
+          ]
+        },
+        "b_std": 0.7283083706920481,
+        "error": null
+      },
+      "reference_comparison": {
+        "name": "Ujfalusi-Varga PRB 90, 174203 (2014), Table II",
+        "p_q": 0.50628,
+        "delta_x_c": 0.008973448945359896,
+        "delta_over_bootstrap_std": 10.978428193062074,
+        "bootstrap_ci95": [
+          0.5139046268255896,
+          0.5166177150495703
+        ],
+        "bootstrap_ci95_contains_reference": false
+      },
+      "lengths_in_fit": [
+        10000
+      ],
+      "mixed_lengths": false,
+      "warnings": [],
+      "scope": "finite_size_pilot_constraint",
+      "asymptotic_claim": false
+    },
+    {
+      "width_set": "all_available",
+      "widths": [
+        8,
+        10,
+        12
+      ],
+      "window": [
+        0.48,
+        0.52
+      ],
+      "poly_order": 4,
+      "y_irrel": 2.8,
+      "y_fitted": false,
+      "n_data": 36,
+      "n_data_by_width": {
+        "8": 12,
+        "10": 12,
+        "12": 12
+      },
+      "n_realizations_by_width": {
+        "8": [
+          500
+        ],
+        "10": [
+          500
+        ],
+        "12": [
+          500
+        ]
+      },
+      "n_params": 8,
+      "dof": 28,
+      "chi2": 40.06938524932863,
+      "chi2_dof": 1.4310494731903083,
+      "converged": true,
+      "x_c": 0.5152672908393396,
+      "nu": 1.565122457501344,
+      "b": -17.12570948189778,
+      "b_err": 0.5304464567934528,
+      "polynomial_coefficients": [
+        0.6429365265782896,
+        0.8947839264139609,
+        0.6328186157130006,
+        0.29925351054189514,
+        0.13090393087932597
+      ],
+      "bootstrap": {
+        "n_requested": 50,
+        "method": "independent nonparametric resampling of raw Lambda_M realizations at each (M,p); central standard errors kept as weights",
+        "x_c": {
+          "n_valid": 50,
+          "std": 0.0006161738050102651,
+          "ci68": [
+            0.5147562491490157,
+            0.515932087363867
+          ],
+          "ci95": [
+            0.5142756141611551,
+            0.5166614869293998
+          ],
+          "fraction_near_xc_bound": 0.0
+        },
+        "nu": {
+          "n_valid": 50,
+          "std": 0.024220237794892248,
+          "ci68": [
+            1.54723768941755,
+            1.585608088312204
+          ],
+          "ci95": [
+            1.5155343378966495,
+            1.608279797494494
+          ]
+        },
+        "b_std": 0.5304464567934528,
+        "error": null
+      },
+      "reference_comparison": {
+        "name": "Ujfalusi-Varga PRB 90, 174203 (2014), Table II",
+        "p_q": 0.50628,
+        "delta_x_c": 0.00898729083933969,
+        "delta_over_bootstrap_std": 14.58564250258897,
+        "bootstrap_ci95": [
+          0.5142756141611551,
+          0.5166614869293998
+        ],
+        "bootstrap_ci95_contains_reference": false
+      },
+      "lengths_in_fit": [
+        10000
+      ],
+      "mixed_lengths": false,
+      "warnings": [],
+      "scope": "finite_size_pilot_constraint",
+      "asymptotic_claim": false
+    },
+    {
+      "width_set": "all_available",
+      "widths": [
+        8,
+        10,
+        12
+      ],
+      "window": [
+        0.49,
+        0.53
+      ],
+      "poly_order": 2,
+      "y_irrel": 2.8,
+      "y_fitted": false,
+      "n_data": 39,
+      "n_data_by_width": {
+        "8": 13,
+        "10": 13,
+        "12": 13
+      },
+      "n_realizations_by_width": {
+        "8": [
+          500
+        ],
+        "10": [
+          500
+        ],
+        "12": [
+          500
+        ]
+      },
+      "n_params": 6,
+      "dof": 33,
+      "chi2": 41.75189622238582,
+      "chi2_dof": 1.2652089764359338,
+      "converged": true,
+      "x_c": 0.516193887371694,
+      "nu": 1.498946001762506,
+      "b": -18.423060413175886,
+      "b_err": 0.7240980961439576,
+      "polynomial_coefficients": [
+        0.6525081851680591,
+        0.8478748032117055,
+        0.5028065999026978
+      ],
+      "bootstrap": {
+        "n_requested": 50,
+        "method": "independent nonparametric resampling of raw Lambda_M realizations at each (M,p); central standard errors kept as weights",
+        "x_c": {
+          "n_valid": 50,
+          "std": 0.0007124066056124459,
+          "ci68": [
+            0.5153386851888201,
+            0.5167775821997334
+          ],
+          "ci95": [
+            0.5146715989363995,
+            0.5171819837976344
+          ],
+          "fraction_near_xc_bound": 0.0
+        },
+        "nu": {
+          "n_valid": 50,
+          "std": 0.023421190696132077,
+          "ci68": [
+            1.4782370364548403,
+            1.528910353906095
+          ],
+          "ci95": [
+            1.468302264303435,
+            1.5489269075246075
+          ]
+        },
+        "b_std": 0.7240980961439576,
+        "error": null
+      },
+      "reference_comparison": {
+        "name": "Ujfalusi-Varga PRB 90, 174203 (2014), Table II",
+        "p_q": 0.50628,
+        "delta_x_c": 0.009913887371694075,
+        "delta_over_bootstrap_std": 13.916052003997416,
+        "bootstrap_ci95": [
+          0.5146715989363995,
+          0.5171819837976344
+        ],
+        "bootstrap_ci95_contains_reference": false
+      },
+      "lengths_in_fit": [
+        10000
+      ],
+      "mixed_lengths": false,
+      "warnings": [],
+      "scope": "finite_size_pilot_constraint",
+      "asymptotic_claim": false
+    },
+    {
+      "width_set": "all_available",
+      "widths": [
+        8,
+        10,
+        12
+      ],
+      "window": [
+        0.49,
+        0.53
+      ],
+      "poly_order": 3,
+      "y_irrel": 2.8,
+      "y_fitted": false,
+      "n_data": 39,
+      "n_data_by_width": {
+        "8": 13,
+        "10": 13,
+        "12": 13
+      },
+      "n_realizations_by_width": {
+        "8": [
+          500
+        ],
+        "10": [
+          500
+        ],
+        "12": [
+          500
+        ]
+      },
+      "n_params": 7,
+      "dof": 32,
+      "chi2": 41.711236870177466,
+      "chi2_dof": 1.3034761521930458,
+      "converged": true,
+      "x_c": 0.5161890288246394,
+      "nu": 1.500894270410826,
+      "b": -18.413282144323667,
+      "b_err": 0.7152481728451608,
+      "polynomial_coefficients": [
+        0.6524239466866532,
+        0.8493099960007209,
+        0.5086109906215558,
+        0.018253738384402935
+      ],
+      "bootstrap": {
+        "n_requested": 50,
+        "method": "independent nonparametric resampling of raw Lambda_M realizations at each (M,p); central standard errors kept as weights",
+        "x_c": {
+          "n_valid": 50,
+          "std": 0.0007794343767998951,
+          "ci68": [
+            0.5155923071691315,
+            0.5172072735499864
+          ],
+          "ci95": [
+            0.5151292235546453,
+            0.517786932914376
+          ],
+          "fraction_near_xc_bound": 0.0
+        },
+        "nu": {
+          "n_valid": 50,
+          "std": 0.021119533359023,
+          "ci68": [
+            1.4809867808161048,
+            1.5213512400128508
+          ],
+          "ci95": [
+            1.4629710297895389,
+            1.5410464499646337
+          ]
+        },
+        "b_std": 0.7152481728451608,
+        "error": null
+      },
+      "reference_comparison": {
+        "name": "Ujfalusi-Varga PRB 90, 174203 (2014), Table II",
+        "p_q": 0.50628,
+        "delta_x_c": 0.009909028824639399,
+        "delta_over_bootstrap_std": 12.713102115565725,
+        "bootstrap_ci95": [
+          0.5151292235546453,
+          0.517786932914376
+        ],
+        "bootstrap_ci95_contains_reference": false
+      },
+      "lengths_in_fit": [
+        10000
+      ],
+      "mixed_lengths": false,
+      "warnings": [],
+      "scope": "finite_size_pilot_constraint",
+      "asymptotic_claim": false
+    },
+    {
+      "width_set": "all_available",
+      "widths": [
+        8,
+        10,
+        12
+      ],
+      "window": [
+        0.49,
+        0.53
+      ],
+      "poly_order": 4,
+      "y_irrel": 2.8,
+      "y_fitted": false,
+      "n_data": 39,
+      "n_data_by_width": {
+        "8": 13,
+        "10": 13,
+        "12": 13
+      },
+      "n_realizations_by_width": {
+        "8": [
+          500
+        ],
+        "10": [
+          500
+        ],
+        "12": [
+          500
+        ]
+      },
+      "n_params": 8,
+      "dof": 31,
+      "chi2": 39.29260712302583,
+      "chi2_dof": 1.2675034555814784,
+      "converged": true,
+      "x_c": 0.5163556251823836,
+      "nu": 1.4961913505261346,
+      "b": -18.522270446074756,
+      "b_err": 0.6652618411623408,
+      "polynomial_coefficients": [
+        0.6538202764336374,
+        0.8420949437039946,
+        0.4995078326841349,
+        0.37674786135776706,
+        1.226351068689205
+      ],
+      "bootstrap": {
+        "n_requested": 50,
+        "method": "independent nonparametric resampling of raw Lambda_M realizations at each (M,p); central standard errors kept as weights",
+        "x_c": {
+          "n_valid": 50,
+          "std": 0.0007052257855870163,
+          "ci68": [
+            0.5155060432469495,
+            0.516925067378901
+          ],
+          "ci95": [
+            0.5149218512326527,
+            0.5175300405363558
+          ],
+          "fraction_near_xc_bound": 0.0
+        },
+        "nu": {
+          "n_valid": 50,
+          "std": 0.02186471005892319,
+          "ci68": [
+            1.4816635346939357,
+            1.520133429881863
+          ],
+          "ci95": [
+            1.4539817299036715,
+            1.5363851061555887
+          ]
+        },
+        "b_std": 0.6652618411623408,
+        "error": null
+      },
+      "reference_comparison": {
+        "name": "Ujfalusi-Varga PRB 90, 174203 (2014), Table II",
+        "p_q": 0.50628,
+        "delta_x_c": 0.010075625182383696,
+        "delta_over_bootstrap_std": 14.287091295161508,
+        "bootstrap_ci95": [
+          0.5149218512326527,
+          0.5175300405363558
+        ],
+        "bootstrap_ci95_contains_reference": false
+      },
+      "lengths_in_fit": [
+        10000
+      ],
+      "mixed_lengths": false,
+      "warnings": [],
+      "scope": "finite_size_pilot_constraint",
+      "asymptotic_claim": false
+    },
+    {
+      "width_set": "all_available",
+      "widths": [
+        8,
+        10,
+        12
+      ],
+      "window": [
+        0.5,
+        0.54
+      ],
+      "poly_order": 2,
+      "y_irrel": 2.8,
+      "y_fitted": false,
+      "n_data": 36,
+      "n_data_by_width": {
+        "8": 12,
+        "10": 12,
+        "12": 12
+      },
+      "n_realizations_by_width": {
+        "8": [
+          500
+        ],
+        "10": [
+          500
+        ],
+        "12": [
+          500
+        ]
+      },
+      "n_params": 6,
+      "dof": 30,
+      "chi2": 37.596617492210925,
+      "chi2_dof": 1.2532205830736975,
+      "converged": true,
+      "x_c": 0.5167788776588264,
+      "nu": 1.4913939267077476,
+      "b": -18.86587302916896,
+      "b_err": 0.9392076717877826,
+      "polynomial_coefficients": [
+        0.6576165148567865,
+        0.8481221283992529,
+        0.5134281066885678
+      ],
+      "bootstrap": {
+        "n_requested": 50,
+        "method": "independent nonparametric resampling of raw Lambda_M realizations at each (M,p); central standard errors kept as weights",
+        "x_c": {
+          "n_valid": 50,
+          "std": 0.000977384458650506,
+          "ci68": [
+            0.5157607852128415,
+            0.517495050432403
+          ],
+          "ci95": [
+            0.5147362173366059,
+            0.518731417347407
+          ],
+          "fraction_near_xc_bound": 0.0
+        },
+        "nu": {
+          "n_valid": 50,
+          "std": 0.023409007173700497,
+          "ci68": [
+            1.4682586892316478,
+            1.512986291921043
+          ],
+          "ci95": [
+            1.4434289976570733,
+            1.5287841014315624
+          ]
+        },
+        "b_std": 0.9392076717877826,
+        "error": null
+      },
+      "reference_comparison": {
+        "name": "Ujfalusi-Varga PRB 90, 174203 (2014), Table II",
+        "p_q": 0.50628,
+        "delta_x_c": 0.0104988776588264,
+        "delta_over_bootstrap_std": 10.741809495643514,
+        "bootstrap_ci95": [
+          0.5147362173366059,
+          0.518731417347407
+        ],
+        "bootstrap_ci95_contains_reference": false
+      },
+      "lengths_in_fit": [
+        10000
+      ],
+      "mixed_lengths": false,
+      "warnings": [],
+      "scope": "finite_size_pilot_constraint",
+      "asymptotic_claim": false
+    },
+    {
+      "width_set": "all_available",
+      "widths": [
+        8,
+        10,
+        12
+      ],
+      "window": [
+        0.5,
+        0.54
+      ],
+      "poly_order": 3,
+      "y_irrel": 2.8,
+      "y_fitted": false,
+      "n_data": 36,
+      "n_data_by_width": {
+        "8": 12,
+        "10": 12,
+        "12": 12
+      },
+      "n_realizations_by_width": {
+        "8": [
+          500
+        ],
+        "10": [
+          500
+        ],
+        "12": [
+          500
+        ]
+      },
+      "n_params": 7,
+      "dof": 29,
+      "chi2": 36.85738634216654,
+      "chi2_dof": 1.2709443566264325,
+      "converged": true,
+      "x_c": 0.5167790705596091,
+      "nu": 1.4993607480142987,
+      "b": -18.873025566738633,
+      "b_err": 0.94585692114501,
+      "polynomial_coefficients": [
+        0.6576529359452131,
+        0.852716386073302,
+        0.5165936258473505,
+        0.11069506749609988
+      ],
+      "bootstrap": {
+        "n_requested": 50,
+        "method": "independent nonparametric resampling of raw Lambda_M realizations at each (M,p); central standard errors kept as weights",
+        "x_c": {
+          "n_valid": 50,
+          "std": 0.0010156512328377278,
+          "ci68": [
+            0.5159856902036394,
+            0.5180891077652121
+          ],
+          "ci95": [
+            0.5153106094226375,
+            0.519042599925028
+          ],
+          "fraction_near_xc_bound": 0.0
+        },
+        "nu": {
+          "n_valid": 50,
+          "std": 0.023132707469362024,
+          "ci68": [
+            1.4721058065696189,
+            1.5151709804229536
+          ],
+          "ci95": [
+            1.4534624415570232,
+            1.534955289889199
+          ]
+        },
+        "b_std": 0.94585692114501,
+        "error": null
+      },
+      "reference_comparison": {
+        "name": "Ujfalusi-Varga PRB 90, 174203 (2014), Table II",
+        "p_q": 0.50628,
+        "delta_x_c": 0.010499070559609192,
+        "delta_over_bootstrap_std": 10.337279392921925,
+        "bootstrap_ci95": [
+          0.5153106094226375,
+          0.519042599925028
+        ],
+        "bootstrap_ci95_contains_reference": false
+      },
+      "lengths_in_fit": [
+        10000
+      ],
+      "mixed_lengths": false,
+      "warnings": [],
+      "scope": "finite_size_pilot_constraint",
+      "asymptotic_claim": false
+    },
+    {
+      "width_set": "all_available",
+      "widths": [
+        8,
+        10,
+        12
+      ],
+      "window": [
+        0.5,
+        0.54
+      ],
+      "poly_order": 4,
+      "y_irrel": 2.8,
+      "y_fitted": false,
+      "n_data": 36,
+      "n_data_by_width": {
+        "8": 12,
+        "10": 12,
+        "12": 12
+      },
+      "n_realizations_by_width": {
+        "8": [
+          500
+        ],
+        "10": [
+          500
+        ],
+        "12": [
+          500
+        ]
+      },
+      "n_params": 8,
+      "dof": 28,
+      "chi2": 36.85596016579751,
+      "chi2_dof": 1.3162842916356254,
+      "converged": true,
+      "x_c": 0.5167760233928813,
+      "nu": 1.4994114366630185,
+      "b": -18.871412974391493,
+      "b_err": 0.8209808812495871,
+      "polynomial_coefficients": [
+        0.6576225669584245,
+        0.8526855698791708,
+        0.517804099511135,
+        0.11405161360056298,
+        -0.038989912968645755
+      ],
+      "bootstrap": {
+        "n_requested": 50,
+        "method": "independent nonparametric resampling of raw Lambda_M realizations at each (M,p); central standard errors kept as weights",
+        "x_c": {
+          "n_valid": 50,
+          "std": 0.0008238777932741369,
+          "ci68": [
+            0.5158337623321136,
+            0.5174095476625433
+          ],
+          "ci95": [
+            0.5152422172682393,
+            0.5180164588554625
+          ],
+          "fraction_near_xc_bound": 0.0
+        },
+        "nu": {
+          "n_valid": 50,
+          "std": 0.02633900266237403,
+          "ci68": [
+            1.4706858869756103,
+            1.5228731738100219
+          ],
+          "ci95": [
+            1.4451528339180941,
+            1.545513208956525
+          ]
+        },
+        "b_std": 0.8209808812495871,
+        "error": null
+      },
+      "reference_comparison": {
+        "name": "Ujfalusi-Varga PRB 90, 174203 (2014), Table II",
+        "p_q": 0.50628,
+        "delta_x_c": 0.01049602339288136,
+        "delta_over_bootstrap_std": 12.739781893100394,
+        "bootstrap_ci95": [
+          0.5152422172682393,
+          0.5180164588554625
+        ],
+        "bootstrap_ci95_contains_reference": false
+      },
+      "lengths_in_fit": [
+        10000
+      ],
+      "mixed_lengths": false,
+      "warnings": [],
+      "scope": "finite_size_pilot_constraint",
+      "asymptotic_claim": false
+    }
+  ],
+  "skipped_fits": [],
+  "fit_summary_by_width_set": {
+    "all_available": {
+      "n_fits": 15,
+      "x_c_min": 0.5139436791494398,
+      "x_c_max": 0.5167790705596091,
+      "x_c_median": 0.5153623026284803,
+      "delta_from_reference_min": 0.007663679149439884,
+      "delta_from_reference_max": 0.010499070559609192,
+      "n_bootstrap_ci95_contains_reference": 0,
+      "n_bootstrap_ci95_excludes_reference": 15,
+      "all_central_fits_converged": true,
+      "max_chi2_dof": 5.077572586502638
+    }
+  },
+  "largest_width_stability": [],
+  "readiness": {
+    "status": "ready_archived_smoke_test_passed",
+    "message": "Archived M=8,10,12 analysis completed. M14/M16 or other larger-width inputs are absent or incomplete, so larger-width size convergence remains pending.",
+    "archived_M8_10_12_complete": true,
+    "larger_widths_loaded": [],
+    "missing_M14": true,
+    "missing_M16": true,
+    "n_converged_fits": 15,
+    "n_total_fits": 15,
+    "jax_import_shim_used": false
+  },
+  "caveats": [
+    "M=4 and M=6 are excluded from all precision crossings and FSS fits because the vacancy regulator is not converged there.",
+    "The reported x_c and nu values are finite-size pilot constraints over the listed widths and windows, not asymptotic threshold determinations.",
+    "The irrelevant exponent y=2.8 is fixed, not fitted; polynomial-order and window spread are model/systematic diagnostics, not bootstrap errors.",
+    "Raw-realization bootstrap intervals quantify sampling uncertainty conditional on the chosen FSS ansatz and window; they do not include regulator, length, or model systematics.",
+    "The Ujfalusi-Varga value p_q=0.50628 is a literature comparison, not a fit constraint or proof of universality.",
+    "All loaded data use L=10000; length convergence is a separate gate and is not established by this script."
+  ]
+}
