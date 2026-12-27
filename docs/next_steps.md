@@ -18,19 +18,21 @@ The primary new result is the site-dilution quantum-percolation threshold `p_q(E
 
 Use odd BCC widths with untwisted transverse periodic boundaries. This matches the boundary-condition convention of Eilmes, Fischer, and Römer (2008), preserves time reversal, avoids the singular/twisted even-width path, and allows real `float64` arithmetic.
 
+Vacant sites are represented by a large finite onsite energy as a numerical regulator. Exact deletion produces zero-transmission cuts at fixed width, so the regulator must be converged explicitly. Production uses `Vabs=1e7`; precision SC fits use M>=8 and precision BCC fits use M>=9, with larger-regulator checks retained as systematics.
+
 ## Ordered run plan
 
 **Length convergence is now an active gate.** Paired scans with identical disorder keys show that the mean `Lambda_M` at `L=10000` is still changing: for SC M=10 at E=3.1, p=0.505 it changes by 1.58% from L=3000 to L=10000; for BCC M=7 at E=3.1, p=0.50 the change is 3.20%. Extended L=20000 and L=50000 checks are therefore required before fixing the production length. Do not assume the archived L=10000 data are asymptotic.
 
 ### 1. SC size convergence at E=3.1
 
-Run M=16 first, and M=14 if the timing budget permits, with `L=10000`, 500 realizations, and a fine p grid around 0.48-0.54. Retain a coarse grid to detect spurious crossings.
+Run M=14 first, and M=16 if the timing budget permits, with `L=20000`, 100 realizations for the pilot, `Vabs=1e7`, two-step QR, and batch size 50. Use a fine p grid around 0.48-0.54. Retain a coarse grid to detect spurious crossings. Precision fits exclude archived M=4,6 because the vacancy regulator is not converged there.
 
 Combine with archived M=8,10,12 data. Acceptance requires a new crossing near the published SC value `p_q=0.50628` and a stable extrapolation when the largest width is added. Do not force agreement by changing the fit window after seeing the result.
 
 ### 2. BCC Anderson benchmark
 
-At `E=0`, scan box disorder near `W_c=20.85` using odd M values, initially M=5,7,9,11 and then M=13,15 if needed. Use `L=10000` only after a length check at the largest width.
+At `E=0`, scan box disorder near `W_c=20.85` using odd M values, initially M=5,7,9,11 and then M=13,15 if needed. Use `L=20000` after a length check at the largest width. Two-step QR and batch size 50 are validated optimizations.
 
 Acceptance: `W_c` within about 0.15 of 20.85 and `nu` consistent with 1.6 within the size/model uncertainty. This validates BCC geometry, bandwidth, disorder normalization, and FSS together.
 
@@ -45,7 +47,7 @@ Use moderate L and N for exploration, odd widths, and identical boundary conditi
 
 ### 4. BCC production measurement
 
-At the selected energy, use at least four or five odd widths spanning roughly a factor of two, `L` validated by doubling, and at least 500 realizations per point (more near the threshold if needed).
+At the selected energy, use at least four or five odd widths spanning roughly a factor of two, with M>=9 for the vacancy regulator, `L` validated by doubling, `Vabs=1e7`, two-step QR, batch size 50, and at least 500 realizations per point (more near the threshold if needed).
 
 Acceptance requires:
 

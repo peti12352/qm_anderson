@@ -53,6 +53,7 @@ from __future__ import annotations
 import jax
 import jax.numpy as jnp
 
+from src.config import ABSENT_ENERGY
 from src.lattice import make_transfer_matrix_fn
 
 
@@ -120,6 +121,7 @@ def make_tmm_fns(
     qr_method: str = "auto",
     qr_interval: int = 1,
     burn_in: int = 0,
+    absent_energy: float = ABSENT_ENERGY,
 ):
     if qr_interval < 1:
         raise ValueError("qr_interval must be positive")
@@ -140,7 +142,7 @@ def make_tmm_fns(
     """
     N = M * M
     dim = 2 * N
-    build_T = make_transfer_matrix_fn(M, lattice, E, t)
+    build_T = make_transfer_matrix_fn(M, lattice, E, t, absent_energy=absent_energy)
 
     # Probe the transfer matrix dtype once (at factory time, not inside JIT).
     # SC returns float64; BCC returns complex128. Q must match T's dtype so that

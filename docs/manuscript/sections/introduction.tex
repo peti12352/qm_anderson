@@ -21,8 +21,7 @@ For single-particle numerical simulations, the Hamiltonian is written in first-q
 
 \textbf{Bloch States:} fully delocalized eigenstates $\psi_{\mathbf{k}}(\mathbf{r})$ of a perfect periodic crystal. In our disordered lattice, the continuous translational Bloch symmetry is broken by randomness.
 
-Because quantum percolation evaluates non-interacting electrons, restricting the problem to the single-particle Hilbert space allows the transfer matrices to scale linearly with the cross-sectional area ($\mathcal{O}(M^2)$). 
-%Attempting to simulate the full second-quantized Hamiltonian would force operations within the many-particle Fock space, causing dimensions to scale exponentially, making large-scale computational evaluations impossible.
+Because quantum percolation evaluates non-interacting electrons, restricting the problem to the single-particle Hilbert space avoids an exponentially large many-body Fock space. The transfer matrix has dimension $2M^2$, and its dense multiplication and QR factorization cost $\mathcal{O}(M^6)$ per slice.
 
 The disorder is introduced through the diagonal on-site potential energies $\epsilon_i$. We study two different physical systems:
 \begin{enumerate}

@@ -119,6 +119,7 @@ def make_transfer_matrix_fn(
     lattice: str,
     E: float = 0.0,
     t: float = 1.0,
+    absent_energy: float = ABSENT_ENERGY,
 ):
     """
     Return a JIT-compiled function  f(disorder, mask) -> (2N, 2N) complex128
@@ -150,7 +151,7 @@ def make_transfer_matrix_fn(
 
         @jax.jit
         def _transfer_matrix_sc(disorder: jnp.ndarray, mask: jnp.ndarray) -> jnp.ndarray:
-            eps = jnp.where(mask, disorder, ABSENT_ENERGY)
+            eps = jnp.where(mask, disorder, absent_energy)
             hop_mask = jnp.outer(mask.astype(jnp.float64), mask.astype(jnp.float64))
             H_n = jnp.diag(eps) + H_hop * hop_mask  # (N,N) float64
 
@@ -179,7 +180,7 @@ def make_transfer_matrix_fn(
 
         @jax.jit
         def _transfer_matrix_bcc(disorder: jnp.ndarray, mask: jnp.ndarray) -> jnp.ndarray:
-            eps = jnp.where(mask, disorder, ABSENT_ENERGY)
+            eps = jnp.where(mask, disorder, absent_energy)
             H_n = jnp.diag(eps.astype(matrix_dtype))
             upper_left = V_inv @ (E * eye_N - H_n)
             top    = jnp.concatenate([upper_left, -eye_N], axis=1)

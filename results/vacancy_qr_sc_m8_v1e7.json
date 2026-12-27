@@ -1,0 +1,26 @@
+[
+  {
+    "lattice": "sc",
+    "M": 8,
+    "L": 10000,
+    "E": 3.1,
+    "p": 0.48,
+    "vacancy_energy": 10000000.0,
+    "qr_method": "auto",
+    "gamma_min": 0.32091757445427427,
+    "gamma_max_negative": -0.3194406708088745,
+    "pair_residual": 0.6403582452631488
+  },
+  {
+    "lattice": "sc",
+    "M": 8,
+    "L": 10000,
+    "E": 3.1,
+    "p": 0.48,
+    "vacancy_energy": 10000000.0,
+    "qr_method": "householder",
+    "gamma_min": 0.32091725050626496,
+    "gamma_max_negative": -0.31944274169339776,
+    "pair_residual": 0.6403599921996628
+  }
+]

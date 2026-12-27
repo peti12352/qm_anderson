@@ -10,7 +10,7 @@ For reference, the modular Transfer Matrix Method (TMM) slice propagation algori
 \Require{System width $M$, longitudinal length $L$, energy $E$, reorthogonalization interval $I_{\text{orth}}$}
 \Ensure{Spectrum of Lyapunov exponents $\{\gamma_i\}$}
 \State Initialize state matrix $Q \leftarrow \mathbf{I}_{2M^2 \times 2M^2}$
-\State Initialize accumulator vector $S \leftarrow \mathbf{0}_{M^2}$
+\State Initialize accumulator vector $S \leftarrow \mathbf{0}_{2M^2}$
 \For{$l = 1$ \textbf{to} $L$}
     \State Sample on-site disorder potentials $\{\epsilon_i\}$ for slice $l$ according to Eq.~(3)
     \State Construct slice Hamiltonian $H_l$ and connectivity matrices $C_{l, l\pm1}$
@@ -18,11 +18,11 @@ For reference, the modular Transfer Matrix Method (TMM) slice propagation algori
     \State Update global transfer state: $Q \leftarrow T_l Q$
     \If{$l \pmod{I_{\text{orth}}} == 0$}
         \State Perform Modified Gram-Schmidt QR factorization: $Q = Q' R$
-        \State Accumulate eigenvalues: $S_i \leftarrow S_i + \ln |R_{ii}|$ for $i = 1, \dots, M^2$
+        \State Accumulate eigenvalues: $S_i \leftarrow S_i + \ln |R_{ii}|$ for $i = 1, \dots, 2M^2$
         \State Reset state matrix: $Q \leftarrow Q'$
     \EndIf
 \EndFor
-\State Compute mean Lyapunov exponents: $\gamma_i \leftarrow \frac{S_i}{L}$ for $i = 1, \dots, M^2$
+\State Compute mean Lyapunov exponents: $\gamma_i \leftarrow \frac{S_i}{L}$ for $i = 1, \dots, 2M^2$
 \State \Return $\{\gamma_i\}$
 \end{algorithmic}
 \end{algorithm}

@@ -55,6 +55,7 @@ def _config_hash(args: argparse.Namespace, M: int, x_index: int) -> str:
         "n_real": args.n_real, "batch_size": args.batch_size,
         "seed": args.seed, "qr_method": args.qr_method, "t": 1.0,
         "qr_interval": args.qr_interval, "burn_in": args.burn_in,
+        "absent_energy": args.absent_energy,
         "grid": _grid(args),
     }
     digest.update(json.dumps(payload, sort_keys=True).encode())
@@ -117,6 +118,8 @@ def main() -> None:
     parser.add_argument("--qr-method", choices=["auto", "classical", "mgs", "householder"], default="auto")
     parser.add_argument("--qr-interval", type=int, default=1)
     parser.add_argument("--burn-in", type=int, default=0)
+    parser.add_argument("--absent-energy", type=float, default=1e7,
+                        help="vacancy regulator for dilution; validated production value is 1e7")
     parser.add_argument("--values", default=None, help="comma-separated p or W grid")
     parser.add_argument("--minimum", type=float, default=None)
     parser.add_argument("--maximum", type=float, default=None)
@@ -165,7 +168,8 @@ def main() -> None:
         "x_values": values, "E": args.E, "L": args.L, "n_real": args.n_real,
         "batch_size": args.batch_size, "seed": args.seed,
         "qr_method": args.qr_method, "qr_interval": args.qr_interval,
-        "burn_in": args.burn_in, "output": str(args.output),
+        "burn_in": args.burn_in, "absent_energy": args.absent_energy,
+        "output": str(args.output),
         "completed": [],
     }
     _write_manifest(manifest_path, manifest)
@@ -177,6 +181,7 @@ def main() -> None:
         _, batched = make_tmm_fns(
             M, args.lattice, E=args.E, qr_method=args.qr_method,
             qr_interval=args.qr_interval, burn_in=args.burn_in,
+            absent_energy=args.absent_energy,
         )
         base_key = jax.random.PRNGKey(args.seed)
 
@@ -242,6 +247,7 @@ def main() -> None:
         "n_real": args.n_real, "run_type": args.mode, "seed": args.seed,
         "batch_size": args.batch_size, "qr_method": args.qr_method,
         "qr_interval": args.qr_interval, "burn_in": args.burn_in,
+        "absent_energy": args.absent_energy,
         "code_commit": manifest["code_commit"], "host": manifest["host"],
         "config_hash": _config_hash(args, complete_M[0], 0),
         "started_utc": manifest["started_utc"], "finished_utc": manifest["finished_utc"],

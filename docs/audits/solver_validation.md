@@ -69,7 +69,7 @@ QR-method agreement does not imply that `L=10000` is asymptotically long. Paired
 | SC M=10, E=3.1, p=0.505, N=100 | 0.502659 | 0.533759 | 0.542176 | 1.58% |
 | BCC M=7, E=3.1, p=0.50, N=100 | 2.591241 | 2.787778 | 2.876911 | 3.20% |
 
-The BCC extension to `L=20000,50000` gives `Lambda=2.899895` and `2.907818`, respectively. The 0.273% change is only about 1.1 paired standard errors, while `L=10000` is about 1.1% below `L=50000`. Thus `L=20000` is a reasonable production candidate for BCC, with `L=50000` retained as a convergence check.
+The BCC extension to `L=20000,50000` gives `Lambda=2.899895` and `2.907818`, respectively. The 0.273% change is only about 1.1 paired standard errors, while `L=10000` is about 1.1% below `L=50000`. A five-length extrapolation gives `Lambda_inf=2.9099` for a fixed `1/L` correction and `2.9246` for a free power `L^-alpha` with `alpha=0.827`. Thus `L=20000` is a reasonable production candidate for BCC, with `L=50000` retained as a convergence check.
 
 The paired mean differences are several standard errors, so this is a real finite-length effect. Extended `L=20000,50000` scans are required before choosing the production length. The archived data remain valid at their stated finite length, but their threshold fits must carry an L-convergence systematic.
 
@@ -89,6 +89,17 @@ The complex reorthogonalized MGS path also agreed with Householder QR for M=6 at
 
 Twisted widths divisible by four show slow QR-transient convergence and are not used for production. Production BCC calculations will use odd, untwisted widths, matching the boundary-condition choice of Eilmes, Fischer, and Römer (2008). This also permits real `float64` arithmetic and the fast validated QR path.
 
+### Vacancy-energy regulator
+
+The finite onsite energy used for vacant sites is a numerical regulator and must be converged separately from QR and bar length. Extended-precision and Householder checks show:
+
+- M=4 is strongly regulator-dependent; M=6 changes by about 1.8% between `Vabs=1e6` and `1e8`.
+- SC M=8 at p=0.505 is converged: `gamma_min` changes by less than `1e-7` relative over `Vabs=1e5..1e8`.
+- SC M=8 at p=0.48 changes by about 0.43% from `Vabs=1e6` to `1e8`; at p=0.54 the change is about 0.09%.
+- BCC M=9 at p=0.50 changes by about 0.17% from `Vabs=1e6` to `1e8`; BCC M=7 is less converged.
+
+Production dilution runs therefore use `Vabs=1e7`. Precision SC fits use M>=8 and precision BCC fits use M>=9 unless a larger-regulator check is performed. Archived M=4,6 dilution data are retained as historical diagnostics but are not used for asymptotic thresholds. At `Vabs=1e7`, SC M=8 classical and Householder QR agree to about `1e-6` relative in `gamma_min`.
+
 ## 4. FSS analysis validation
 
 `src/fss_vp.py` profiles out all linear polynomial and correction coefficients. Only `(x_c, nu)` and optionally `y` are optimized. Tests recover known synthetic parameters, including a freely fitted irrelevant exponent when the size range and signal make it identifiable.
@@ -106,7 +117,22 @@ A 200-resample bootstrap of the stored realizations for the legacy central fit g
 
 For the archived SC dilution data, no stable asymptotic threshold emerges. With `M=8,10,12`, `p in [0.46,0.54]`, and `y=2.8`, the fit gives `p_q=0.51455`, `nu=1.5697`, `chi2/dof=1.485`. This is still above the published `0.50628` and must be treated as a finite-size pilot result. The two-width `p_q=0.51670` is not a controlled measurement.
 
-## 5. Consequences for production
+## 5. Performance
+
+On the DGX Spark, SC M=10, L=1000, N=100:
+
+| QR method | QR interval | Time (s) | Relative gamma difference from default |
+|---|---:|---:|---:|
+| classical GS | 1 | 89.72 | - |
+| classical GS | 2 | 48.84 | 3.5e-6 |
+| Householder | 1 | 103.23 | <1e-12 |
+| Householder | 2 | 54.95 | <1e-12 |
+
+Two-step QR gives about a 1.8x speedup for SC. BCC M=7 also speeds up by about 1.7x, with a 0.095% change in the N=100 mean `gamma_min`. Batch size 50 has higher throughput than 100 or 200 for SC M=10, so production uses batch size 50 unless a larger-width benchmark shows otherwise.
+
+The Tesla T4 is roughly 1.9x slower than the DGX Spark for the SC cases measured. Both GPUs are useful; the Spark is preferred for the largest widths.
+
+## 6. Consequences for production
 
 - Preserve the archived SC data unchanged; they remain useful benchmark and pilot data.
 - Do not quote the May SC dilution threshold or exponent as final results.

@@ -1,0 +1,27 @@
+{
+  "lattice": "sc",
+  "M": 10,
+  "E": 3.1,
+  "W": 0.0,
+  "p": 0.505,
+  "L": 1000,
+  "n_real": 200,
+  "qr_method": "auto",
+  "qr_interval": 1,
+  "burn_in": 0,
+  "compile_seconds": 194.91478776931763,
+  "times_seconds": [
+    194.28961563110352,
+    194.35643982887268,
+    194.40117859840393
+  ],
+  "best_seconds": 194.28961563110352,
+  "realizations_per_second": 1.0293910940651545,
+  "gamma_min_mean": 0.19990242307032208,
+  "gamma_min_stderr": 0.0018536271016420698,
+  "gamma_sha256": "1bec7a51c987fb180ad3e75a1bd4d64dd2919235ed04c55663105bbd3d37402b",
+  "jax_version": "0.9.2",
+  "devices": [
+    "cuda:0"
+  ]
+}

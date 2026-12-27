@@ -56,6 +56,12 @@ def main() -> None:
             analyse(path, widths, (float(x.min()), float(x.max())), float(np.median(x)))
         else:
             print(f"\n{path.name}: not present; no BCC result.")
+    bcc_anderson = Path("data/bcc_anderson_pilot.h5")
+    if bcc_anderson.exists():
+        analyse(bcc_anderson, [5, 7, 9], (20.3, 21.5), 20.85)
+        print("\n  NOTE: BCC Anderson pilot; compare W_c with 20.85 and nu with 1.6.")
+    else:
+        print("\ndata/bcc_anderson_pilot.h5: not present; BCC solver benchmark pending.")
 
 
 if __name__ == "__main__":
