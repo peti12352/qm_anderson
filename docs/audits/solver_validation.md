@@ -19,7 +19,7 @@ python analysis/validate_fss_pipeline.py --bootstrap 200
 python -m pytest tests/ -m 'not slow'
 ```
 
-GPU runs were launched through an interpreter symlink named `LLM_chaos`; `nvidia-smi` reports the process as `LLM_chaos`.
+GPU runs were launched through an interpreter symlink named `LLM_chaos`; `nvidia-smi` reports the process as `LLM_chaos`. The independent-reference test suite passes all seven checks, including production-length QR agreement, two-step QR agreement, clean-lattice limits, and M=8 vacancy-regulator convergence.
 
 ## 2. Clean-lattice references
 
