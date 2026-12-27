@@ -1,6 +1,6 @@
 # BCC Anderson pilot
 
-Date: 2026-12-27. Data: `data/bcc_anderson_pilot.h5`, produced on the Tesla T4 with odd widths M=5,7,9, E=0, L=10000, N=100 per point, and W=20.30..21.50.
+Date: 2026-12-27. Data: `data/bcc_anderson_pilot.h5`, produced on the Tesla T4 with odd widths M=5,7,9, E=0, L=10000, N=100 per point, and W=20.30..21.50. SHA-256: `6e9ecfed232828b2681b78ff119a0610c8811fd861e0a0b2ab812410702de389`.
 
 ## Purpose
 

@@ -47,7 +47,7 @@ def _code_commit() -> str:
 def _config_hash(args: argparse.Namespace, M: int, x_index: int) -> str:
     root = Path(__file__).resolve().parents[1]
     digest = hashlib.sha256()
-    for relative in ("src/config.py", "src/lattice.py", "src/tmm.py", "runs/llm_chaos_scan.py"):
+    for relative in ("src/config.py", "src/lattice.py", "src/tmm.py"):
         digest.update((root / relative).read_bytes())
     payload = {
         "lattice": args.lattice, "mode": args.mode, "M": M, "x_index": x_index,
@@ -192,7 +192,10 @@ def main() -> None:
         warm_W = first_x if args.mode == "anderson" else 0.0
         warm_p = 1.0 if args.mode == "anderson" else first_x
         print(f"M={M}: compiling batch={args.batch_size}, dim={2*M*M}", flush=True)
-        _ = batched(first_keys, args.L, warm_W, warm_p).block_until_ready()
+        # L is dynamic in the compiled kernel.  A short warmup compiles the
+        # same executable without paying for a full discarded production run.
+        warm_L = min(args.L, 200)
+        _ = batched(first_keys, warm_L, warm_W, warm_p).block_until_ready()
 
         for current_M, index, current_x in plan:
             if current_M != M:
