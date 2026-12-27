@@ -1,0 +1,248 @@
+"""Production TMM scans with deterministic keys and per-point checkpoints.
+
+The process should be launched through the ``LLM_chaos`` interpreter symlink
+created in the virtual environment so GPU process lists use the requested
+neutral name.
+"""
+from __future__ import annotations
+
+import argparse
+from datetime import datetime, timezone
+import hashlib
+import json
+import os
+from pathlib import Path
+import platform
+import socket
+import subprocess
+import sys
+import time
+
+import numpy as np
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+import src.config  # noqa: F401
+import jax
+import jax.numpy as jnp
+
+from src.io_utils import save_run
+from src.tmm import lambda_M, make_tmm_fns
+
+
+def _utc_now() -> str:
+    return datetime.now(timezone.utc).isoformat()
+
+
+def _code_commit() -> str:
+    try:
+        return subprocess.check_output(
+            ["git", "rev-parse", "HEAD"], cwd=Path(__file__).resolve().parents[1],
+            text=True, stderr=subprocess.DEVNULL,
+        ).strip()
+    except Exception:
+        return "unknown"
+
+
+def _config_hash(args: argparse.Namespace, M: int, x_index: int) -> str:
+    root = Path(__file__).resolve().parents[1]
+    digest = hashlib.sha256()
+    for relative in ("src/config.py", "src/lattice.py", "src/tmm.py", "runs/llm_chaos_scan.py"):
+        digest.update((root / relative).read_bytes())
+    payload = {
+        "lattice": args.lattice, "mode": args.mode, "M": M, "x_index": x_index,
+        "E": args.E, "L": args.L, "W": args.W, "p": args.p,
+        "n_real": args.n_real, "batch_size": args.batch_size,
+        "seed": args.seed, "qr_method": args.qr_method, "t": 1.0,
+        "grid": _grid(args),
+    }
+    digest.update(json.dumps(payload, sort_keys=True).encode())
+    return digest.hexdigest()
+
+
+def _grid(args: argparse.Namespace) -> list[float]:
+    if args.values:
+        values = [float(v) for v in args.values.split(",")]
+    else:
+        if args.minimum is None or args.maximum is None or args.n_values is None:
+            raise ValueError("provide --values or all of --minimum/--maximum/--n-values")
+        values = list(np.linspace(args.minimum, args.maximum, args.n_values))
+    if not values or not np.all(np.isfinite(values)):
+        raise ValueError("parameter grid must be nonempty and finite")
+    return sorted(set(values))
+
+
+def _checkpoint_path(args: argparse.Namespace, M: int, index: int) -> Path:
+    tag = "W" if args.mode == "anderson" else "p"
+    return args.checkpoint_dir / f"{args.lattice}_{args.mode}_M{M}_L{args.L}_{tag}{index:03d}.npz"
+
+
+def _load_checkpoint(path: Path, expected_hash: str, n_real: int, dim: int):
+    if not path.exists():
+        return None
+    with np.load(path) as data:
+        if "config_hash" not in data or str(data["config_hash"]) != expected_hash:
+            raise RuntimeError(f"Checkpoint configuration mismatch: {path}")
+        gammas = data["gammas"]
+    if gammas.shape != (n_real, dim):
+        raise RuntimeError(f"Checkpoint shape mismatch: {path}: {gammas.shape}")
+    return gammas
+
+
+def _save_checkpoint(path: Path, gammas: np.ndarray, config_hash: str) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = path.with_suffix(".tmp.npz")
+    np.savez_compressed(temporary, gammas=gammas, config_hash=config_hash)
+    os.replace(temporary, path)
+
+
+def _write_manifest(path: Path, manifest: dict) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = path.with_suffix(".tmp.json")
+    temporary.write_text(json.dumps(manifest, indent=2))
+    os.replace(temporary, path)
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--lattice", choices=["sc", "bcc"], required=True)
+    parser.add_argument("--mode", choices=["dilution", "anderson"], required=True)
+    parser.add_argument("--M", required=True, help="comma-separated transverse widths")
+    parser.add_argument("--E", type=float, default=3.1)
+    parser.add_argument("--L", type=int, default=10000)
+    parser.add_argument("--n-real", type=int, default=500)
+    parser.add_argument("--batch-size", type=int, default=100)
+    parser.add_argument("--seed", type=int, default=20261227)
+    parser.add_argument("--qr-method", choices=["auto", "classical", "mgs", "householder"], default="auto")
+    parser.add_argument("--values", default=None, help="comma-separated p or W grid")
+    parser.add_argument("--minimum", type=float, default=None)
+    parser.add_argument("--maximum", type=float, default=None)
+    parser.add_argument("--n-values", type=int, default=None)
+    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--checkpoint-dir", type=Path, required=True)
+    parser.add_argument("--max-points", type=int, default=None, help="smoke-test limit")
+    parser.add_argument("--dry-run", action="store_true")
+    args = parser.parse_args()
+
+    if args.mode == "anderson":
+        args.W, args.p = None, 1.0
+    else:
+        args.W, args.p = 0.0, None
+    widths = [int(m) for m in args.M.split(",")]
+    values = _grid(args)
+    if args.batch_size < 1 or args.batch_size > args.n_real:
+        raise ValueError("batch-size must be between 1 and n-real")
+    if args.L < 1 or args.n_real < 1:
+        raise ValueError("L and n-real must be positive")
+
+    plan = []
+    for M in widths:
+        for index, x in enumerate(values):
+            plan.append((M, index, x))
+    if args.max_points is not None:
+        plan = plan[:args.max_points]
+    print(f"LLM_chaos plan: {args.lattice} {args.mode} M={widths} "
+          f"x={values} L={args.L} N={args.n_real} batch={args.batch_size}", flush=True)
+    if args.dry_run:
+        for item in plan:
+            print(item, flush=True)
+        return
+
+    args.checkpoint_dir.mkdir(parents=True, exist_ok=True)
+    manifest_path = args.checkpoint_dir / "manifest.json"
+    manifest = {
+        "started_utc": _utc_now(), "host": socket.gethostname(),
+        "platform": platform.platform(), "code_commit": _code_commit(),
+        "jax_version": jax.__version__, "devices": [str(d) for d in jax.devices()],
+        "lattice": args.lattice, "mode": args.mode, "M_list": widths,
+        "x_values": values, "E": args.E, "L": args.L, "n_real": args.n_real,
+        "batch_size": args.batch_size, "seed": args.seed,
+        "qr_method": args.qr_method, "output": str(args.output),
+        "completed": [],
+    }
+    _write_manifest(manifest_path, manifest)
+
+    all_gammas: dict[int, dict[float, np.ndarray]] = {M: {} for M in widths}
+    active_widths = sorted({M for M, _, _ in plan})
+    run_t0 = time.time()
+    for M in active_widths:
+        _, batched = make_tmm_fns(M, args.lattice, E=args.E, qr_method=args.qr_method)
+        base_key = jax.random.PRNGKey(args.seed)
+
+        # Compile once at the production batch size; discard the warmup result.
+        first_M, first_index, first_x = next(item for item in plan if item[0] == M)
+        first_key = jax.random.fold_in(jax.random.fold_in(base_key, first_M), first_index)
+        first_keys = jax.random.split(first_key, args.batch_size)
+        warm_W = first_x if args.mode == "anderson" else 0.0
+        warm_p = 1.0 if args.mode == "anderson" else first_x
+        print(f"M={M}: compiling batch={args.batch_size}, dim={2*M*M}", flush=True)
+        _ = batched(first_keys, args.L, warm_W, warm_p).block_until_ready()
+
+        for current_M, index, current_x in plan:
+            if current_M != M:
+                continue
+            path = _checkpoint_path(args, M, index)
+            point_hash = _config_hash(args, M, index)
+            gammas = _load_checkpoint(path, point_hash, args.n_real, 2 * M * M)
+            if gammas is not None:
+                print(f"M={M} x={current_x:.8g}: loaded checkpoint", flush=True)
+            else:
+                point_keys = jax.random.split(
+                    jax.random.fold_in(jax.random.fold_in(base_key, M), index),
+                    args.n_real,
+                )
+                chunks = []
+                t0 = time.time()
+                W = current_x if args.mode == "anderson" else 0.0
+                p = 1.0 if args.mode == "anderson" else current_x
+                for start in range(0, args.n_real, args.batch_size):
+                    chunk_keys = point_keys[start:start + args.batch_size]
+                    chunk = np.asarray(batched(chunk_keys, args.L, W, p).block_until_ready())
+                    chunks.append(chunk)
+                gammas = np.concatenate(chunks, axis=0)
+                _save_checkpoint(path, gammas, point_hash)
+                elapsed = time.time() - t0
+                mean, stderr = lambda_M(jnp.asarray(gammas), M)
+                print(f"M={M} x={current_x:.8g}: Lambda={mean:.8f} +/- {stderr:.8f} "
+                      f"({elapsed:.1f}s)", flush=True)
+            all_gammas[M][current_x] = gammas
+            manifest["completed"].append({"M": M, "x_index": index, "x": current_x,
+                                           "utc": _utc_now(), "checkpoint": str(path)})
+            _write_manifest(manifest_path, manifest)
+
+        del batched
+        jax.clear_caches()
+
+    manifest["finished_utc"] = _utc_now()
+    manifest["wall_seconds"] = float(time.time() - run_t0)
+    _write_manifest(manifest_path, manifest)
+
+    # Include every requested width/grid entry in the HDF5 file.  Missing
+    # entries can only occur for an intentionally truncated --max-points run.
+    complete_M = [M for M in widths if len(all_gammas[M]) == len(values)]
+    complete_values = values if len(complete_M) == len(widths) else sorted(
+        {x for M in complete_M for x in all_gammas[M]}
+    )
+    if not complete_M:
+        raise RuntimeError("No complete width to assemble")
+    temporary_output = args.output.with_suffix(".tmp.h5")
+    metadata = {
+        "lattice": args.lattice, "E": args.E, "t": 1.0, "L": args.L,
+        "n_real": args.n_real, "run_type": args.mode, "seed": args.seed,
+        "batch_size": args.batch_size, "qr_method": args.qr_method,
+        "code_commit": manifest["code_commit"], "host": manifest["host"],
+        "config_hash": _config_hash(args, complete_M[0], 0),
+        "started_utc": manifest["started_utc"], "finished_utc": manifest["finished_utc"],
+    }
+    if args.mode == "anderson":
+        metadata["P"] = 1.0
+    else:
+        metadata["W"] = 0.0
+    save_run(temporary_output, complete_M, complete_values, all_gammas, metadata)
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    os.replace(temporary_output, args.output)
+    print(f"Wrote {args.output}", flush=True)
+
+
+if __name__ == "__main__":
+    main()

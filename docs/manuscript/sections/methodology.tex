@@ -39,20 +39,13 @@ The limiting matrix $\Gamma$ governs the asymptotic spatial decay rates of the t
 \begin{equation}
 \Gamma = \lim_{L \to \infty} \left( \mathcal{M}_L^\dagger \mathcal{M}_L \right)^{\frac{1}{2L}}
 \end{equation}
-The logarithms of the eigenvalues of $\Gamma$ represent the spectrum of $2M^2$ Lyapunov exponents, $\{\gamma_i\}$. Due to the symplectic symmetry of the time-reversal invariant transfer matrix, these exponents occur in conjugate pairs $\pm \gamma_i$. The localization length $\xi$ is extracted directly from the smallest positive Lyapunov exponent, $\gamma_{\text{min}}$, which characterizes the most extended, slowest-decaying transmission channel through the quasi-1D bar:
-
-$\xi_M = 1/\langle \gamma_{\text{min}} \rangle$
-We define the dimensionless localization length $\Lambda_M$ :
-
+The logarithms of the eigenvalues of $\Gamma$ represent the spectrum of $2M^2$ Lyapunov exponents, $\{\gamma_i\}$. For a time-reversal-invariant Hamiltonian the exponents occur in pairs $\pm \gamma_i$. The localization length of an individual realization is $\xi_M=1/\gamma_{\min}$, where $\gamma_{\min}$ is the smallest positive exponent. We average the dimensionless localization length over independent realizations:
 \begin{equation}
-\Lambda_M = \frac{\xi_M}{M} = \frac{1}{\langle \gamma_{\text{min}} \rangle M}
+\Lambda_M = \left\langle \frac{\xi_M}{M} \right\rangle
+= \left\langle \frac{1}{M\,\gamma_{\min}} \right\rangle .
+\label{eq:lambda_estimator}
 \end{equation}
-
-Within a single simulation domain $M \times M \times L$ of length $L \gg M$, the localization properties become "self-averaging" along the longitudinal direction (Oseledec's theorem). To reduce statistical fluctuations, we average the calculated Lyapunov exponent $\gamma_i$ over multiple independent realizations, as the Lyapunov exponent (being related to the logarithm of the transfer matrix eigenvalues) exhibits a normal distribution, unlike the localization length itself 
-\footnote{that is why we average the Lyapunov exponents and not the localization lengths}
-. Repeating this process for various system sizes $M$
-\footnote{Although we keep M quite small because of computational constraints, but since we are interested in phase transitions, it should work out}
-provides the scaling data needed to extrapolate the critical behavior in the thermodynamic limit $M \to \infty$ through finite-size scaling (FSS). 
+Repeating this measurement for various widths $M$ provides the finite-size-scaling data. The statistical standard error is the standard deviation of the per-realization $\Lambda_M$ values divided by $\sqrt{N_{\rm real}}$.
 
 \subsection{Renormalization Group (RG) Theory and Finite-Size Scaling (FSS)} \label{subsec:rg}
 
@@ -63,7 +56,7 @@ RG theory says that near a critical point (phase transition), the system loses i
 Here, $x$ represents the parameter driving the transition ($x=W$ for the Anderson disorder model and $x=p$ for the site-diluted quantum percolation model), $\chi_r(x)$ is the relevant scaling variable behaving analytically at the critical point, $\chi_r(x) \approx c_r (x - x_c)$ (where $x_c$ is $W_c$ or $p_q$ respectively), and $\nu$ is the universal critical exponent\cite{Slevin1999, Ujfalusi2014}.
 
 
-However, because our computational domains are highly restricted in width ($M \leq 14$) (because of numericals constraints), the finite-size data computed from the TMM contains distortions originating from irrelevant scaling operators in the Hamiltonian. To extract the true infinite-volume parameters, the basic scaling function in Eq. \ref{eq:fss_basic} must be generalized to include these finite-size corrections:
+However, because our computational domains are restricted to finite widths, the finite-size data computed from the TMM contain distortions originating from irrelevant scaling operators in the Hamiltonian. To extract the true infinite-volume parameters, the basic scaling function in Eq. \ref{eq:fss_basic} must be generalized to include these finite-size corrections:
 \begin{equation}
 \Lambda_M(x, M) = F\left( \chi_r(x) M^{1/\nu}, \chi_i(x) M^{-y} \right) \label{eq:fss_irrelevant}
 \end{equation}
@@ -75,4 +68,4 @@ For robust numerical fitting, the non-linear scaling function $F$ in Eq. \ref{eq
 \end{equation}
 where $a_{j,k}$ are the expansion coefficients, and the scaling variables are expanded as polynomials $\chi_r(x) = \sum b_m (x - x_c)^m$ and $\chi_i(x) = \sum c_m (x - x_c)^m$.
 
-To compute confidence intervals for $x_c$ and $\nu$, we perform Monte Carlo bootstrap resampling over the disorder realizations.
+To compute confidence intervals for $x_c$ and $\nu$, we resample the stored per-realization $\Lambda_M$ values and refit the model. Polynomial and correction coefficients are profiled by weighted linear least squares, leaving only $x_c$, $\nu$, and optionally the irrelevant exponent as nonlinear parameters.

@@ -1,5 +1,7 @@
 # Runbook
 
+> **Historical document - audited 27 December 2026.** The failure log below is valuable, but several numerical results and interpretations are outdated. In particular, `y=1.12` is a legacy empirical choice, the two-width SC dilution threshold is not a measurement, `sc_dilution.h5` is an E=3.1 duplicate, and no BCC run has been performed. Use `docs/next_steps.md` and `docs/audits/solver_validation.md` for the current plan and validated FSS convention (`y=2.8` for the literature-motivated SC benchmark).
+
 Order of work: simple-cubic Anderson benchmark, simple-cubic dilution, body-centered dilution.
 Status: `docs/next_steps.md`. Papers: `docs/literature.md`.
 

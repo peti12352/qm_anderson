@@ -1,67 +1,74 @@
 # Next steps
 
-The measurement this project is built for is the quantum percolation threshold on the body-centered cubic lattice, at an energy where the bar is wider than the classical percolation length. A literature search on 18 October 2026 did not find that number. The papers from that search are in docs/literature.md.
+Updated 27 December 2026 after the independent data, manuscript, literature, and solver audits. This supersedes the earlier planning notes where they conflict.
 
-In the 3D orthogonal class the exponent ν is universal. Ujfalusi and Varga average it to 1.622, with the interval 1.587 to 1.658, on the simple cubic lattice. A body-centered run that returns ν near 1.6 is a check that the symmetry class is the ordinary orthogonal one. The quantity that depends on the lattice is p_q.
+## Current state
 
-The ratio of p_q to the classical threshold moves when the coordination number changes. It is a material parameter, in the same way p_q itself is.
+- The SC transfer-matrix solver is numerically validated at `L=10000` against Householder QR for the tested Anderson and dilution setups. Clean SC/BCC Bloch limits also pass.
+- The archived SC Anderson data are usable. With the literature-motivated correction exponent `y=2.8`, the quartic fit gives `W_c=16.47965`, `nu=1.57258`, `chi2/dof=2.651`. The legacy `y=1.12` fit is model-dependent and should not be the default.
+- The archived SC dilution data are pilot data only. Crossings are `0.482239` (M=8,10) and `0.502232` (M=10,12); the two-width `p_q=0.51670` is not a controlled measurement.
+- `data/sc_dilution.h5` is an exact duplicate of `data/sc_dilution_E3p1.h5`, not an E=0 dataset. No genuine archived E=0 dilution file or BCC file exists.
+- No BCC simulation has been run. The BCC solver now has clean-lattice and QR references, but still needs the published Anderson benchmark before dilution production.
 
-## Simple cubic, Anderson disorder
+Details: `docs/audits/archived_data_audit.md`, `docs/audits/manuscript_physics_audit.md`, and `docs/audits/solver_validation.md`.
 
-Every site occupied, band centre, M = 4, 6, 8, 10, L = 10000, 500 samples. The fit recorded in RUNBOOK.md, with the irrelevant exponent held at y = 1.12:
+## Physics target
 
-```
-W_c      = 16.6174 ± 0.0156 (stat) ± 0.0148 (syst)
-ν        = 1.6205 ± 0.0085 (stat) ± 0.0052 (syst)
-b        = 0.0958 ± 0.0045
-χ²/dof   = 2.421
-```
+The primary new result is the site-dilution quantum-percolation threshold `p_q(E)` on the BCC lattice. It is lattice-dependent and apparently unmeasured. The critical exponent is expected to be universal; it is a consistency check, not the main result.
 
-The gate, taken from Slevin and Ohtsuki, Phys. Rev. Lett. 82, 382 (1999), is a critical disorder within 0.30 of 16.54 and an exponent within 0.10 of 1.57. This fit is inside the gate. Both numbers sit a little high, which is the small-M bias already described in the runbook. y = 1.12 is an effective exponent for these sizes. Slevin and Ohtsuki fit y on their own data and get a magnitude around 2.8 to 3.9.
+Use odd BCC widths with untwisted transverse periodic boundaries. This matches the boundary-condition convention of Eilmes, Fischer, and Römer (2008), preserves time reversal, avoids the singular/twisted even-width path, and allows real `float64` arithmetic.
 
-## Simple cubic, site dilution
+## Ordered run plan
 
-E = 3.1t, no on-site disorder, same length and sample count, M = 4, 6, 8, 10, 12. The file is `data/sc_dilution_E3p1.h5`. Crossings of Λ_M read from that file, for p between 0.40 and 0.62:
+### 1. SC size convergence at E=3.1
 
-```
-M = 4 with M = 6     no crossing
-M = 6 with M = 8     no crossing
-M = 8 with M = 10    0.4822
-M = 10 with M = 12   0.5022
-```
+Run M=16 first, and M=14 if the timing budget permits, with `L=10000`, 500 realizations, and a fine p grid around 0.48-0.54. Retain a coarse grid to detect spurious crossings.
 
-Ujfalusi and Varga, Phys. Rev. B 90, 174203 (2014), Table II, at this energy: p_c^Q = 0.50628, interval 0.50606 to 0.50647. They use multifractal finite-size scaling on cubes, and the smallest cube they keep at this energy has side 20. Our crossings move from 0.482 to 0.502, toward 0.506. At p = 0.50628 the measured values are Λ_12 = 0.55522 and Λ_10 = 0.55194, so the widest pair has already crossed, about 0.004 below their threshold. Taking the percolation length as (p − 0.3116) to the power −0.876, M = 12 is about 2.9 of those lengths.
+Combine with archived M=8,10,12 data. Acceptance requires a new crossing near the published SC value `p_q=0.50628` and a stable extrapolation when the largest width is added. Do not force agreement by changing the fit window after seeing the result.
 
-A fit on M = 10 and M = 12 only, window 0.46 to 0.54, y fixed, started from a guess of 0.502, gives
+### 2. BCC Anderson benchmark
 
-```
-p_q      = 0.51670 ± 0.00456 (stat) ± 0.00450 (syst)
-ν        = 1.599 ± 0.111 (stat) ± 0.112 (syst)
-χ²/dof   = 1.068
-```
+At `E=0`, scan box disorder near `W_c=20.85` using odd M values, initially M=5,7,9,11 and then M=13,15 if needed. Use `L=10000` only after a length check at the largest width.
 
-0.517 lies above the M = 10, 12 crossing and above 0.506. The crossings are still rising toward 0.506. A chi-squared near 1, with a fourth-order polynomial and only two widths, means those two curves have been interpolated. No body-centered output file exists.
+Acceptance: `W_c` within about 0.15 of 20.85 and `nu` consistent with 1.6 within the size/model uncertainty. This validates BCC geometry, bandwidth, disorder normalization, and FSS together.
 
-## M = 16
+### 3. BCC dilution pilot
 
-Same energy, one more width, M = 14 or M = 16, L = 10000, 500 samples, with p concentrated between 0.48 and 0.54.
+Run coarse p scans at two candidate energies:
 
-`runs/sc_dilution.py` already lists M = 8, 10, 12, 16. A width whose checkpoint is in `data/checkpoints/` is skipped. `scripts/run_m16_sc.sh` launches that script. Look at the checkpoint names before starting it, because a missing checkpoint for M = 8, 10, or 12 will recompute that width.
+- `E=3.1t`, for continuity with the original proposal;
+- `E=4.13t`, matching the SC reduced energy `E/(zt)`.
 
-A new crossing near 0.506, with a three-width fit in the same place, means these sizes are large enough. A crossing that still shifts by about 0.01 means the bar is still too narrow, and a body-centered threshold at the same M would shift by a similar amount.
+Use moderate L and N for exploration, odd widths, and identical boundary conditions. Locate the crossing region and estimate `p_q-p_c`. Use the measured difference to decide whether the available widths are larger than the classical percolation length throughout the intended fit window.
 
-## Body-centered cubic
+### 4. BCC production measurement
 
-This run starts once the simple-cubic crossing has stopped drifting. Energy E = 3.1t. The nearest-neighbour body-centered lattice is bipartite, so the band centre is the chiral point, as it is on the simple cubic lattice. The half-bandwidth is 8t, and 3.1t is 0.39 of that.
+At the selected energy, use at least four or five odd widths spanning roughly a factor of two, `L` validated by doubling, and at least 500 realizations per point (more near the threshold if needed).
 
-The classical site threshold in the code is 0.2457. p_q is the output of the run, so the percolation length at threshold is not known until the crossings are in hand. They have to stop drifting as M grows. The file the script writes is `data/bcc_dilution_E3p1.h5`.
+Acceptance requires:
 
-```bash
-pixi run bcc-dilution
-```
+- monotonic, interpretable crossings;
+- stability of `p_q` when the largest width is added (target <0.005);
+- L-doubling changes below the target uncertainty;
+- raw-realization bootstrap errors;
+- stability under polynomial order, fit window, correction exponent, and reasonable ansatz variations;
+- no mixture of time-reversal classes or boundary conditions.
 
-The face-centered cubic lattice is a separate calculation. Triangles in the nearest-neighbour graph put the band centre in the ordinary orthogonal class, with no need to move off E = 0. A slice uses a four-site cell, and at the same M the matrix costs about 64 times a simple-cubic slice. Run it after the body-centered threshold.
+## Analysis rules
 
-## Draft fit
+- Use `src/fss_vp.py` with multi-start fits and raw per-realization bootstrap samples.
+- Report pairwise crossings and crossing extrapolation alongside FSS.
+- Compare literature-motivated `y` values and model orders; use the spread as a systematic uncertainty.
+- Do not use the Harris criterion as a validation gate.
+- Do not transfer the SC ratio `p_q/p_c` to BCC.
+- Treat `p_q/p_c` as a descriptive material parameter, not a universal ratio.
 
-Ujfalusi and Varga mapped the simple-cubic mobility edge on cubes down to side 20. Our widest bar is M = 12. Their exponent, averaged along the edge, is 1.622. A paper whose main number was p_q = 0.517 would be setting a two-width fit, started from a guess, against a published interval of width 0.0004.
+## Hardware and provenance
+
+Both the Tesla T4 and DGX Spark are available. Launch GPU Python through the `LLM_chaos` interpreter symlink so process lists use the requested neutral name.
+
+New runs use `runs/llm_chaos_scan.py`, which stores deterministic per-point keys, configuration hashes, checkpoints, code commit, host, timestamps, and JAX version. Raw HDF5 outputs remain local/server-side; lightweight results and analysis configurations are committed.
+
+## Manuscript status
+
+The May manuscript is stale. Its abstract, SC dilution threshold, universality claim, sharp M=8/M=10 exclusion, and BCC predictions must be corrected before further writing. Final numerical claims should be added only after the gates above pass.

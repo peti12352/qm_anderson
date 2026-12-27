@@ -1,52 +1,65 @@
 # qm_anderson
 
-Transfer-matrix calculation of the 3D Anderson transition and of quantum percolation on cubic lattices.
+Transfer-matrix calculation of the 3D Anderson transition and quantum site percolation on cubic lattices.
 
-The sample is a bar, cross section M by M, length L. The wavefunction is stepped from slice to slice by a transfer matrix. A QR factorization at each step keeps the product from overflowing, and the smallest Lyapunov exponent γ_min is the one that decays slowest. The quantity we scale is Λ_M = 1 / (M γ_min). The critical point is the value of the control parameter at which Λ_M for several M fall on one curve.
+The sample is a bar with cross section M by M and length L. A QR-stabilized product of slice transfer matrices gives the Lyapunov spectrum. The observable is
 
-Anderson disorder means every site is occupied and the on-site energy is drawn uniformly from −W/2 to W/2, at the band centre. Quantum percolation means no on-site disorder: each site is present with probability p, and the energy E is held fixed.
+\[
+\Lambda_M = \left\langle \frac{1}{M\,\gamma_{\min}}\right\rangle ,
+\]
 
-The simple-cubic runs have been done. The body-centered cubic lattice is in the code and has not been run.
+where `gamma_min` is the smallest positive Lyapunov exponent and the average is over independent disorder realizations.
+
+Anderson disorder means every site is occupied and the onsite energy is uniform on `[-W/2,W/2]`. Quantum percolation means no onsite disorder: each site is present with probability `p`, and the energy `E` is fixed.
 
 ## Status
 
-18 October 2026. The simple-cubic Anderson benchmark is inside the gate in RUNBOOK.md. Site dilution at E = 3.1t has been computed through M = 12, and the crossings of Λ_M are still moving toward the published threshold. The May draft quotes a separate two-width fit, p_q = 0.517. The body-centered run has not been started.
+27 December 2026:
 
-Numbers and the next run: docs/next_steps.md. Papers: docs/literature.md. Failed runs: RUNBOOK.md. docs/manuscript/ is the draft from May 2026.
+- The SC solver is validated against clean-lattice Bloch limits and independent Householder QR at `L=10000`.
+- The archived SC Anderson data reproduce the literature benchmark when the literature-motivated correction exponent `y=2.8` is used: `W_c=16.47965`, `nu=1.57258`.
+- The archived SC dilution data are pilot data. They do not establish an asymptotic threshold; the May two-width result `p_q=0.51670` is withdrawn as a measurement.
+- `data/sc_dilution.h5` is an exact duplicate of the E=3.1 file, not an E=0 dataset.
+- No BCC data exist yet. BCC production will use odd, untwisted widths and must first pass the BCC Anderson benchmark `W_c ~ 20.85`.
+
+See `docs/next_steps.md` and `docs/audits/` for the full assessment.
 
 ## Run
 
-Linux, CUDA 12, and [pixi](https://pixi.sh).
+Linux with CUDA 12 and pixi:
 
 ```bash
 pixi install
 pixi run test
 ```
 
-The Anderson benchmark is hours on an RTX 5090. The arithmetic is double precision.
+Independent solver references:
 
 ```bash
-pixi run benchmark
+python scripts/validate_solver.py
+python scripts/validate_length.py --lengths 1000,3000,10000
 ```
 
-Dilution data are already in `data/sc_dilution_E3p1.h5`: E = 3.1, L = 10000, 500 samples, M = 4, 6, 8, 10, 12. Refit without another transfer-matrix run:
+Production scans use deterministic keys and per-point checkpoints:
 
 ```bash
-pixi run python runs/sc_dilution.py --refit \
-    --data-file data/sc_dilution_E3p1.h5 --m-list 8,10,12
+python runs/llm_chaos_scan.py \
+  --lattice sc --mode dilution --M 16 --E 3.1 \
+  --L 10000 --n-real 500 --batch-size 100 \
+  --minimum 0.48 --maximum 0.54 --n-values 13 \
+  --output data/sc_dilution_E3p1_M16.h5 \
+  --checkpoint-dir data/checkpoints/sc_dilution_E3p1_M16
 ```
 
-A killed job continues from `data/checkpoints/`.
+On the GPU servers, launch Python through the `LLM_chaos` interpreter symlink so the process appears with the requested neutral name.
 
 ## Files
 
-```
-src/         transfer matrix, finite-size scaling, both lattices
-runs/        sc_benchmark.py, sc_dilution.py, bcc_dilution.py
-analysis/    tables and figures
-tests/
-docs/methodology.md
-docs/next_steps.md
-docs/literature.md
-RUNBOOK.md
+```text
+src/          transfer matrix, FSS, variable-projection FSS, HDF5 I/O
+runs/         legacy benchmark/dilution scripts and llm_chaos_scan.py
+scripts/      independent solver validation and benchmarks
+analysis/     archived-data audit and FSS pipeline validation
+tests/        unit, synthetic-recovery, and production-length QR tests
+docs/audits/  data, manuscript, literature, and solver assessments
 ```

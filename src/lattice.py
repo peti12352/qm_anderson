@@ -159,21 +159,27 @@ def make_transfer_matrix_fn(
         return _transfer_matrix_sc
 
     else:  # bcc
-        # BCC twisted BC introduces complex phases: complex128 is unavoidable.
-        eye_N = jnp.eye(N, dtype=jnp.complex128)
-
+        # Only twisted transverse boundaries require complex arithmetic.  For
+        # M not divisible by four the coupling is real symmetric, so retaining
+        # float64 both avoids unnecessary complex work and permits the fast,
+        # validated real QR path.
         twisted = _needs_twisted_bc(M)
+        matrix_dtype = jnp.complex128 if twisted else jnp.float64
+        eye_N = jnp.eye(N, dtype=matrix_dtype)
+
         V_np = _bcc_coupling_matrix(M, t, twisted=twisted)
+        if not twisted:
+            V_np = V_np.real
         V_inv_np = np.linalg.inv(V_np)
         V_inv = jnp.array(V_inv_np)  # captured as constant
 
         @jax.jit
         def _transfer_matrix_bcc(disorder: jnp.ndarray, mask: jnp.ndarray) -> jnp.ndarray:
             eps = jnp.where(mask, disorder, ABSENT_ENERGY)
-            H_n = jnp.diag(eps.astype(jnp.complex128))
+            H_n = jnp.diag(eps.astype(matrix_dtype))
             upper_left = V_inv @ (E * eye_N - H_n)
             top    = jnp.concatenate([upper_left, -eye_N], axis=1)
             bottom = jnp.concatenate([eye_N,  jnp.zeros_like(eye_N)], axis=1)
-            return jnp.concatenate([top, bottom], axis=0)
+            return jnp.concatenate([top, bottom], axis=0)   # (2N,2N)
 
         return _transfer_matrix_bcc

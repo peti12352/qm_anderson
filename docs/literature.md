@@ -74,3 +74,9 @@ Last commit before the pause: 4 June 2026. Literature checked again on 18 Octobe
    Two-dimensional site percolation with a random imaginary on-site potential. From the abstract: "We investigate the interplay between geometric dilution and non-Hermitian disorder in the two-dimensional quantum site-percolation model."
 
 The one paper that cites Ujfalusi and Varga 2014 with a date after 4 June 2026 is by the same group, on the honeycomb lattice: W. S. Oliveira, J. Faúndez, and W. A. M. Morgado, arXiv:2604.12732, journal version https://doi.org/10.1103/yf3h-zdpr. From the abstract: "We investigate quantum percolation in a honeycomb lattice with site dilution and random spin-orbit coupling."
+
+## Verified benchmarks used in the December 2026 audit
+
+- K. Slevin and T. Ohtsuki, J. Phys. Soc. Jpn. **87**, 094703 (2018), https://doi.org/10.7566/JPSJ.87.094703. SC box disorder at E=0: `W_c=16.543 [16.541,16.545]`, `nu=1.572 [1.566,1.577]`, `Gamma_c=1.7372 [1.7359,1.7384]` (95% intervals). Sizes M=12,16,24,32,48,64.
+- A. Eilmes, A. M. Fischer, and R. A. Römer, Phys. Rev. B **77**, 245117 (2008), https://arxiv.org/abs/0801.3338. BCC box disorder at E=0: `W_c=20.85(1)`, `nu=1.61(1)`; FCC: `W_c=26.72(1)`, `nu=1.53(1)`. These are standard errors and broad sanity benchmarks, not precision targets. The BCC construction uses odd M because their periodic transverse connectivity is singular for even M.
+- No verified primary BCC quantum site- or bond-percolation threshold was found through 27 December 2026. Classical BCC thresholds and the BCC Anderson `W_c` must not be relabeled as quantum-percolation thresholds.

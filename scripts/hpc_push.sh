@@ -1,12 +1,9 @@
 #!/bin/bash
-# Push qm_anderson to HPC
-# Usage: ./scripts/hpc_push.sh
-
-HPC_DEST="v@100.83.159.49:~/proj/petya/simulations/qm_anderson"
-export SSHPASS="workwasmurder"
-
-echo "Pushing codebase to $HPC_DEST..."
-sshpass -e rsync -avz -e "ssh -o StrictHostKeyChecking=no" \
+# Push code to an HPC host configured with SSH keys.
+# Usage: HPC_DEST=user@host:~/path ./scripts/hpc_push.sh
+set -euo pipefail
+: "${HPC_DEST:?Set HPC_DEST to user@host:~/path}"
+rsync -avz -e "ssh" \
     --exclude 'data/' \
     --exclude '.pixi/' \
     --exclude '.git/' \
@@ -14,5 +11,3 @@ sshpass -e rsync -avz -e "ssh -o StrictHostKeyChecking=no" \
     --exclude '*.pdf' \
     --exclude '.DS_Store' \
     ./ "$HPC_DEST/"
-
-echo "Push complete. (Note: data/ and .pixi/ were excluded to prevent overwriting HPC state)"

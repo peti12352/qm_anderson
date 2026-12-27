@@ -30,5 +30,9 @@ sc-dilution  = { cmd = "python runs/sc_dilution.py",                        desc
 bcc-dilution = { cmd = "python runs/bcc_dilution.py",                       description = "BCC site dilution. Do not run until SC is calibrated." }
 analyse      = { cmd = "python analysis/fss_analysis.py",                   description = "FSS summary table: SC benchmark + SC + BCC percolation" }
 figures      = { cmd = "python analysis/figures.py",                        description = "Generate all publication figures" }
-test         = { cmd = "pytest tests/ -v -s --tb=short -m 'not slow'",      description = "Fast tests only — skips slow GPU integration tests (<60s)" }
+test         = { cmd = "pytest tests/ -v -s --tb=short -m 'not slow'",      description = "Fast tests only - skips slow GPU integration tests (<60s)" }
 test-all     = { cmd = "pytest tests/ -v -s --tb=short",                    description = "Full test suite including slow GPU integration tests (~21 min)" }
+validate-solver = { cmd = "python scripts/validate_solver.py",             description = "Independent clean-lattice and Householder-QR references" }
+validate-length = { cmd = "python scripts/validate_length.py --lengths 1000,3000,10000", description = "QR and bar-length convergence checks" }
+validate-fss = { cmd = "python analysis/validate_fss_pipeline.py --bootstrap 200", description = "Variable-projection FSS validation on archived data" }
+scan         = { cmd = "python runs/llm_chaos_scan.py",                      description = "Production TMM scan with deterministic checkpoints" }

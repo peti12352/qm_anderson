@@ -56,14 +56,74 @@ import jax.numpy as jnp
 from src.lattice import make_transfer_matrix_fn
 
 
+def mgs_qr(A: jnp.ndarray, reorthogonalize: bool = False) -> tuple[jnp.ndarray, jnp.ndarray]:
+    """Modified Gram-Schmidt QR with optional reorthogonalization.
+
+    The complex BCC transfer matrices are ill-conditioned because vacant sites
+    have a large onsite energy.  Two passes against previous columns and the
+    trailing block keep Q orthogonal to machine precision; one pass does not.
+    """
+    dim = A.shape[0]
+    n_passes = 2 if reorthogonalize else 1
+    column_index = jnp.arange(dim)
+
+    def step(carry, j):
+        V, Q = carry
+        v = V[:, j]
+        for _ in range(n_passes):
+            previous = Q * (column_index < j)[None, :]
+            v = v - previous @ (jnp.conj(previous).T @ v)
+        norm = jnp.sqrt(jnp.dot(jnp.conj(v), v).real)
+        q = v / jnp.where(norm > 0, norm, jnp.ones_like(norm))
+        Q = Q.at[:, j].set(q)
+
+        mask = column_index > j
+        for _ in range(n_passes):
+            dots = jnp.conj(q) @ V
+            V = V - q[:, None] * (dots * mask)[None, :]
+        return (V, Q), (q, norm)
+
+    _, (Q_cols, diag_r) = jax.lax.scan(
+        step, (A, jnp.zeros_like(A)), column_index
+    )
+    # Q_cols[j] is the j-th Q column stored as a row.
+    return Q_cols.T, diag_r.astype(jnp.float64)
+
+
+def classical_gs_qr(A: jnp.ndarray) -> tuple[jnp.ndarray, jnp.ndarray]:
+    """Legacy one-pass classical Gram-Schmidt QR.
+
+    Kept as the legacy archived-SC algorithm and as the fast production path
+    for real matrices.  Complex matrices use reorthogonalized MGS instead.
+    """
+    dim = A.shape[0]
+    column_index = jnp.arange(dim)
+
+    def step(V, j):
+        v = V[:, j]
+        norm = jnp.sqrt(jnp.dot(jnp.conj(v), v).real)
+        q = v / jnp.where(norm > 0, norm, jnp.ones_like(norm))
+        dots = jnp.conj(q) @ V
+        mask = column_index > j
+        V = V - q[:, None] * (dots * mask)[None, :]
+        return V, (q, norm)
+
+    _, (Q_cols, diag_r) = jax.lax.scan(step, A, column_index)
+    return Q_cols.T, diag_r.astype(jnp.float64)
+
+
 def make_tmm_fns(
     M: int,
     lattice: str = "sc",
     E: float = 0.0,
     t: float = 1.0,
+    qr_method: str = "auto",
 ):
     """
     Factory: create JIT-compiled TMM functions for given (M, lattice, E, t).
+
+    qr_method="auto" selects the validated fast path for the matrix dtype.
+    "classical", "mgs", and "householder" are available for numerical checks.
 
     Returns
     -------
@@ -81,34 +141,6 @@ def make_tmm_fns(
     _probe_mask = jnp.ones(N, dtype=bool)
     _mat_dtype  = build_T(_probe_dis, _probe_mask).dtype   # float64 or complex128
 
-    def _qr_mgs(A: jnp.ndarray):
-        """Modified Gram-Schmidt QR via lax.scan over columns.
-
-        Replaces jnp.linalg.qr to avoid cuSOLVER custom-call overhead inside
-        lax.fori_loop. cuSOLVER allocates/frees a workspace buffer on every
-        loop iteration, adding ~40-50 ms latency per step × 100k steps = hours.
-        Pure-JAX MGS compiles to fused tensor kernels with no custom calls.
-
-        Args:
-            A: (dim, dim) float64 or complex128
-        Returns:
-            Q: (dim, dim) orthonormal columns
-            diag_r: (dim,) positive float64 - diagonal of R
-        """
-        def step(V, j):
-            v    = V[:, j]
-            norm = jnp.sqrt(jnp.dot(jnp.conj(v), v).real)
-            q    = v / jnp.where(norm > 0, norm, jnp.ones_like(norm))
-            # Project q out of all remaining columns (mask past columns to zero)
-            dots = jnp.conj(q) @ V                  # (dim,)
-            mask = jnp.arange(dim) > j              # False for cols ≤ j
-            V    = V - q[:, None] * (dots * mask)[None, :]
-            return V, (q, norm)
-
-        _, (Q_cols, diag_r) = jax.lax.scan(step, A, jnp.arange(dim))
-        # Q_cols[j] = j-th Q column -> transpose to standard (dim, dim) layout
-        return Q_cols.T, diag_r.astype(jnp.float64)
-
     def _qr_cusolver(A: jnp.ndarray):
         """cuSOLVER QR (jnp.linalg.qr). Faster than MGS for dim > ~100 where
         BLAS3 compute exceeds the ~40 ms/call custom-call overhead."""
@@ -117,11 +149,24 @@ def make_tmm_fns(
         # only use diag_r for log-norm accumulation.
         return Q, jnp.abs(jnp.diag(R)).astype(jnp.float64)
 
-    # Always use MGS. cuSOLVER overhead is ~40 ms/call × L steps regardless of dim:
-    # at L=10_000 that is 400 s of pure alloc/free overhead per run, dwarfing compute.
-    # MGS via lax.scan fuses into the fori_loop body with no custom calls.
-    # _qr_cusolver kept above for reference but is never dispatched.
-    _orthogonalize = _qr_mgs
+    # The default real-matrix path uses classical GS.  cuSOLVER/Householder QR
+    # is available explicitly through qr_method="householder" for validation.
+    if qr_method == "auto":
+        if _mat_dtype == jnp.complex128:
+            _orthogonalize = lambda A: mgs_qr(A, reorthogonalize=True)
+        else:
+            # The legacy classical GS path is validated against Householder QR
+            # at L=10000 for SC dilution and is substantially faster than the
+            # explicitly reorthogonalized variant on the real matrices.
+            _orthogonalize = classical_gs_qr
+    elif qr_method == "classical":
+        _orthogonalize = classical_gs_qr
+    elif qr_method == "mgs":
+        _orthogonalize = lambda A: mgs_qr(A, reorthogonalize=False)
+    elif qr_method == "householder":
+        _orthogonalize = _qr_cusolver
+    else:
+        raise ValueError(f"Unknown qr_method: {qr_method}")
 
     def _tmm_core(key: jax.Array, L: int, W: float, p: float) -> jnp.ndarray:
         """

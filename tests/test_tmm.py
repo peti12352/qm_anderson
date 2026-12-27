@@ -55,15 +55,15 @@ class TestTransferMatrix:
         assert T.shape == (2*N, 2*N)
 
     def test_sc_dtype(self, M_small):
-        """SC transfer matrix must be float64 (real Hamiltonian, no complex needed).
-        BCC transfer matrix must be complex128 (twisted BC introduces phases)."""
+        """SC is real.  BCC is real for untwisted M and complex for twisted M."""
         from src.lattice import make_transfer_matrix_fn
         M = M_small
         N = M * M
         T_sc  = make_transfer_matrix_fn(M, "sc") (jnp.zeros(N), jnp.ones(N, dtype=bool))
         T_bcc = make_transfer_matrix_fn(M, "bcc")(jnp.zeros(N), jnp.ones(N, dtype=bool))
         assert T_sc.dtype  == jnp.float64,   f"SC: expected float64, got {T_sc.dtype}"
-        assert T_bcc.dtype == jnp.complex128, f"BCC: expected complex128, got {T_bcc.dtype}"
+        expected_bcc = jnp.complex128 if M % 4 == 0 else jnp.float64
+        assert T_bcc.dtype == expected_bcc, f"BCC: expected {expected_bcc}, got {T_bcc.dtype}"
 
     def test_sc_lower_left_is_identity(self, M_small):
         """The lower-left block of the SC transfer matrix must be the identity."""
@@ -278,3 +278,45 @@ class TestFSS:
             f"x_c recovery failed: {result.x_c:.4f} vs {true_x_c}"
         assert abs(result.nu - true_nu) < 0.05, \
             f"ν recovery failed: {result.nu:.4f} vs {true_nu}"
+
+
+# ---------------------------------------------------------------------------
+# Independent solver references
+# ---------------------------------------------------------------------------
+
+class TestIndependentReferences:
+    @pytest.mark.parametrize("lattice,M,E", [("sc", 4, 10.0), ("bcc", 6, 10.0), ("bcc", 4, 10.0)])
+    def test_clean_lattice_analytic_gamma(self, lattice, M, E):
+        """Outside the clean band, Bloch transfer matrices give gamma exactly."""
+        from scripts.validate_solver import clean_gamma
+        from src.tmm import make_tmm_fns
+        single, _ = make_tmm_fns(M, lattice, E=E)
+        gamma = float(single(jax.random.PRNGKey(1), 5_000, 0.0, 1.0)[M * M - 1])
+        expected = clean_gamma(lattice, M, E)
+        assert abs(gamma - expected) < 5e-4, (gamma, expected)
+
+    @pytest.mark.slow
+    def test_sc_qr_methods_agree_at_production_length(self):
+        """The archived SC QR path must agree with Householder QR at L=10000."""
+        from src.tmm import make_tmm_fns
+        M, L, E, p = 4, 10_000, 3.1, 0.5
+        key = jax.random.PRNGKey(20261231)
+        classical, _ = make_tmm_fns(M, "sc", E=E, qr_method="classical")
+        householder, _ = make_tmm_fns(M, "sc", E=E, qr_method="householder")
+        g1 = np.asarray(classical(key, L, 0.0, p))
+        g2 = np.asarray(householder(key, L, 0.0, p))
+        n = M * M
+        assert abs(g1[n - 1] - g2[n - 1]) / abs(g2[n - 1]) < 1e-6
+
+    @pytest.mark.slow
+    def test_bcc_qr_methods_agree_at_production_length(self):
+        """The real untwisted BCC path must agree with Householder at L=10000."""
+        from src.tmm import make_tmm_fns
+        M, L, E, p = 6, 10_000, 3.1, 0.8
+        key = jax.random.PRNGKey(20261233)
+        auto, _ = make_tmm_fns(M, "bcc", E=E, qr_method="auto")
+        householder, _ = make_tmm_fns(M, "bcc", E=E, qr_method="householder")
+        g1 = np.asarray(auto(key, L, 0.0, p))
+        g2 = np.asarray(householder(key, L, 0.0, p))
+        n = M * M
+        assert abs(g1[n - 1] - g2[n - 1]) / abs(g2[n - 1]) < 1e-3

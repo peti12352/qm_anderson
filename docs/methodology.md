@@ -1,5 +1,7 @@
 # Methodology: Transfer Matrix Method and Finite-Size Scaling for 3D Quantum Percolation
 
+> **Audited 27 December 2026.** This document preserves the original methodology and its development history. The current validated observable is `Lambda_M = <1/(M gamma_min)>`, the spectrum has `2 M^2` exponents, and the legacy fixed `y=1.12` should not be presented as a literature value. See `docs/audits/solver_validation.md` and `docs/next_steps.md` before using the parameter tables below.
+
 This document gives a complete, self-contained description of the numerical methodology
 used in this project, from system definition through the final uncertainty budget.
 Every parameter choice is justified by either a literature reference or an explicit

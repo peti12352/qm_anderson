@@ -28,14 +28,18 @@ import jax
 # everywhere, which is insufficient for accumulating log-norms over 10^5 steps.
 jax.config.update("jax_enable_x64", True)
 
-# Silence the "No GPU/TPU found" warning when running tests on CPU.
-# Remove or comment out if debugging CUDA issues.
-jax.config.update("jax_platform_name", "gpu")
+# Respect an explicit platform choice; otherwise let JAX select an available
+# GPU (or fall back to CPU on machines without one).
+_requested_platform = os.environ.get("JAX_PLATFORM_NAME")
+if _requested_platform:
+    jax.config.update("jax_platform_name", _requested_platform)
 
 # Persistent XLA compilation cache.
 # First run of each (M, L, lattice) combination triggers a 5–20 min XLA compile.
 # With this cache, subsequent runs load the compiled kernel from disk in seconds.
-_cache_dir = Path.home() / ".cache" / "jax_qm_anderson"
+_cache_dir = Path(os.environ.get(
+    "JAX_COMPILATION_CACHE_DIR", str(Path.home() / ".cache" / "jax_qm_anderson")
+))
 _cache_dir.mkdir(parents=True, exist_ok=True)
 jax.config.update("jax_compilation_cache_dir", str(_cache_dir))
 

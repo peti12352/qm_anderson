@@ -1,0 +1,102 @@
+# Solver and analysis validation
+
+Date: 2026-12-27. This records the independent checks performed before new production simulations. The archived-data and manuscript audits are in `archived_data_audit.md` and `manuscript_physics_audit.md`.
+
+## 1. What was checked
+
+1. Clean-lattice Bloch limits for SC and BCC transfer matrices.
+2. Identical-disorder comparisons against an independent NumPy Householder-QR implementation.
+3. QR-method and bar-length convergence at the production length `L=10000`.
+4. Raw archived Lyapunov statistics, crossings, and finite-size fits.
+5. A new variable-projection FSS implementation against the legacy optimizer and synthetic data with known parameters.
+
+Scripts:
+
+```bash
+python scripts/validate_solver.py
+python scripts/validate_length.py --lengths 1000,3000,10000
+python analysis/validate_fss_pipeline.py --bootstrap 200
+python -m pytest tests/ -m 'not slow'
+```
+
+GPU runs were launched through an interpreter symlink named `LLM_chaos`; `nvidia-smi` reports the process as `LLM_chaos`.
+
+## 2. Clean-lattice references
+
+For SC, the clean band is `[-6t,6t]`. Outside the band, the smallest positive Lyapunov exponent is
+
+\[
+\gamma_{\min}=\operatorname{arcosh}\frac{|E|-4t}{2t}.
+\]
+
+For BCC, the clean band is `[-8t,8t]`, and outside the band
+
+\[
+\gamma_{\min}=\operatorname{arcosh}\frac{|E|}{8t\,c_{\max}},
+\]
+
+where `c_max=1` for untwisted boundaries and `c_max=max_k cos^2(k+pi/(2M))` for the twisted convention in `src/lattice.py`.
+
+At `L=5000`, the observed errors were:
+
+| Case | Calculated gamma | Analytic gamma | Absolute error |
+|---|---:|---:|---:|
+| SC, M=4, E=10 | 1.76303331 | 1.76274717 | 2.86e-4 |
+| BCC, M=6, E=10 | 0.69344675 | 0.69314718 | 3.00e-4 |
+| BCC twisted, M=4, E=10 | 0.93012587 | 0.92993892 | 1.87e-4 |
+
+These checks validate the hopping normalization, bandwidth, transfer-matrix sign, and twisted-boundary dispersion.
+
+## 3. QR and production-length validation
+
+### Simple cubic
+
+The archived implementation uses one-pass classical Gram-Schmidt. At `L=10000`, for the same dilution realization, its `gamma_min` agrees with Householder QR to:
+
+| Case | Relative difference |
+|---|---:|
+| SC M=6, E=3.1, p=0.50 | 7.4e-9 |
+| SC M=8, E=3.1, p=0.505 | 2.1e-9 |
+
+The archived SC solver is therefore numerically validated for the tested production setup. Large +/- pair residuals at finite L are not by themselves a failure criterion for `gamma_min`; the direct QR comparison is the relevant test.
+
+### Body-centered cubic
+
+At short lengths, different valid QR algorithms can produce different finite-length estimates because the Lyapunov spectrum has not yet equilibrated. This was observed for complex BCC matrices and is not a physics discrepancy.
+
+For the untwisted real BCC path at `L=10000`:
+
+| Case | MGS/legacy gamma | Householder gamma | Relative difference |
+|---|---:|---:|---:|
+| BCC M=6, E=3.1, p=0.80 | 0.0353546110 | 0.0353541342 | 1.35e-5 |
+
+The complex reorthogonalized MGS path also agreed with Householder QR for M=6 at `L=10000` to `4.5e-5` before the real-dtype optimization.
+
+Twisted widths divisible by four show slow QR-transient convergence and are not used for production. Production BCC calculations will use odd, untwisted widths, matching the boundary-condition choice of Eilmes, Fischer, and Römer (2008). This also permits real `float64` arithmetic and the fast validated QR path.
+
+## 4. FSS analysis validation
+
+`src/fss_vp.py` profiles out all linear polynomial and correction coefficients. Only `(x_c, nu)` and optionally `y` are optimized. Tests recover known synthetic parameters, including a freely fitted irrelevant exponent when the size range and signal make it identifiable.
+
+On the archived SC Anderson data (`M=4,6,8,10`, `W in [15,18.5]`, quartic scaling function):
+
+| Fixed y | W_c | nu | chi2/dof |
+|---:|---:|---:|---:|
+| 1.12 (legacy empirical) | 16.61738 | 1.62045 | 2.416 |
+| 2.8 (literature-motivated) | 16.47965 | 1.57258 | 2.651 |
+
+The literature-motivated correction exponent gives `nu=1.5726`, consistent with the modern SC Anderson benchmark `nu=1.572`, while the legacy `y=1.12` pushes the exponent high. The legacy value should therefore not be treated as a physically established correction exponent.
+
+A 200-resample bootstrap of the stored realizations for the legacy central fit gives standard deviations `0.01596` in `W_c` and `0.00777` in `nu`. The new fitter reproduces the legacy central optimum but avoids its local-minimum failures.
+
+For the archived SC dilution data, no stable asymptotic threshold emerges. With `M=8,10,12`, `p in [0.46,0.54]`, and `y=2.8`, the fit gives `p_q=0.51455`, `nu=1.5697`, `chi2/dof=1.485`. This is still above the published `0.50628` and must be treated as a finite-size pilot result. The two-width `p_q=0.51670` is not a controlled measurement.
+
+## 5. Consequences for production
+
+- Preserve the archived SC data unchanged; they remain useful benchmark and pilot data.
+- Do not quote the May SC dilution threshold or exponent as final results.
+- Use literature-motivated correction exponents and multi-start/variable-projection fits; report model spread rather than a single local optimum.
+- Validate BCC first with the Anderson benchmark `W_c ~ 20.85`, `nu ~ 1.6` at `E=0`.
+- Use odd BCC widths with the same untwisted, time-reversal-preserving boundary conditions.
+- Require at least four widths and empirical crossing stability before quoting a BCC quantum-percolation threshold.
+- Store seeds, per-point configuration hashes, code commit, host, and timestamps for all new runs.

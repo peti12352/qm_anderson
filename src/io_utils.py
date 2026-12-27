@@ -98,6 +98,37 @@ def load_lambda(path: str | Path) -> dict:
     return result
 
 
+def load_lambda_samples(path: str | Path, M_list: list[int] | None = None) -> dict:
+    """Load per-realization Lambda_M samples for nonparametric bootstrap.
+
+    Returns a dictionary with ``M``, ``x``, ``samples`` (rectangular array when
+    all points have the same realization count), and ``metadata``.
+    """
+    rows_M, rows_x, rows_samples = [], [], []
+    with h5py.File(path, "r") as f:
+        meta = f["metadata"]
+        metadata = dict(meta.attrs)
+        all_M = [int(m) for m in meta.attrs["M_list"]]
+        x_values = [float(x) for x in meta.attrs["x_values"]]
+        selected = all_M if M_list is None else [m for m in all_M if m in set(M_list)]
+        for M in selected:
+            grp_M = f[f"data/M_{M}"]
+            n = M * M
+            for ix, x in enumerate(x_values):
+                gammas = grp_M[f"x_{ix:04d}"]["gammas"][:]
+                rows_M.append(M)
+                rows_x.append(x)
+                rows_samples.append(1.0 / (M * gammas[:, n - 1]))
+    lengths = {len(s) for s in rows_samples}
+    samples = np.stack(rows_samples) if len(lengths) == 1 else rows_samples
+    return {
+        "M": np.asarray(rows_M, dtype=int),
+        "x": np.asarray(rows_x, dtype=float),
+        "samples": samples,
+        "metadata": metadata,
+    }
+
+
 def load_raw_gammas(path: str | Path, M: int) -> tuple[list[float], np.ndarray]:
     """
     Load raw Lyapunov exponents for a given M for bootstrap reanalysis.
