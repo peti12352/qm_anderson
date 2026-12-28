@@ -1,53 +1,116 @@
-# Handoff - 28 December 2026
+# Handoff - 28 December 2026 (optimized solver)
 
 ## Goal
 
-Obtain publication-quality 3D Anderson and quantum site-percolation results, with the primary new measurement `p_q(E)` on BCC. Correctness and quantified systematics take priority over speed.
+Obtain publication-quality 3D Anderson and quantum site-percolation results,
+primarily the BCC `p_q(E)`, with quantified systematics. Correctness takes
+priority over speed; new speedups are used to finish the planned production
+and validation runs.
 
-## Validated state
+## Main new development
 
-- SC TMM matches independent Householder QR at production length; clean SC/BCC Bloch limits pass.
+The production solver now supports `positive_modes=True` (runner flag
+`--positive-modes`). Because the validated Gram-Schmidt QR is
+column-sequential, the first `N=M^2` columns of the QR factor evolve
+independently of the trailing negative-mode columns. Propagating only those
+columns and applying the transfer matrix block-wise as
+`[A @ Q_top - Q_bot; Q_top]` is algebraically exact for `gamma_min` and the
+positive spectrum.
+
+Validated T4 fixed-key benchmarks:
+
+- SC M=10, E=3.1, p=0.505, L=1000, N=20, k=2: 12.70 s -> 2.29 s, **5.55x**;
+  max positive-mode difference `0.0` (bitwise).
+- BCC M=11, E=4.13, p=0.48, L=1000, N=20, k=2: 21.33 s -> 5.12 s, **4.16x**;
+  max positive-mode difference `0.0` (bitwise).
+- CPU tests verify SC and untwisted BCC positive-mode/full equality and HDF5
+  round-trip. Positive-mode HDF5 arrays have shape `(N_real, N)`; `gamma_min`
+  is index `N-1` and existing loaders/`lambda_M` work unchanged.
+
+Use `--positive-modes` for new production. `make_tmm_fns` defaults to
+`positive_modes=False` so old validation scripts and full-spectrum tests keep
+their previous behavior. Do not combine `positive_modes=True` with
+`qr_method="householder"` for production; Householder is not sequential and
+finite-L differences of order a few percent were observed in the test.
+
+## Validated state and current results
+
+- SC TMM matches independent Householder QR at production length; clean
+  SC/BCC Bloch limits pass.
 - BCC production uses odd, untwisted, time-reversal-preserving widths.
-- Archived SC Anderson data give `W_c=16.47965`, `nu=1.57258` with literature-motivated `y=2.8`.
-- Archived SC dilution M=8,10,12 are pilot data only. M=4,6 are excluded from precision because the vacancy regulator is not converged.
-- BCC Anderson M=7,9 production at L=20000 is complete, but two-width FSS is not identifiable. M=11,13 are queued.
-- BCC dilution pilots: E=3.1 has crossings near 0.32 and likely percolation-crossover contamination; E=4.13 has one clean crossing at 0.48193 and is the primary production energy.
+- Archived SC Anderson data give `W_c=16.47965`, `nu=1.57258` with
+  literature-motivated `y=2.8`.
+- SC Anderson M=10, W=16.54 length check: L=20000
+  `Lambda=0.57536192 +/- 0.00093729`; L=50000
+  `Lambda=0.57553480 +/- 0.00061706` (+0.030%, paired difference
+  `0.000173 +/- 0.000724`). The L=20000 Anderson point is effectively length
+  converged for this check.
+- SC dilution M=14 pilot at E=3.1, L=20000, N=100, p=0.48..0.54 (two-step QR)
+  is complete and pulled locally. Full-QR control at p=0.50:
+  `0.50796149 +/- 0.00105583` vs two-step `0.50981520 +/- 0.00099893`
+  (nominal -0.36%, ~1.25 combined sigma) — retain as QR systematic.
+- Matched SC controls at L=20000/Vabs=1e7: M=8 and M=10 p=0.50..0.515 complete
+  and local; M=12 p=0.50 saved and converted for continuation, remaining points
+  running on T4.
+- BCC Anderson M=7,9 L=20000 complete. M=11 is active/resumed with two
+  completed points: W=20.3 `Lambda=1.23681544 +/- 0.00231995`, W=20.45
+  `Lambda=1.20802680 +/- 0.00214842`. M=13 queued.
+- BCC dilution pilots: E=3.1 has crossings near 0.32 with likely
+  percolation-crossover contamination; E=4.13 has one clean crossing near
+  0.48193 and is the primary production energy.
 
 ## Active and queued GPU work
 
-All processes are `nohup` jobs named `LLM_chaos`. Do not kill them unless a log shows a real failure. Active PIDs at handoff: Spark `3410427`; T4 `1783921`.
+All processes are `nohup` jobs named `LLM_chaos`; logs are under `results/`.
+See `docs/audits/campaign_status.md` for the live queue and PIDs.
 
 ### DGX Spark
 
-1. Active: SC M=14 dilution pilot, E=3.1, L=20000, N=100, batch=25, two-step QR, Vabs=1e7.
-   - Log: `results/sc_dilution_M14_pilot_k2_final.log`
-   - Warmup completed in 18.8 s; the first full point takes roughly hours.
-2. BCC Anderson M=11, L=20000, N=200.
-3. BCC Anderson M=13, L=20000, N=200, full QR.
-4. SC M=14 production, L=20000, N=500, 13 p points.
-5. BCC dilution M=15, E=4.13, L=20000, N=200, p=0.45-0.55.
+Runner script: `scripts/run_spark_optimized_campaign.sh`; log:
+`results/spark_optimized_campaign.log`. Wrapper PID started 15:47 UTC:
+`3951108`; first `LLM_chaos` child `3951111`.
+
+1. Active: finish BCC Anderson M=11, E=0, L=20000, N=200, batch=50,
+   qr_interval=2, `--positive-modes`, W=20.3..21.5. W=20.3 and 20.45 loaded
+   from converted checkpoints; originals archived in
+   `data/checkpoints/bcc_anderson_M11_L20000_full_backup/`.
+2. Queued: BCC Anderson M=13, E=0, L=20000, N=200, batch=25,
+   qr_interval=1 (full-QR control), `--positive-modes`, W=20.3..21.5.
+3. Queued: BCC dilution E=4.13 M=15, L=20000, N=200, batch=10,
+   qr_interval=2, `--positive-modes`, p=0.45..0.55.
 
 ### Tesla T4
 
-1. Active: SC Anderson M=10 length check, W=16.54, L=20000,50000, N=100.
-2. SC M=10 vacancy-regulator ensemble check, Vabs=1e6,1e7,1e8, auto and Householder QR.
-3. SC M=14 full-QR checks at p=0.48,0.50,0.54.
-3. Matched SC M=8,10,12 controls at L=20000, Vabs=1e7.
-4. BCC dilution E=4.13 production, M=9,11,13, L=20000, N=500, p=0.45-0.55.
-5. BCC dilution E=3.1 secondary production, M=9,11,13, L=20000, N=500, p=0.28-0.40.
+Runner script: `scripts/run_x11_optimized_campaign.sh`; log:
+`results/x11_optimized_campaign.log`. Wrapper PID started 15:45 UTC:
+`1802744`; first `LLM_chaos` child `1802746`.
 
-The T4 campaign log is `results/t4_campaign.log`; individual production scripts are in `scripts/run_t4_campaign.sh` and `scripts/run_bcc_dilution_production.sh`.
+1. Active: finish SC M=12 matched controls, E=3.1, L=20000, N=100, batch=25,
+   qr_interval=1, `--positive-modes`, p=0.50..0.515. p=0.50 loaded from
+   converted checkpoint; original archived in
+   `data/checkpoints/sc_dilution_M12_matched_controls_full_backup/`.
+2. Queued: SC M=14 dilution production, E=3.1, L=20000, N=500, batch=25,
+   qr_interval=2, `--positive-modes`, 13 points p=0.48..0.54.
+3. Queued: BCC dilution E=4.13 production, M=9,11,13, L=20000, N=500,
+   batch=50, qr_interval=2, `--positive-modes`, p=0.45..0.55.
+
+### Preserved local data
+
+Raw HDF5 files are ignored by git but preserved locally under `data/`:
+`sc_dilution_E3p1_M14_pilot.h5`, `sc_dilution_E3p1_M14_fullqr_check.h5`,
+`sc_dilution_M8_matched_controls.h5`, `sc_dilution_M10_matched_controls.h5`,
+and original checkpoint/log snapshots under `data/remote_x11/` and
+`data/remote_spark/`.
 
 ## Rough duration estimates
 
-- SC M=14 pilot: about 1.9 h per point; roughly 14 h for seven points.
-- BCC Anderson M=11/M=13: roughly 1-2 days combined on Spark.
-- SC M=14 production: about 5 days at N=500.
-- BCC M=15 E=4.13: several days at N=200.
-- T4 validation block (Anderson length, regulator, full-QR, matched controls): roughly 1 day.
-- BCC dilution production on T4: likely 1-2 weeks depending on width and final grid.
-
-These are scaling estimates from measured M=9/M=10 runtimes, not guarantees.
+The old full-solver estimates were: SC M=14 pilot ~1.9 h/point at N=100;
+Spark BCC M=11 ~44 min/point at N=200; SC M=14 production ~5 days at N=500;
+BCC production on T4 ~1-2 weeks. The new T4 benchmarks show 4.2-5.5x speedup;
+Spark throughput should be measured from the first completed optimized M=11
+point and is expected to be in the same range. Use the completed log timings
+rather than the old estimates when planning. No timing benchmark is being
+run concurrently with active production.
 
 ## Analysis commands
 
@@ -59,36 +122,56 @@ python analysis/fss_analysis.py
 python analysis/plot_results.py data/sc_benchmark.h5 --widths 4,6,8,10 --window 15 18.5 --guess 16.5 --y 2.8 --order 4 --xlabel "Disorder $W/t$" --xc-label W_c --output figures/validation/sc_anderson
 ```
 
-Use `src/fss_vp.py`, raw-realization bootstrap, and report the y/order/window envelope. Do not quote two-width fits. Pull remote HDF5 files with `python scripts/pull_h5.py HOST REMOTE_PATH LOCAL_PATH` if scp is flaky.
+Use `src/fss_vp.py`, raw-realization bootstrap, and report the
+y/order/window envelope. Do not quote two-width fits. Pull remote HDF5 files
+with `python scripts/pull_h5.py HOST REMOTE_PATH LOCAL_PATH` if scp is flaky.
+Production scans use `runs/llm_chaos_scan.py`; add `--positive-modes` for new
+runs. The helper scripts `scripts/run_spark_optimized_campaign.sh`,
+`scripts/run_x11_optimized_campaign.sh`, and
+`scripts/run_bcc_dilution_production.sh` already include it.
 
 ## Known systematics
 
-- SC vacancy regulator: production Vabs=1e7; M=10 can drift by a few tenths of a percent per decade. Matched controls and Vabs=1e8 repeats are required.
-- Bar length: L=10000 is not fully converged; production uses L=20000 with L=50000 checks.
-- Two-step QR: about 0.1-0.17% numerical difference in tested cases; full-QR repeats are queued.
+- SC vacancy regulator: production Vabs=1e7; M=10 can drift by a few tenths of
+  a percent per decade. Matched controls and Vabs=1e8 repeats are required.
+- Bar length: L=10000 is not fully converged; production uses L=20000 with
+  L=50000 checks. The SC Anderson M=10 length check is now complete.
+- Two-step QR: changes gamma_min by ~0.1-0.17% at tested M=7/M=8 points and
+  ~0.36% in the M=14 p=0.50 mean vs full QR; repeat selected final points with
+  full QR and carry the systematic.
 - BCC M=7 is a regulator diagnostic only; precision BCC widths are M=9,11,13,15.
-- Do not mix archived SC Vabs=1e6/L=10000 data with production Vabs=1e7/L=20000 data without the matched-control correction.
+- Do not mix archived SC Vabs=1e6/L=10000 data with production Vabs=1e7/L=20000
+  data without the matched-control correction.
+- Positive-mode optimization is exact for `auto`/`classical`/`mgs`; do not use
+  it with Householder for production.
 
 ## Final validation performed
 
-- 24 fast tests pass; the seven independent solver-reference tests also pass.
-- Both server repositories are synced to `main`.
-- Active GPU processes appear as `LLM_chaos`; the old LLM worker is not running.
-- Spark and T4 have sufficient free disk space.
-- Active jobs and all downstream queue wrappers were verified.
-- Raw pilot/benchmark HDF5 files and result JSONs are preserved locally and on the servers.
+- Fast tests (`-m "not slow"`) 27 passed including new positive-mode and HDF5
+  tests; the seven independent-reference slow tests were validated earlier.
+- T4 positive-mode benchmarks are recorded in
+  `results/optimization_benchmarks_x11/positive_*_L1000.json`.
+- Both GPU servers synced to `7a7b64b` and production queues restarted with
+  checkpoint reuse verified in logs.
+- Active GPU processes appear as `LLM_chaos`; unrelated PID `1157071`
+  (`/lsiopy/bin/python3`) on Spark is intentional and untouched.
 
 ## Completion checklist
 
-- [ ] M=14 pilot shows a coherent crossing and acceptable QR/regulator diagnostics.
-- [ ] BCC Anderson M=11,13 complete; four-width fit is stable under y/order/window changes.
-- [ ] BCC E=4.13 production complete at M=9,11,13,15; crossing drift is stable.
-- [ ] BCC E=3.1 secondary production complete or explicitly reported as crossover-limited.
-- [ ] Length, regulator, and full-QR repeats complete at the largest widths.
-- [ ] Raw data pulled locally, SHA-256 manifests saved, and all result JSONs regenerated from final HDF5 files.
-- [ ] Figures regenerated from frozen fit configurations; raw and corrected collapses both shown.
-- [ ] Final uncertainty budget includes statistical, length, regulator, QR, size, and model terms.
+- [ ] BCC Anderson M=11 and M=13 complete; four-width fit stable under
+      y/order/window changes.
+- [ ] M=14 SC pilot shows a coherent crossing; production M=14 continues it and
+      matched controls complete.
+- [ ] BCC E=4.13 production complete at M=9,11,13,15; crossing drift stable.
+- [ ] BCC E=3.1 secondary production complete or explicitly reported as
+      crossover-limited.
+- [ ] Length, regulator, and full-QR repeats complete at largest widths.
+- [ ] Raw data pulled locally, SHA-256 manifests saved, all result JSONs
+      regenerated from final HDF5 files.
+- [ ] Figures regenerated from frozen configurations; uncertainty budget
+      includes statistical, length, regulator, QR, size, and model terms.
 
 ## Git
 
-Local and both server repositories are on `main`. Latest commit at handoff: `e824825`.
+Local and both server repositories are on `main`. Latest commit at handoff:
+`7a7b64b` (previous solver optimization commit `21a09e3`).
