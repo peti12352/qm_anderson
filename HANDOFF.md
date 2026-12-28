@@ -38,6 +38,17 @@ All processes are `nohup` jobs named `LLM_chaos`. Do not kill them unless a log 
 
 The T4 campaign log is `results/t4_campaign.log`; individual production scripts are in `scripts/run_t4_campaign.sh` and `scripts/run_bcc_dilution_production.sh`.
 
+## Rough duration estimates
+
+- SC M=14 pilot: about 1.9 h per point; roughly 14 h for seven points.
+- BCC Anderson M=11/M=13: roughly 1-2 days combined on Spark.
+- SC M=14 production: about 5 days at N=500.
+- BCC M=15 E=4.13: several days at N=200.
+- T4 validation block (Anderson length, regulator, full-QR, matched controls): roughly 1 day.
+- BCC dilution production on T4: likely 1-2 weeks depending on width and final grid.
+
+These are scaling estimates from measured M=9/M=10 runtimes, not guarantees.
+
 ## Analysis commands
 
 ```bash
