@@ -133,44 +133,6 @@
         "path": "data\\sc_dilution_E3p1_M16.h5",
         "exists": false,
         "role": "optional"
-      },
-      {
-        "path": "data\\sc_dilution_E3p1_M14_fullqr_check.h5",
-        "exists": true,
-        "role": "optional",
-        "widths_present": [
-          14
-        ],
-        "widths_loaded": [
-          14
-        ],
-        "new_widths_loaded": [],
-        "metadata": {
-          "E": 3.1,
-          "L": 20000,
-          "M_list": [
-            14
-          ],
-          "W": 0.0,
-          "absent_energy": 10000000.0,
-          "batch_size": 50,
-          "burn_in": 0,
-          "code_commit": "4e52bfc8fda3dc70ba39cea8bebd2cbed8bb0810",
-          "config_hash": "14e513bb662106f5b7c1b851c37e04209874a65c934977d51c920bda45e5fb54",
-          "finished_utc": "2026-12-28T08:45:31.850896+00:00",
-          "host": "x11",
-          "lattice": "sc",
-          "n_real": 100,
-          "qr_interval": 1,
-          "qr_method": "auto",
-          "run_type": "dilution",
-          "seed": 20261227,
-          "started_utc": "2026-12-28T03:52:13.449744+00:00",
-          "t": 1.0,
-          "x_values": [
-            0.5
-          ]
-        }
       }
     ],
     "widths_loaded": [
@@ -185,9 +147,7 @@
     ],
     "exclusion_reason": "M=4 and M=6 are excluded from precision crossings and FSS because the vacancy regulator is not converged at those widths.",
     "duplicate_policy": "Inputs are considered in archived-then-optional order. Identical duplicate (M,p) rows are ignored; conflicting duplicates keep the earlier input and produce a warning. Unique p points for an existing width are merged.",
-    "merge_warnings": [
-      "M=14, p=0.5 occurs in both data\\sc_dilution_E3p1_M14_pilot.h5 and data\\sc_dilution_E3p1_M14_fullqr_check.h5; kept the earlier input's samples"
-    ],
+    "merge_warnings": [],
     "jax_import_shim_used": false
   },
   "crossing_window": [
@@ -4055,7 +4015,6 @@
     "The irrelevant exponent y=2.8 is fixed, not fitted; polynomial-order and window spread are model/systematic diagnostics, not bootstrap errors.",
     "Raw-realization bootstrap intervals quantify sampling uncertainty conditional on the chosen FSS ansatz and window; they do not include regulator, length, or model systematics.",
     "The Ujfalusi-Varga value p_q=0.50628 is a literature comparison, not a fit constraint or proof of universality.",
-    "The inputs mix bar lengths L=10000, 20000; all-available-width fits therefore combine different length conventions and remain pilot constraints.",
-    "Conflicting duplicate (M,p) inputs were resolved by keeping the earlier file; see merge_warnings."
+    "The inputs mix bar lengths L=10000, 20000; all-available-width fits therefore combine different length conventions and remain pilot constraints."
   ]
 }
