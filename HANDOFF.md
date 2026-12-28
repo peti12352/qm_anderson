@@ -69,6 +69,15 @@ Use `src/fss_vp.py`, raw-realization bootstrap, and report the y/order/window en
 - BCC M=7 is a regulator diagnostic only; precision BCC widths are M=9,11,13,15.
 - Do not mix archived SC Vabs=1e6/L=10000 data with production Vabs=1e7/L=20000 data without the matched-control correction.
 
+## Final validation performed
+
+- 24 fast tests pass; the seven independent solver-reference tests also pass.
+- Both server repositories are synced to `main`.
+- Active GPU processes appear as `LLM_chaos`; the old LLM worker is not running.
+- Spark and T4 have sufficient free disk space.
+- Active jobs and all downstream queue wrappers were verified.
+- Raw pilot/benchmark HDF5 files and result JSONs are preserved locally and on the servers.
+
 ## Completion checklist
 
 - [ ] M=14 pilot shows a coherent crossing and acceptable QR/regulator diagnostics.
