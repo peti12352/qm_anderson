@@ -1,0 +1,112 @@
+{
+  "inputs": [
+    "data\\bcc_anderson_M7_L20000.h5",
+    "data\\bcc_anderson_M9_L20000.h5",
+    "data\\bcc_anderson_M11_L20000.h5"
+  ],
+  "window": [
+    20.3,
+    21.5
+  ],
+  "y": 2.8,
+  "orders": [
+    2,
+    3,
+    4
+  ],
+  "individual": {
+    "bcc_anderson_M7_L20000.h5": {
+      "widths": [
+        7
+      ],
+      "fits": {
+        "status": "insufficient_widths",
+        "reason": "at least two widths are required for FSS"
+      }
+    },
+    "bcc_anderson_M9_L20000.h5": {
+      "widths": [
+        9
+      ],
+      "fits": {
+        "status": "insufficient_widths",
+        "reason": "at least two widths are required for FSS"
+      }
+    },
+    "bcc_anderson_M11_L20000.h5": {
+      "widths": [
+        11
+      ],
+      "fits": {
+        "status": "insufficient_widths",
+        "reason": "at least two widths are required for FSS"
+      }
+    }
+  },
+  "combined": {
+    "widths": [
+      7,
+      9,
+      11
+    ],
+    "fits": {
+      "2": {
+        "poly_order": 2,
+        "W_c": 20.70750464118546,
+        "W_c_err": 0.09167664301194739,
+        "nu": 1.5487503959845403,
+        "nu_err": 0.07586352360022111,
+        "chi2_dof": 0.8576172795374644,
+        "dof": 21,
+        "W_c_interval_68": [
+          20.60344337891705,
+          20.789062227258338
+        ],
+        "nu_interval_68": [
+          1.476856313149171,
+          1.6242126251966007
+        ],
+        "b": -2.148598506371321,
+        "b_err": 1.2906969100962207
+      },
+      "3": {
+        "poly_order": 3,
+        "W_c": 20.70646828593852,
+        "W_c_err": 0.09097247977341133,
+        "nu": 1.5142297090317482,
+        "nu_err": 0.0820131864231475,
+        "chi2_dof": 0.8481547113058807,
+        "dof": 20,
+        "W_c_interval_68": [
+          20.60115056662784,
+          20.784995492377103
+        ],
+        "nu_interval_68": [
+          1.442366673835629,
+          1.6019253578381256
+        ],
+        "b": -2.2074196725231467,
+        "b_err": 1.2999754629372136
+      },
+      "4": {
+        "poly_order": 4,
+        "W_c": 20.70759881228864,
+        "W_c_err": 0.09055768324363742,
+        "nu": 1.514705971464902,
+        "nu_err": 0.08279969962019608,
+        "chi2_dof": 0.8838050262879795,
+        "dof": 19,
+        "W_c_interval_68": [
+          20.600260236479762,
+          20.78878543663138
+        ],
+        "nu_interval_68": [
+          1.4423875661626095,
+          1.6025802578387285
+        ],
+        "b": -2.209072902719164,
+        "b_err": 1.287276442727537
+      }
+    }
+  }
+}

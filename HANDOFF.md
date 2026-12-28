@@ -52,9 +52,17 @@ finite-L differences of order a few percent were observed in the test.
 - Matched SC controls at L=20000/Vabs=1e7: M=8 and M=10 p=0.50..0.515 complete
   and local; M=12 p=0.50 saved and converted for continuation, remaining points
   running on T4.
-- BCC Anderson M=7,9 L=20000 complete. M=11 is active/resumed with two
-  completed points: W=20.3 `Lambda=1.23681544 +/- 0.00231995`, W=20.45
-  `Lambda=1.20802680 +/- 0.00214842`. M=13 queued.
+- BCC Anderson M=7,9,11 L=20000 complete (M=11 optimized points 603.1 s each,
+  4.38x faster than old 2641 s/point). Three-width FSS (y=2.8, N=200):
+  order 2 `W_c=20.7075 +/- 0.0917`, `nu=1.5488 +/- 0.0759`,
+  `chi2/dof=0.858`; orders 3/4 `W_c=20.7065/20.7076`, `nu=1.514/1.515`
+  (`results/bcc_anderson_m7m9m11_production.json`). M=13 is running as the
+  four-width completion gate; M=11 HDF5 is local
+  (`data/bcc_anderson_M11_L20000.h5`, SHA256
+  `f9f666d4d76b8db1db3aa348b2a696334febc5cb95a9e1c26e260a45272fb5e8`).
+- SC M=12 matched L=20000/Vabs=1e7 controls p=0.50, 0.505, 0.51 complete:
+  `0.51203951`, `0.54760137`, `0.58786089` (+0.45% to +0.62% versus archived
+  L=10000). p=0.515 is the last matched-control point running.
 - BCC dilution pilots: E=3.1 has crossings near 0.32 with likely
   percolation-crossover contamination; E=4.13 has one clean crossing near
   0.48193 and is the primary production energy.
@@ -67,15 +75,14 @@ See `docs/audits/campaign_status.md` for the live queue and PIDs.
 ### DGX Spark
 
 Runner script: `scripts/run_spark_optimized_campaign.sh`; log:
-`results/spark_optimized_campaign.log`. Wrapper PID started 15:47 UTC:
-`3951108`; first `LLM_chaos` child `3951111`.
+`results/spark_optimized_campaign.log`. Wrapper PID `3951108`.
 
-1. Active: finish BCC Anderson M=11, E=0, L=20000, N=200, batch=50,
-   qr_interval=2, `--positive-modes`, W=20.3..21.5. W=20.3 and 20.45 loaded
-   from converted checkpoints; originals archived in
-   `data/checkpoints/bcc_anderson_M11_L20000_full_backup/`.
-2. Queued: BCC Anderson M=13, E=0, L=20000, N=200, batch=25,
-   qr_interval=1 (full-QR control), `--positive-modes`, W=20.3..21.5.
+1. Completed: BCC Anderson M=11, E=0, L=20000, N=200, batch=50,
+   qr_interval=2, `--positive-modes`, W=20.3..21.5. Copied locally;
+   checkpoints/manifest/log snapshot in `data/remote_spark/m11_optimized/`.
+2. Active: BCC Anderson M=13, E=0, L=20000, N=200, batch=25,
+   qr_interval=1 (full-QR control), `--positive-modes`, W=20.3..21.5; active
+   `LLM_chaos` PID `3994456` started 16:58 UTC; first point running.
 3. Queued: BCC dilution E=4.13 M=15, L=20000, N=200, batch=10,
    qr_interval=2, `--positive-modes`, p=0.45..0.55.
 
@@ -87,8 +94,10 @@ Runner script: `scripts/run_x11_optimized_campaign.sh`; log:
 
 1. Active: finish SC M=12 matched controls, E=3.1, L=20000, N=100, batch=25,
    qr_interval=1, `--positive-modes`, p=0.50..0.515. p=0.50 loaded from
-   converted checkpoint; original archived in
-   `data/checkpoints/sc_dilution_M12_matched_controls_full_backup/`.
+   converted checkpoint; p=0.505 and p=0.51 complete (1862-1884 s/point);
+   p=0.515 running. Original checkpoint archived in
+   `data/checkpoints/sc_dilution_M12_matched_controls_full_backup/`; partial
+   snapshot in `data/remote_x11/m12_matched_optimized/`.
 2. Queued: SC M=14 dilution production, E=3.1, L=20000, N=500, batch=25,
    qr_interval=2, `--positive-modes`, 13 points p=0.48..0.54.
 3. Queued: BCC dilution E=4.13 production, M=9,11,13, L=20000, N=500,
@@ -97,20 +106,21 @@ Runner script: `scripts/run_x11_optimized_campaign.sh`; log:
 ### Preserved local data
 
 Raw HDF5 files are ignored by git but preserved locally under `data/`:
-`sc_dilution_E3p1_M14_pilot.h5`, `sc_dilution_E3p1_M14_fullqr_check.h5`,
-`sc_dilution_M8_matched_controls.h5`, `sc_dilution_M10_matched_controls.h5`,
-and original checkpoint/log snapshots under `data/remote_x11/` and
-`data/remote_spark/`.
+`bcc_anderson_M11_L20000.h5`, `sc_dilution_E3p1_M14_pilot.h5`,
+`sc_dilution_E3p1_M14_fullqr_check.h5`, `sc_dilution_M8_matched_controls.h5`,
+`sc_dilution_M10_matched_controls.h5`, and checkpoint/log snapshots under
+`data/remote_x11/` and `data/remote_spark/` (including completed M=11 in
+`data/remote_spark/m11_optimized/`).
 
 ## Rough duration estimates
 
-The old full-solver estimates were: SC M=14 pilot ~1.9 h/point at N=100;
-Spark BCC M=11 ~44 min/point at N=200; SC M=14 production ~5 days at N=500;
-BCC production on T4 ~1-2 weeks. The new T4 benchmarks show 4.2-5.5x speedup;
-Spark throughput should be measured from the first completed optimized M=11
-point and is expected to be in the same range. Use the completed log timings
-rather than the old estimates when planning. No timing benchmark is being
-run concurrently with active production.
+Measured optimized throughput: Spark BCC Anderson M=11 is 603.1 s/point
+(10.1 min) versus 2641 s/point before, a 4.38x speedup; T4 SC M=12 matched
+full-QR control is 1862-1884 s/point (31 min) versus 6960 s/point before, a
+3.7x speedup. SC M=14 two-step positive-mode production is projected near
+1.8-2 h/point at N=500; M=13 and BCC dilution timings should be measured from
+the first completed optimized points rather than the old full-solver
+estimates. No timing benchmark is being run concurrently with production.
 
 ## Analysis commands
 
