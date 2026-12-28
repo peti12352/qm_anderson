@@ -22,7 +22,7 @@ Updated 2026-12-28. All GPU processes are launched through `LLM_chaos` interpret
 - Complete: BCC Anderson M=7 and M=9, E=0, L=20000, N=200. Two-width FSS is not identifiable; M=11 and M=13 are required.
 - Complete: BCC dilution pilots at E=3.1 and E=4.13, M=7,9, L=10000, N=50, plus M=7 Vabs=1e8 regulator checks.
 - Active: SC Anderson M=10 length check at W=16.54, L=20000,50000, N=100, Vabs=1e7.
-- Queued after the length check: SC M=14 full-QR check at p=0.50 and matched L=20000/Vabs=1e7 controls at M=8,10,12.
+- Queued after the length check: SC M=10 vacancy-regulator ensemble check (Vabs=1e6,1e7,1e8; auto and Householder), then SC M=14 full-QR checks at p=0.48,0.50,0.54 and matched L=20000/Vabs=1e7 controls at M=8,10,12.
 - Queued last: BCC dilution production at E=4.13 (primary), M=9,11,13, L=20000, N=500, fine p grid 0.45-0.55; followed by E=3.1 (secondary), M=9,11,13, p=0.28-0.40. M=15 at E=4.13 is queued separately on Spark as the fourth precision width.
 
 ## Completed numerical gates

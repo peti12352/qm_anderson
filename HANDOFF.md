@@ -30,7 +30,8 @@ All processes are `nohup` jobs named `LLM_chaos`. Do not kill them unless a log 
 ### Tesla T4
 
 1. Active: SC Anderson M=10 length check, W=16.54, L=20000,50000, N=100.
-2. SC M=14 full-QR check at p=0.50.
+2. SC M=10 vacancy-regulator ensemble check, Vabs=1e6,1e7,1e8, auto and Householder QR.
+3. SC M=14 full-QR checks at p=0.48,0.50,0.54.
 3. Matched SC M=8,10,12 controls at L=20000, Vabs=1e7.
 4. BCC dilution E=4.13 production, M=9,11,13, L=20000, N=500, p=0.45-0.55.
 5. BCC dilution E=3.1 secondary production, M=9,11,13, L=20000, N=500, p=0.28-0.40.

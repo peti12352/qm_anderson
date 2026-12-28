@@ -42,10 +42,16 @@ cd "$(dirname "$0")/.."
   --lengths 20000,50000 --n-real 100 --batch-size 50 --absent-energy 1e7 \
   --output results/conv_sc_anderson_m10_x11.json
 
+"$PY" scripts/vacancy_convergence.py \
+  --lattice sc --M 10 --L 10000 --E 3.1 --p 0.505 \
+  --n-real 50 --batch-size 50 --vacancies 1e6,1e7,1e8 \
+  --qr-methods auto,householder \
+  --output results/vacancy_convergence_sc_m10_production_controls.json
+
 "$PY" runs/llm_chaos_scan.py \
   --lattice sc --mode dilution --M 14 --E 3.1 \
   --L 20000 --n-real 100 --batch-size 50 --qr-interval 1 --absent-energy 1e7 \
-  --values 0.50 \
+  --values 0.48,0.50,0.54 \
   --output data/sc_dilution_E3p1_M14_fullqr_check.h5 \
   --checkpoint-dir data/checkpoints/sc_dilution_E3p1_M14_fullqr_check
 

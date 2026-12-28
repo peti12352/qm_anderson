@@ -237,10 +237,15 @@ def main() -> None:
                     "gamma_min_pair_residual_median": float(np.median(np.abs(pair_residual[:, -1]))),
                     "gamma_min_pair_residual_max": float(np.max(np.abs(pair_residual[:, -1]))),
                     "fraction_gamma_min_pair_residual_gt_5e3": float(np.mean(np.abs(pair_residual[:, -1]) > 5e-3)),
-                    "max_pair_residual": float(np.max(np.abs(pair_residual))),
+                    "max_finite_pair_residual": float(np.max(np.abs(pair_residual[np.isfinite(pair_residual)]))) if np.any(np.isfinite(pair_residual)) else None,
+                    "nonfinite_gamma_count": int(np.sum(~np.isfinite(gammas))),
+                    "nonfinite_gamma_min_count": int(np.sum(~np.isfinite(gammas[:, n - 1]))),
                 }
+                pair_max = numerical["max_finite_pair_residual"]
+                pair_text = f"{pair_max:.2e}" if pair_max is not None else "none"
                 print(f"M={M} x={current_x:.8g}: Lambda={mean:.8f} +/- {stderr:.8f} "
-                      f"({elapsed:.1f}s; pair_max={numerical['max_pair_residual']:.2e})", flush=True)
+                      f"({elapsed:.1f}s; nonfinite={numerical['nonfinite_gamma_count']}; "
+                      f"pair_max={pair_text})", flush=True)
             if numerical is None:
                 n = M * M
                 pair_residual = gammas[:, :n] + gammas[:, n:][:, ::-1]
@@ -248,7 +253,9 @@ def main() -> None:
                     "gamma_min_pair_residual_median": float(np.median(np.abs(pair_residual[:, -1]))),
                     "gamma_min_pair_residual_max": float(np.max(np.abs(pair_residual[:, -1]))),
                     "fraction_gamma_min_pair_residual_gt_5e3": float(np.mean(np.abs(pair_residual[:, -1]) > 5e-3)),
-                    "max_pair_residual": float(np.max(np.abs(pair_residual))),
+                    "max_finite_pair_residual": float(np.max(np.abs(pair_residual[np.isfinite(pair_residual)]))) if np.any(np.isfinite(pair_residual)) else None,
+                    "nonfinite_gamma_count": int(np.sum(~np.isfinite(gammas))),
+                    "nonfinite_gamma_min_count": int(np.sum(~np.isfinite(gammas[:, n - 1]))),
                 }
             all_gammas[M][current_x] = gammas
             manifest["completed"].append({"M": M, "x_index": index, "x": current_x,
