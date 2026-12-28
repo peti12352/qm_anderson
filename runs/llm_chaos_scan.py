@@ -56,6 +56,7 @@ def _config_hash(args: argparse.Namespace, M: int, x_index: int) -> str:
         "seed": args.seed, "qr_method": args.qr_method, "t": 1.0,
         "qr_interval": args.qr_interval, "burn_in": args.burn_in,
         "absent_energy": args.absent_energy,
+        "positive_modes": bool(args.positive_modes),
         "grid": _grid(args),
     }
     digest.update(json.dumps(payload, sort_keys=True).encode())
@@ -105,6 +106,30 @@ def _write_manifest(path: Path, manifest: dict) -> None:
     os.replace(temporary, path)
 
 
+def _numerical_summary(gammas: np.ndarray, n: int, positive_modes: bool) -> dict:
+    summary = {
+        "spectrum_mode": "positive_modes" if positive_modes else "full",
+        "nonfinite_gamma_count": int(np.sum(~np.isfinite(gammas))),
+        "nonfinite_gamma_min_count": int(np.sum(~np.isfinite(gammas[:, n - 1]))),
+    }
+    if positive_modes:
+        summary.update({
+            "gamma_min_pair_residual_median": None,
+            "gamma_min_pair_residual_max": None,
+            "fraction_gamma_min_pair_residual_gt_5e3": None,
+            "max_finite_pair_residual": None,
+        })
+        return summary
+    pair_residual = gammas[:, :n] + gammas[:, n:][:, ::-1]
+    summary.update({
+        "gamma_min_pair_residual_median": float(np.median(np.abs(pair_residual[:, -1]))),
+        "gamma_min_pair_residual_max": float(np.max(np.abs(pair_residual[:, -1]))),
+        "fraction_gamma_min_pair_residual_gt_5e3": float(np.mean(np.abs(pair_residual[:, -1]) > 5e-3)),
+        "max_finite_pair_residual": float(np.max(np.abs(pair_residual[np.isfinite(pair_residual)]))) if np.any(np.isfinite(pair_residual)) else None,
+    })
+    return summary
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--lattice", choices=["sc", "bcc"], required=True)
@@ -120,6 +145,8 @@ def main() -> None:
     parser.add_argument("--burn-in", type=int, default=0)
     parser.add_argument("--absent-energy", type=float, default=1e7,
                         help="vacancy regulator for dilution; validated production value is 1e7")
+    parser.add_argument("--positive-modes", action="store_true",
+                        help="propagate only the N positive Lyapunov modes (exact for production QR paths)")
     parser.add_argument("--values", default=None, help="comma-separated p or W grid")
     parser.add_argument("--minimum", type=float, default=None)
     parser.add_argument("--maximum", type=float, default=None)
@@ -169,6 +196,7 @@ def main() -> None:
         "batch_size": args.batch_size, "seed": args.seed,
         "qr_method": args.qr_method, "qr_interval": args.qr_interval,
         "burn_in": args.burn_in, "absent_energy": args.absent_energy,
+        "positive_modes": bool(args.positive_modes),
         "output": str(args.output),
         "completed": [],
     }
@@ -182,6 +210,7 @@ def main() -> None:
             M, args.lattice, E=args.E, qr_method=args.qr_method,
             qr_interval=args.qr_interval, burn_in=args.burn_in,
             absent_energy=args.absent_energy,
+            positive_modes=args.positive_modes,
         )
         base_key = jax.random.PRNGKey(args.seed)
 
@@ -204,7 +233,8 @@ def main() -> None:
                 continue
             path = _checkpoint_path(args, M, index)
             point_hash = _config_hash(args, M, index)
-            gammas = _load_checkpoint(path, point_hash, args.n_real, 2 * M * M)
+            spectrum_dim = M * M if args.positive_modes else 2 * M * M
+            gammas = _load_checkpoint(path, point_hash, args.n_real, spectrum_dim)
             numerical = None
             if gammas is not None:
                 print(f"M={M} x={current_x:.8g}: loaded checkpoint", flush=True)
@@ -232,31 +262,15 @@ def main() -> None:
                 elapsed = time.time() - t0
                 mean, stderr = lambda_M(jnp.asarray(gammas), M)
                 n = M * M
-                pair_residual = gammas[:, :n] + gammas[:, n:][:, ::-1]
-                numerical = {
-                    "gamma_min_pair_residual_median": float(np.median(np.abs(pair_residual[:, -1]))),
-                    "gamma_min_pair_residual_max": float(np.max(np.abs(pair_residual[:, -1]))),
-                    "fraction_gamma_min_pair_residual_gt_5e3": float(np.mean(np.abs(pair_residual[:, -1]) > 5e-3)),
-                    "max_finite_pair_residual": float(np.max(np.abs(pair_residual[np.isfinite(pair_residual)]))) if np.any(np.isfinite(pair_residual)) else None,
-                    "nonfinite_gamma_count": int(np.sum(~np.isfinite(gammas))),
-                    "nonfinite_gamma_min_count": int(np.sum(~np.isfinite(gammas[:, n - 1]))),
-                }
+                numerical = _numerical_summary(gammas, n, args.positive_modes)
                 pair_max = numerical["max_finite_pair_residual"]
-                pair_text = f"{pair_max:.2e}" if pair_max is not None else "none"
+                pair_text = f"{pair_max:.2e}" if pair_max is not None else "n/a"
                 print(f"M={M} x={current_x:.8g}: Lambda={mean:.8f} +/- {stderr:.8f} "
                       f"({elapsed:.1f}s; nonfinite={numerical['nonfinite_gamma_count']}; "
                       f"pair_max={pair_text})", flush=True)
             if numerical is None:
                 n = M * M
-                pair_residual = gammas[:, :n] + gammas[:, n:][:, ::-1]
-                numerical = {
-                    "gamma_min_pair_residual_median": float(np.median(np.abs(pair_residual[:, -1]))),
-                    "gamma_min_pair_residual_max": float(np.max(np.abs(pair_residual[:, -1]))),
-                    "fraction_gamma_min_pair_residual_gt_5e3": float(np.mean(np.abs(pair_residual[:, -1]) > 5e-3)),
-                    "max_finite_pair_residual": float(np.max(np.abs(pair_residual[np.isfinite(pair_residual)]))) if np.any(np.isfinite(pair_residual)) else None,
-                    "nonfinite_gamma_count": int(np.sum(~np.isfinite(gammas))),
-                    "nonfinite_gamma_min_count": int(np.sum(~np.isfinite(gammas[:, n - 1]))),
-                }
+                numerical = _numerical_summary(gammas, n, args.positive_modes)
             all_gammas[M][current_x] = gammas
             manifest["completed"].append({"M": M, "x_index": index, "x": current_x,
                                            "utc": _utc_now(), "checkpoint": str(path),
@@ -286,6 +300,8 @@ def main() -> None:
         "batch_size": args.batch_size, "qr_method": args.qr_method,
         "qr_interval": args.qr_interval, "burn_in": args.burn_in,
         "absent_energy": args.absent_energy,
+        "positive_modes": bool(args.positive_modes),
+        "spectrum_columns": "M^2" if args.positive_modes else "2*M^2",
         "code_commit": manifest["code_commit"], "host": manifest["host"],
         "config_hash": _config_hash(args, complete_M[0], 0),
         "started_utc": manifest["started_utc"], "finished_utc": manifest["finished_utc"],

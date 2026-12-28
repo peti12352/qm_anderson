@@ -188,3 +188,55 @@ def make_transfer_matrix_fn(
             return jnp.concatenate([top, bottom], axis=0)   # (2N,2N)
 
         return _transfer_matrix_bcc
+
+
+def make_upper_left_fn(
+    M: int,
+    lattice: str,
+    E: float = 0.0,
+    t: float = 1.0,
+    absent_energy: float = ABSENT_ENERGY,
+):
+    """Return f(disorder, mask) -> A, the upper-left block of T.
+
+    With T = [[A, -I], [I, 0]], applying T block-wise to Q = [Q0; Q1] gives
+    [[A @ Q0 - Q1], [Q0]], so the full 2N x 2N transfer matrix need not be
+    materialized in production.
+    """
+    if lattice not in ("sc", "bcc"):
+        raise ValueError(f"lattice must be 'sc' or 'bcc', got '{lattice}'")
+
+    N = M * M
+
+    if lattice == "sc":
+        eye_N = jnp.eye(N, dtype=jnp.float64)
+        rows_np, cols_np = _sc_inplane_adjacency(M)
+        H_hop_np = np.zeros((N, N), dtype=np.float64)
+        H_hop_np[rows_np, cols_np] = -t
+        H_hop_np[cols_np, rows_np] = -t
+        H_hop = jnp.array(H_hop_np)
+
+        @jax.jit
+        def _upper_left_sc(disorder: jnp.ndarray, mask: jnp.ndarray) -> jnp.ndarray:
+            eps = jnp.where(mask, disorder, absent_energy)
+            hop_mask = jnp.outer(mask.astype(jnp.float64), mask.astype(jnp.float64))
+            H_n = jnp.diag(eps) + H_hop * hop_mask
+            return (H_n - E * eye_N) / t
+
+        return _upper_left_sc
+
+    twisted = _needs_twisted_bc(M)
+    matrix_dtype = jnp.complex128 if twisted else jnp.float64
+    V_np = _bcc_coupling_matrix(M, t, twisted=twisted)
+    if not twisted:
+        V_np = V_np.real
+    V_inv = jnp.array(np.linalg.inv(V_np))
+
+    @jax.jit
+    def _upper_left_bcc(disorder: jnp.ndarray, mask: jnp.ndarray) -> jnp.ndarray:
+        eps = jnp.where(mask, disorder, absent_energy)
+        # V_inv @ diag(E - eps), written as an elementwise column scale.
+        return V_inv * (E - eps).astype(matrix_dtype)[None, :]
+
+    return _upper_left_bcc
+

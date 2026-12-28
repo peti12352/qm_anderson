@@ -1,6 +1,6 @@
 # Solver and analysis validation
 
-Date: 2026-12-27. This records the independent checks performed before new production simulations. The archived-data and manuscript audits are in `archived_data_audit.md` and `manuscript_physics_audit.md`.
+Date: 2026-12-27 (updated 2026-12-28 with the positive-mode solver optimization). This records the independent checks performed before new production simulations. The archived-data and manuscript audits are in `archived_data_audit.md` and `manuscript_physics_audit.md`.
 
 ## 1. What was checked
 
@@ -136,7 +136,34 @@ Two-step QR gives about a 1.8x speedup for SC. BCC M=7 also speeds up by about 1
 
 The Tesla T4 is roughly 1.3-1.9x slower than the DGX Spark for the SC cases measured, depending on width. Both GPUs are useful; the Spark is preferred for the largest widths.
 
-## 6. Consequences for production
+## 6. Positive-mode thin QR optimization (2026-12-28)
+
+### Exact equivalence argument
+
+The production QR paths (`auto`, `classical`, `mgs`) orthogonalize columns sequentially. For the full `2N`-column QR of `T @ Q`, column `j < N` only depends on columns `<= j`; the trailing negative-mode columns `N..2N-1` are never used to construct or update the first `N` columns. Therefore propagating only the first `N=M^2` columns from initial `Q_0=[I_N;0]` produces the same positive Lyapunov exponents and the same `gamma_min` as the full solver. The block action `T [Q_top; Q_bot] = [A Q_top - Q_bot; Q_top]` avoids materializing the full `2N x 2N` transfer matrix. This is an algebraic reduction, not a physics approximation.
+
+### Validation and benchmark evidence
+
+The integrated option is `make_tmm_fns(..., positive_modes=True)` and runner flag `--positive-modes`. On T4 with fixed keys and identical settings:
+
+| Case | Full time (s) | Positive-mode thin time (s) | Speedup | Max positive-mode diff |
+|---|---:|---:|---:|---:|
+| SC M=10, E=3.1, p=0.505, L=1000, N=20, k=2 | 12.697 | 2.287 | 5.55x | 0.0 (bitwise) |
+| BCC M=11, E=4.13, p=0.48, L=1000, N=20, k=2 | 21.332 | 5.123 | 4.16x | 0.0 (bitwise) |
+
+The same exactness was found on BCC Anderson M=11 (E=0, W=20.9, p=1) at 4.16x. CPU fast tests verify bitwise/deterministic agreement of all positive modes and HDF5 round-trip for both SC and untwisted BCC. Positive-mode arrays are stored as `(N_real, N)`; `gamma_min` remains index `N-1`, and `lambda_M`, `save_run`, `load_lambda`, and `load_lambda_samples` support both `(N_real, N)` and `(N_real, 2N)` layouts. Run metadata includes `positive_modes` and `spectrum_columns`.
+
+The explicitly requested `qr_method="householder"` thin comparison is not bitwise exact: Householder QR is not column-sequential, and the different rounding trajectory gives finite-L differences (about 3% in `gamma_min` at L=1000 on the SC test). Production uses the validated sequential `auto` path, where positivity-mode equivalence is exact. `positive_modes=True` should not be mixed with Householder QR for production.
+
+Two additional QR accelerations were prototyped and rejected: blocked one-pass Gram-Schmidt was slightly slower and much less accurate on ill-conditioned dilution products (large per-realization deviations in `gamma_min`), and CholeskyQR2 produced non-finite results because the vacancy-regulator transfer products are too ill-conditioned for a Cholesky factorization. No unvalidated QR variant was retained in `src/tmm.py`.
+
+### Additional SC convergence results (2026-12-28)
+
+- SC Anderson M=10, W=16.54, N=100: `Lambda(L=20000)=0.57536192 +/- 0.00093729`; `Lambda(L=50000)=0.57553480 +/- 0.00061706`; relative change `+0.030%`, paired difference `0.000173 +/- 0.000724`. The bar-length drift at L=20000 is negligible for the Anderson check.
+- SC M=14 dilution at E=3.1, p=0.50, L=20000, N=100: two-step QR `Lambda=0.50981520 +/- 0.00099893` versus full-QR control `Lambda=0.50796149 +/- 0.00105583` (nominal -0.36%, about 1.25 combined sigma). Keep this as a QR systematic and repeat selected points with full QR.
+- Matched SC controls at L=20000/Vabs=1e7 are complete for M=8 and M=10 (p=0.50..0.515); M=12 has p=0.50 checkpointed (`0.51203951 +/- 0.00082405`) and remains available for extension.
+
+## 7. Consequences for production
 
 - Preserve the archived SC data unchanged; they remain useful benchmark and pilot data.
 - Do not quote the May SC dilution threshold or exponent as final results.

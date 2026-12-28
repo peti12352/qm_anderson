@@ -9,7 +9,9 @@ File layout
 /metadata/
     lattice, M_list, L, W or p values, E, t, n_real
 /data/M_{M}/x_{idx}/
-    gammas       : (N_real, 2N) float64 - raw Lyapunov exponents
+    gammas       : (N_real, 2N) or (N_real, N) float64 - raw Lyapunov
+                   exponents; positive-mode runs store only the N descending
+                   positive exponents, and gamma_min is index N-1 in both forms
     x_value      : scalar - control parameter (W or p)
     lambda_mean  : scalar
     lambda_stderr: scalar
@@ -37,7 +39,8 @@ def save_run(
     path        : output file path
     M_list      : list of system widths
     x_values    : list of control parameter values (W or p)
-    all_gammas  : nested dict [M][x] -> (N_real, 2N) float64 array
+    all_gammas  : nested dict [M][x] -> (N_real, 2N) or (N_real, N) array
+                  (the latter for positive-mode runs)
     metadata    : dict of scalar metadata (lattice, L, E, t, etc.)
     """
     Path(path).parent.mkdir(parents=True, exist_ok=True)
@@ -54,7 +57,12 @@ def save_run(
             N = M * M
             for ix, x in enumerate(x_values):
                 grp_x = grp_M.create_group(f"x_{ix:04d}")
-                gammas = np.asarray(all_gammas[M][x])  # (N_real, 2N)
+                gammas = np.asarray(all_gammas[M][x])
+                if gammas.ndim != 2 or gammas.shape[1] not in (N, 2 * N):
+                    raise ValueError(
+                        f"gammas for M={M}, x={x} must have shape (N_real, {N}) "
+                        f"or (N_real, {2 * N}), got {gammas.shape}"
+                    )
                 grp_x.create_dataset("gammas",  data=gammas, compression="gzip")
                 grp_x.attrs["x_value"] = x
                 # Precompute Λ_M statistics for fast retrieval
@@ -134,7 +142,7 @@ def load_raw_gammas(path: str | Path, M: int) -> tuple[list[float], np.ndarray]:
     Returns
     -------
     x_values : list of control parameter values
-    gammas   : (len(x_values), N_real, 2N) float64
+    gammas   : (len(x_values), N_real, 2N) or (len(x_values), N_real, N) float64
     """
     with h5py.File(path, "r") as f:
         meta     = f["metadata"]

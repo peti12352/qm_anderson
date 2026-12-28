@@ -1,0 +1,31 @@
+[
+  {
+    "lattice": "sc",
+    "M": 10,
+    "E": 0.0,
+    "W": 16.54,
+    "p": 1.0,
+    "L": 20000,
+    "n_real": 100,
+    "absent_energy": 10000000.0,
+    "lambda_mean": 0.5753619232295248,
+    "lambda_stderr": 0.0009372892192582099,
+    "seconds": 2562.391384601593
+  },
+  {
+    "lattice": "sc",
+    "M": 10,
+    "E": 0.0,
+    "W": 16.54,
+    "p": 1.0,
+    "L": 50000,
+    "n_real": 100,
+    "absent_energy": 10000000.0,
+    "lambda_mean": 0.5755347963386929,
+    "lambda_stderr": 0.000617059177066139,
+    "seconds": 6382.306004047394,
+    "relative_change_from_previous": 0.00030045976660687503,
+    "paired_mean_difference": 0.00017287310916796583,
+    "paired_difference_stderr": 0.0007237804782544738
+  }
+]

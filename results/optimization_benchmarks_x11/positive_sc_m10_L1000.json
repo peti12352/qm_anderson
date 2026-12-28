@@ -1,0 +1,35 @@
+{
+  "lattice": "sc",
+  "M": 10,
+  "E": 3.1,
+  "W": 0.0,
+  "p": 0.505,
+  "L": 1000,
+  "n_real": 20,
+  "qr_method": "auto",
+  "qr_interval": 2,
+  "burn_in": 0,
+  "absent_energy": 10000000.0,
+  "full_compile_seconds": 0.6444987012073398,
+  "thin_compile_seconds": 2.0540589010342956,
+  "full_times_seconds": [
+    12.69704515952617,
+    12.800712313503027
+  ],
+  "thin_times_seconds": [
+    2.3513866998255253,
+    2.2872405890375376
+  ],
+  "full_best_seconds": 12.69704515952617,
+  "thin_best_seconds": 2.2872405890375376,
+  "speedup": 5.551250367093669,
+  "max_positive_abs_diff": 0.0,
+  "max_positive_rel_diff": 0.0,
+  "gamma_min_max_rel_diff": 0.0,
+  "bitwise_positive_equal": true,
+  "gamma_min_sha256": "e5982607fba53c8d4fb6859f3a2d9ca8ee7c7378095c0728296e6a47aa97ca9c",
+  "devices": [
+    "cuda:0"
+  ],
+  "jax_version": "0.9.2"
+}

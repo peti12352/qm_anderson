@@ -236,6 +236,56 @@ class TestTMM:
             f"Λ_{M_small}={lam_vals[M_small]:.4f}, Λ_{M_large}={lam_vals[M_large]:.4f}"
 
 
+class TestPositiveModes:
+    @pytest.mark.parametrize(
+        "lattice,M,E,W,p",
+        [
+            ("sc", 4, 3.1, 0.0, 0.5),
+            ("bcc", 5, 0.0, 20.0, 1.0),
+        ],
+    )
+    def test_positive_modes_match_full_spectrum(self, lattice, M, E, W, p):
+        """The thin positive-mode path must reproduce the full positive modes."""
+        from src.tmm import make_tmm_fns, lambda_M
+        L = 300
+        key = jax.random.PRNGKey(17)
+        full_single, _ = make_tmm_fns(
+            M, lattice, E=E, qr_method="auto", qr_interval=2,
+            absent_energy=1e7,
+        )
+        thin_single, _ = make_tmm_fns(
+            M, lattice, E=E, qr_method="auto", qr_interval=2,
+            absent_energy=1e7, positive_modes=True,
+        )
+        full = np.asarray(full_single(key, L, W, p))
+        thin = np.asarray(thin_single(key, L, W, p))
+        n = M * M
+        assert full.shape == (2 * n,)
+        assert thin.shape == (n,)
+        np.testing.assert_allclose(thin, full[:n], rtol=0.0, atol=1e-12)
+        assert lambda_M(jnp.asarray(full[None, :]), M) == pytest.approx(
+            lambda_M(jnp.asarray(thin[None, :]), M)
+        )
+
+    def test_positive_modes_hdf5_roundtrip(self, tmp_path):
+        from src.io_utils import load_lambda, load_lambda_samples, save_run
+        M, n_real = 4, 3
+        n = M * M
+        gammas = np.linspace(0.4, 0.1, n_real * n).reshape(n_real, n)
+        path = tmp_path / "positive.h5"
+        save_run(
+            path, [M], [0.5], {M: {0.5: gammas}},
+            {"lattice": "sc", "E": 3.1, "positive_modes": True},
+        )
+        loaded = load_lambda(path)
+        expected = float(np.mean(1.0 / (M * gammas[:, n - 1])))
+        assert loaded["lambda"][M][0.5][0] == pytest.approx(expected)
+        samples = load_lambda_samples(path)
+        np.testing.assert_allclose(
+            samples["samples"][0], 1.0 / (M * gammas[:, n - 1])
+        )
+
+
 # ---------------------------------------------------------------------------
 # FSS tests
 # ---------------------------------------------------------------------------

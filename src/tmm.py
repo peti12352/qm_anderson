@@ -54,19 +54,21 @@ import jax
 import jax.numpy as jnp
 
 from src.config import ABSENT_ENERGY
-from src.lattice import make_transfer_matrix_fn
+from src.lattice import make_transfer_matrix_fn, make_upper_left_fn
 
 
 def mgs_qr(A: jnp.ndarray, reorthogonalize: bool = False) -> tuple[jnp.ndarray, jnp.ndarray]:
     """Modified Gram-Schmidt QR with optional reorthogonalization.
 
-    The complex BCC transfer matrices are ill-conditioned because vacant sites
-    have a large onsite energy.  Two passes against previous columns and the
-    trailing block keep Q orthogonal to machine precision; one pass does not.
+    Works for both square ``(2N, 2N)`` matrices and tall thin matrices
+    ``(2N, N)``.  The complex BCC transfer matrices are ill-conditioned because
+    vacant sites have a large onsite energy.  Two passes against previous
+    columns and the trailing block keep Q orthogonal to machine precision; one
+    pass does not.
     """
-    dim = A.shape[0]
+    ncols = A.shape[1]
     n_passes = 2 if reorthogonalize else 1
-    column_index = jnp.arange(dim)
+    column_index = jnp.arange(ncols)
 
     def step(carry, j):
         V, Q = carry
@@ -94,11 +96,12 @@ def mgs_qr(A: jnp.ndarray, reorthogonalize: bool = False) -> tuple[jnp.ndarray, 
 def classical_gs_qr(A: jnp.ndarray) -> tuple[jnp.ndarray, jnp.ndarray]:
     """Legacy one-pass classical Gram-Schmidt QR.
 
-    Kept as the legacy archived-SC algorithm and as the fast production path
-    for real matrices.  Complex matrices use reorthogonalized MGS instead.
+    Works for square and tall thin matrices.  Kept as the legacy archived-SC
+    algorithm and as the fast production path for real matrices.  Complex
+    matrices use reorthogonalized MGS instead.
     """
-    dim = A.shape[0]
-    column_index = jnp.arange(dim)
+    ncols = A.shape[1]
+    column_index = jnp.arange(ncols)
 
     def step(V, j):
         v = V[:, j]
@@ -122,31 +125,48 @@ def make_tmm_fns(
     qr_interval: int = 1,
     burn_in: int = 0,
     absent_energy: float = ABSENT_ENERGY,
+    positive_modes: bool = False,
 ):
-    if qr_interval < 1 or qr_interval > 2:
-        raise ValueError("qr_interval must be 1 or 2; larger intervals are numerically unsafe")
-    if burn_in < 0:
-        raise ValueError("burn_in must be nonnegative")
-    if burn_in % qr_interval != 0:
-        raise ValueError("burn_in must be a multiple of qr_interval")
     """
     Factory: create JIT-compiled TMM functions for given (M, lattice, E, t).
 
     qr_method="auto" selects the validated fast path for the matrix dtype.
     "classical", "mgs", and "householder" are available for numerical checks.
 
+    If ``positive_modes=True``, propagate only the first N=M^2 columns of the
+    QR factor (the positive Lyapunov modes).  Column-sequential Gram-Schmidt
+    makes these columns independent of the trailing N negative-mode columns,
+    so the last returned exponent (gamma_min) is identical to the full solver
+    for the production ``auto``/``classical``/``mgs`` paths, while QR and
+    transfer work are reduced by roughly a factor of four.  The transfer
+    matrix is applied block-wise as ``A @ Q_top - Q_bottom``.  The returned
+    arrays have shape ``(N,)`` / ``(B, N)`` instead of ``(2N,)`` / ``(B, 2N)``;
+    the gamma_min index is N-1 in both representations.
+
     Returns
     -------
-    tmm_single  : (key, L, W, p) -> (2N,) Lyapunov exponents (descending)
-    tmm_batched : (keys, L, W, p) -> (B, 2N) Lyapunov exponents
+    tmm_single  : (key, L, W, p) -> (2N,) or (N,) Lyapunov exponents (descending)
+    tmm_batched : (keys, L, W, p) -> (B, 2N) or (B, N) Lyapunov exponents
     """
+    if qr_interval < 1 or qr_interval > 2:
+        raise ValueError("qr_interval must be 1 or 2; larger intervals are numerically unsafe")
+    if burn_in < 0:
+        raise ValueError("burn_in must be nonnegative")
+    if burn_in % qr_interval != 0:
+        raise ValueError("burn_in must be a multiple of qr_interval")
+
     N = M * M
     dim = 2 * N
+    ncols = N if positive_modes else dim
     build_T = make_transfer_matrix_fn(M, lattice, E, t, absent_energy=absent_energy)
+    build_A = (
+        make_upper_left_fn(M, lattice, E, t, absent_energy=absent_energy)
+        if positive_modes else None
+    )
 
     # Probe the transfer matrix dtype once (at factory time, not inside JIT).
-    # SC returns float64; BCC returns complex128. Q must match T's dtype so that
-    # T @ Q does not upcast the entire computation back to complex128.
+    # SC returns float64; untwisted BCC returns float64; twisted BCC is complex.
+    # Q must match T's dtype so that T @ Q does not upcast the computation.
     _probe_dis  = jnp.zeros(N, dtype=jnp.float64)
     _probe_mask = jnp.ones(N, dtype=bool)
     _mat_dtype  = build_T(_probe_dis, _probe_mask).dtype   # float64 or complex128
@@ -199,19 +219,36 @@ def make_tmm_fns(
         p = jnp.float64(p)
         key_dis, key_dil = jax.random.split(key)
 
-        dim = 2 * N
-        Q0         = jnp.eye(dim, dtype=_mat_dtype)
-        log_norms0 = jnp.zeros(dim, dtype=jnp.float64)
+        if positive_modes:
+            # First N columns of the 2N identity: [I_N; 0].
+            Q0 = jnp.zeros((dim, ncols), dtype=_mat_dtype)
+            Q0 = Q0.at[:N, :].set(jnp.eye(N, dtype=_mat_dtype))
+        else:
+            Q0 = jnp.eye(dim, dtype=_mat_dtype)
+        log_norms0 = jnp.zeros(ncols, dtype=jnp.float64)
 
-        def transfer_at(n):
+        def disorder_at(n):
             k_dis = jax.random.fold_in(key_dis, n)
             k_dil = jax.random.fold_in(key_dil, n)
             dis_slice = jax.random.uniform(k_dis, (N,), minval=-W / 2.0, maxval=W / 2.0)
             mask_slice = jax.random.uniform(k_dil, (N,)) < p
+            return dis_slice, mask_slice
+
+        def transfer_at(n):
+            dis_slice, mask_slice = disorder_at(n)
             return build_T(dis_slice, mask_slice)
 
+        def apply_slice(n, Q):
+            if positive_modes:
+                dis_slice, mask_slice = disorder_at(n)
+                A = build_A(dis_slice, mask_slice)
+                Q_top = Q[:N, :]
+                Q_bot = Q[N:, :]
+                return jnp.concatenate([A @ Q_top - Q_bot, Q_top], axis=0)
+            return transfer_at(n) @ Q
+
         def advance(n, Q):
-            Q, diag_r = _orthogonalize(transfer_at(n) @ Q)
+            Q, diag_r = _orthogonalize(apply_slice(n, Q))
             return Q, diag_r
 
         if qr_interval == 1:
@@ -246,7 +283,7 @@ def make_tmm_fns(
                 Q, log_norms = carry
                 product = Q
                 for offset in range(qr_interval):
-                    product = transfer_at(block * qr_interval + offset) @ product
+                    product = apply_slice(block * qr_interval + offset, product)
                 Q, diag_r = _orthogonalize(product)
                 if record:
                     log_norms = log_norms + jnp.log(diag_r)
@@ -268,7 +305,7 @@ def make_tmm_fns(
                 product = Q
 
                 def body_remainder(offset, product):
-                    return transfer_at(n_blocks * qr_interval + offset) @ product
+                    return apply_slice(n_blocks * qr_interval + offset, product)
 
                 product = jax.lax.fori_loop(0, remainder, body_remainder, product)
                 _, diag_r = _orthogonalize(product)
@@ -301,7 +338,9 @@ def lambda_M(gammas: jnp.ndarray, M: int) -> tuple[float, float]:
 
     Parameters
     ----------
-    gammas : (B, 2N) float64 - Lyapunov exponents from tmm_batched, descending
+    gammas : (B, 2N) or (B, N) float64 - Lyapunov exponents from tmm_batched,
+             descending.  Positive-mode runs return (B, N); gamma_min is at
+             index N-1 in both representations.
     M      : cross-section width
 
     Returns
