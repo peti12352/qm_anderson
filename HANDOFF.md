@@ -106,16 +106,19 @@ Runner script: `scripts/run_x11_optimized_campaign.sh`; log:
    p=0.48 complete (`Lambda=0.37819354 +/- 0.00029950`, 12015.4 s = 3.34 h);
    checkpoint p000 saved; remaining 12 points projected ~40 h.
 3. Queued: BCC dilution E=4.13 production, M=9,11,13, L=20000, N=500,
-   batch=50, qr_interval=2, `--positive-modes`, p=0.45..0.55.
+   batch=50, qr_interval=2, `--positive-modes`, p=0.45..0.55; starts on T4
+   after M=14 production completes (~40 h remaining).
 
 ### Preserved local data
 
 Raw HDF5 files are ignored by git but preserved locally under `data/`:
-`bcc_anderson_M11_L20000.h5`, `sc_dilution_E3p1_M14_pilot.h5`,
-`sc_dilution_E3p1_M14_fullqr_check.h5`, `sc_dilution_M8_matched_controls.h5`,
-`sc_dilution_M10_matched_controls.h5`, and checkpoint/log snapshots under
-`data/remote_x11/` and `data/remote_spark/` (including completed M=11 in
-`data/remote_spark/m11_optimized/`).
+`bcc_anderson_M11_L20000.h5`, `bcc_anderson_M13_L20000.h5`,
+`sc_dilution_E3p1_M14_pilot.h5`, `sc_dilution_E3p1_M14_fullqr_check.h5`,
+`sc_dilution_M8_matched_controls.h5`, `sc_dilution_M10_matched_controls.h5`,
+`sc_dilution_M12_matched_controls.h5`, and checkpoint/log snapshots under
+`data/remote_x11/` and `data/remote_spark/` (completed M=11 in
+`data/remote_spark/m11_optimized/`; M=13 checkpoints remain on Spark and the
+full M=13 HDF5 is local).
 
 ## Rough duration estimates
 
