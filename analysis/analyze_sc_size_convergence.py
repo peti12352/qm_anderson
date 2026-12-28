@@ -132,23 +132,40 @@ def _width_from_filename(path: Path) -> int | None:
     return int(match.group(1)) if match else None
 
 
-def _discover_inputs(data_dir: Path, explicit: Iterable[Path]) -> list[Path]:
+_AUTO_INPUT_RE = re.compile(r"^sc_dilution_E3p1_M\d+(?:_pilot)?\.h5$", re.IGNORECASE)
+
+
+def _discover_inputs(
+    data_dir: Path,
+    explicit: Iterable[Path],
+    excluded: Iterable[Path] = (),
+) -> list[Path]:
     main = data_dir / "sc_dilution_E3p1.h5"
     expected_optional = [
         data_dir / "sc_dilution_E3p1_M14_pilot.h5",
         data_dir / "sc_dilution_E3p1_M16.h5",
     ]
+    # Auto-discover only the archived file and M*_pilot/M*.h5 pilot files.
+    # Production files (e.g. *_production.h5) and diagnostics such as
+    # *_fullqr_check.h5 must be passed explicitly so they never silently
+    # conflict with a pilot at the same (M,p).
     discovered = sorted(
-        data_dir.glob("sc_dilution_E3p1_M*.h5"),
+        (
+            path
+            for path in data_dir.glob("sc_dilution_E3p1_M*.h5")
+            if _AUTO_INPUT_RE.match(path.name)
+        ),
         key=lambda path: (_width_from_filename(path) or 10**9, path.name),
     )
+    excluded_resolved = {path.resolve() for path in excluded}
     paths: list[Path] = []
     seen: set[Path] = set()
     for path in [main, *expected_optional, *discovered, *explicit]:
         resolved = path.resolve()
-        if resolved not in seen:
-            seen.add(resolved)
-            paths.append(path)
+        if resolved in excluded_resolved or resolved in seen:
+            continue
+        seen.add(resolved)
+        paths.append(path)
     return paths
 
 
@@ -996,7 +1013,14 @@ def build_parser() -> argparse.ArgumentParser:
         action="append",
         type=Path,
         default=None,
-        help="additional HDF5 input; may be repeated (auto-discovered M*.h5 files are also loaded)",
+        help="additional HDF5 input; may be repeated (auto-discovered pilot M*.h5 files are also loaded)",
+    )
+    parser.add_argument(
+        "--exclude",
+        action="append",
+        type=Path,
+        default=None,
+        help="path to omit from the combined inputs; repeatable (e.g. an old pilot superseded by production)",
     )
     parser.add_argument(
         "--window",
@@ -1039,7 +1063,7 @@ def main() -> None:
     if any(order < 1 for order in orders):
         parser.error("polynomial orders must be positive")
 
-    paths = _discover_inputs(args.data_dir, args.input or [])
+    paths = _discover_inputs(args.data_dir, args.input or [], args.exclude or [])
     series, inventory, merge_warnings = load_width_series(paths, MIN_PRECISION_WIDTH)
     widths = sorted(series)
     width_sets = choose_width_sets(widths, args.width_set)
