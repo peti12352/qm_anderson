@@ -82,4 +82,4 @@ Use `src/fss_vp.py`, raw-realization bootstrap, and report the y/order/window en
 
 ## Git
 
-Local and both server repositories are on `main`. Latest commit at handoff: `1bc6c34`.
+Local and both server repositories are on `main`. Latest commit at handoff: `e824825`.
