@@ -60,9 +60,12 @@ finite-L differences of order a few percent were observed in the test.
   four-width completion gate; M=11 HDF5 is local
   (`data/bcc_anderson_M11_L20000.h5`, SHA256
   `f9f666d4d76b8db1db3aa348b2a696334febc5cb95a9e1c26e260a45272fb5e8`).
-- SC M=12 matched L=20000/Vabs=1e7 controls p=0.50, 0.505, 0.51 complete:
-  `0.51203951`, `0.54760137`, `0.58786089` (+0.45% to +0.62% versus archived
-  L=10000). p=0.515 is the last matched-control point running.
+- SC M=8,10,12 matched L=20000/Vabs=1e7 controls complete p=0.50..0.515.
+  M=12 values: `0.51203951`, `0.54760137`, `0.58786089`, `0.62683442`
+  (+0.16% to +0.62% versus archived L=10000); matched M=10-M=12 crossing
+  0.50107 vs 0.50209 archived. HDF5 local
+  (`data/sc_dilution_M12_matched_controls.h5`, SHA256
+  `6868510fa1523f05d35894996241471b59b42bb009dd8c2752ec4d4c76b8b72b`).
 - BCC dilution pilots: E=3.1 has crossings near 0.32 with likely
   percolation-crossover contamination; E=4.13 has one clean crossing near
   0.48193 and is the primary production energy.
@@ -92,14 +95,11 @@ Runner script: `scripts/run_x11_optimized_campaign.sh`; log:
 `results/x11_optimized_campaign.log`. Wrapper PID started 15:45 UTC:
 `1802744`; first `LLM_chaos` child `1802746`.
 
-1. Active: finish SC M=12 matched controls, E=3.1, L=20000, N=100, batch=25,
-   qr_interval=1, `--positive-modes`, p=0.50..0.515. p=0.50 loaded from
-   converted checkpoint; p=0.505 and p=0.51 complete (1862-1884 s/point);
-   p=0.515 running. Original checkpoint archived in
-   `data/checkpoints/sc_dilution_M12_matched_controls_full_backup/`; partial
-   snapshot in `data/remote_x11/m12_matched_optimized/`.
-2. Queued: SC M=14 dilution production, E=3.1, L=20000, N=500, batch=25,
-   qr_interval=2, `--positive-modes`, 13 points p=0.48..0.54.
+1. Completed: SC M=12 matched controls, E=3.1, L=20000, N=100, batch=25,
+   qr_interval=1, `--positive-modes`, p=0.50..0.515 (HDF5 copied locally).
+2. Active: SC M=14 dilution production, E=3.1, L=20000, N=500, batch=25,
+   qr_interval=2, `--positive-modes`, 13 points p=0.48..0.54; first point
+   p=0.48 running (start 17:23 UTC, PID `1802746`).
 3. Queued: BCC dilution E=4.13 production, M=9,11,13, L=20000, N=500,
    batch=50, qr_interval=2, `--positive-modes`, p=0.45..0.55.
 

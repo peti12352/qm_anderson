@@ -42,13 +42,18 @@ Active queue: `scripts/run_x11_optimized_campaign.sh`.
 Log: `results/x11_optimized_campaign.log`; wrapper PID `1802744`; active
 `LLM_chaos` PID `1802746` (start 15:45 UTC).
 
-1. **Active: SC M=12 matched control**, E=3.1, L=20000, N=100, batch=25,
-   qr_interval=1, `--positive-modes`, p=0.50..0.515. p=0.50 loaded; p=0.505
-   (`0.54760137 +/- 0.00106999`, 1862.3 s) and p=0.51
-   (`0.58786089 +/- 0.00117823`, 1884.4 s) complete; p=0.515 running. The
-   matched points are +0.45% to +0.62% above the archived L=10000 inputs.
-2. **Queued: SC M=14 dilution production**, E=3.1, L=20000, N=500, batch=25,
-   qr_interval=2, `--positive-modes`, 13 points p=0.48..0.54.
+1. **Completed: SC M=12 matched control**, E=3.1, L=20000, N=100, batch=25,
+   qr_interval=1, `--positive-modes`, p=0.50..0.515. Points: p=0.50
+   `0.51203951 +/- 0.00082405`, p=0.505 `0.54760137 +/- 0.00106999` (1862.3 s),
+   p=0.51 `0.58786089 +/- 0.00117823` (1884.4 s), p=0.515
+   `0.62683442 +/- 0.00139022` (1949.4 s). HDF5 pulled locally as
+   `data/sc_dilution_M12_matched_controls.h5` (SHA256
+   `6868510fa1523f05d35894996241471b59b42bb009dd8c2752ec4d4c76b8b72b`). The
+   matched points are +0.16% to +0.62% above archived L=10000 inputs; the
+   matched M=10-M=12 crossing is 0.50107 versus 0.50209 archived.
+2. **Active: SC M=14 dilution production**, E=3.1, L=20000, N=500, batch=25,
+   qr_interval=2, `--positive-modes`, 13 points p=0.48..0.54; first point
+   p=0.48 running (start 17:23 UTC).
 3. **Queued: BCC dilution E=4.13 production**, M=9,11,13, L=20000, N=500,
    batch=50, qr_interval=2, `--positive-modes`, p=0.45..0.55 (21 points).
 
@@ -91,9 +96,11 @@ Log: `results/x11_optimized_campaign.log`; wrapper PID `1802744`; active
   `1.15198381 +/- 0.00220039`, 20.9 `1.12130158 +/- 0.00179232`, 21.05
   `1.09751655 +/- 0.00179886`, 21.2 `1.06988186 +/- 0.00178361`, 21.35
   `1.04743453 +/- 0.00192089`, 21.5 `1.02244015 +/- 0.00180050`.
-- SC M=12 matched L=20000/Vabs=1e7 controls: p=0.50 `0.51203951 +/- 0.00082405`
-  (+0.618% vs archived L=10000), p=0.505 `0.54760137 +/- 0.00106999`
-  (+0.453%), p=0.51 `0.58786089 +/- 0.00117823` (+0.565%).
+- SC M=8,10,12 matched L=20000/Vabs=1e7 controls are complete p=0.50..0.515.
+  M=12 values: p=0.50 `0.51203951 +/- 0.00082405` (+0.618% vs archived
+  L=10000), p=0.505 `0.54760137 +/- 0.00106999` (+0.453%), p=0.51
+  `0.58786089 +/- 0.00117823` (+0.565%), p=0.515 `0.62683442 +/- 0.00139022`
+  (+0.496%). Matched M=10-M=12 crossing 0.50107 vs 0.50209 archived.
 
 ## Numerical validation summary
 
