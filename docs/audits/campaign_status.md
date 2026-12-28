@@ -1,7 +1,7 @@
 # GPU campaign status
 
-Updated 2026-12-28 ~19:00 CET (18:00 UTC). All GPU processes are launched
-through `LLM_chaos` interpreter symlinks.
+Updated 2026-12-29 ~00:35 CET (23:35 UTC, 28 Dec). All GPU processes are
+launched through `LLM_chaos` interpreter symlinks.
 
 ## Solver optimization and migration
 
@@ -24,21 +24,21 @@ matched-control p=0.50 was likewise converted and preserved in
 
 Active queue: `scripts/run_spark_optimized_campaign.sh`.
 Log: `results/spark_optimized_campaign.log`; wrapper PID `3951108`; active
-`LLM_chaos` PID `3994456` for M=13 (start 16:58 UTC).
+`LLM_chaos` PID `29371` for M=15 (start 23:26 UTC).
 
 1. **Completed: BCC Anderson M=11**, E=0, L=20000, N=200, batch=50,
    qr_interval=2, `--positive-modes`, W=20.3..21.5. All 9 points complete;
    optimized points took 603.1 s each (4.38x faster than the old 2641 s/point).
    HDF5 pulled locally as `data/bcc_anderson_M11_L20000.h5`
    (SHA256 `f9f666d4d76b8db1db3aa348b2a696334febc5cb95a9e1c26e260a45272fb5e8`).
-2. **Active: BCC Anderson M=13**, E=0, L=20000, N=200, batch=25, qr_interval=1
-   (full-QR control), `--positive-modes`, W=20.3..21.5. 5/9 points complete:
-   W=20.3 `1.25070419 +/- 0.00232218`, 20.45 `1.21577680 +/- 0.00225725`,
-   20.6 `1.18286528 +/- 0.00237182`, 20.75 `1.14862648 +/- 0.00211818`,
-   20.9 `1.12015509 +/- 0.00208198`; 2588.1 s/point, remaining 4 points
-   expected ~2.9 h (finish ~23:35 UTC). Checkpoints W000..W004 on remote.
-3. **Queued: BCC dilution E=4.13 M=15**, L=20000, N=200, batch=10,
-   qr_interval=2, `--positive-modes`, p=0.45..0.55 in steps of 0.01.
+2. **Completed: BCC Anderson M=13**, E=0, L=20000, N=200, batch=25,
+   qr_interval=1 (full-QR control), `--positive-modes`, W=20.3..21.5. All 9
+   points complete at 2588.1 s/point; HDF5 pulled locally as
+   `data/bcc_anderson_M13_L20000.h5`
+   (SHA256 `66e917939b783ea94b5bc62a4b0e43348311aeb74c6d17f0d75a723b646aba18`).
+3. **Active: BCC dilution E=4.13 M=15**, L=20000, N=200, batch=10,
+   qr_interval=2, `--positive-modes`, p=0.45..0.55 in steps of 0.01; first
+   point running (start 23:26 UTC).
 
 ## Tesla T4 (`x11`)
 
@@ -93,13 +93,18 @@ Log: `results/x11_optimized_campaign.log`; wrapper PID `1802744`; active
   `0.55924449`, `0.58976973` (errors ~0.0008-0.0010).
 - SC M=10 matched control p=0.50..0.515: `0.51297481`, `0.54417913`,
   `0.58082057`, `0.61554047` (errors ~0.0008-0.0012).
-- BCC Anderson M=7,9,11 combined production FSS (L=20000, N=200, y=2.8):
-  order 2 `W_c=20.7075 +/- 0.0917`, `nu=1.5488 +/- 0.0759`,
-  `chi2/dof=0.858` (dof=21); order 3 `W_c=20.7065`, `nu=1.5142`;
-  order 4 `W_c=20.7076`, `nu=1.5147`. M=11 alone is in
-  `results/bcc_anderson_m7m9m11_production.json`. Preliminary three-width
-  result is ~1.6 sigma below the literature `W_c=20.85`; M=13 is the
-  four-width completion gate.
+- BCC Anderson four-width production FSS (M=7,9,11,13; L=20000, N=200,
+  y=2.8): order 2 `W_c=20.7631 +/- 0.0421`, `nu=1.5588 +/- 0.0523`,
+  `chi2/dof=0.946` (dof=30); order 3 `W_c=20.7613`, `nu=1.5363`;
+  order 4 `W_c=20.7554`, `nu=1.5381`. Consistent with literature
+  `W_c=20.85(1)`, `nu=1.61(1)` (W_c ~2.1 sigma, nu ~1 sigma) and much
+  tighter than three-width `W_c=20.7075 +/- 0.0917`. Report:
+  `results/bcc_anderson_four_width_production.json`.
+- BCC Anderson M=13 points (full-QR control): W=20.3 `1.25070419 +/- 0.00232218`,
+  20.45 `1.21577680 +/- 0.00225725`, 20.6 `1.18286528 +/- 0.00237182`,
+  20.75 `1.14862648 +/- 0.00211818`, 20.9 `1.12015509 +/- 0.00208198`,
+  21.05 `1.09564856 +/- 0.00190109`, 21.2 `1.06394719 +/- 0.00206346`,
+  21.35 `1.03499123 +/- 0.00177190`, 21.5 `1.01338258 +/- 0.00171922`.
 - BCC Anderson M=11 points: W=20.3 `1.23681544 +/- 0.00231995`, 20.45
   `1.20802680 +/- 0.00214842`, 20.6 `1.17963448 +/- 0.00192245`, 20.75
   `1.15198381 +/- 0.00220039`, 20.9 `1.12130158 +/- 0.00179232`, 21.05

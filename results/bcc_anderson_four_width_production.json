@@ -1,0 +1,123 @@
+{
+  "inputs": [
+    "data\\bcc_anderson_M7_L20000.h5",
+    "data\\bcc_anderson_M9_L20000.h5",
+    "data\\bcc_anderson_M11_L20000.h5",
+    "data\\bcc_anderson_M13_L20000.h5"
+  ],
+  "window": [
+    20.3,
+    21.5
+  ],
+  "y": 2.8,
+  "orders": [
+    2,
+    3,
+    4
+  ],
+  "individual": {
+    "bcc_anderson_M7_L20000.h5": {
+      "widths": [
+        7
+      ],
+      "fits": {
+        "status": "insufficient_widths",
+        "reason": "at least two widths are required for FSS"
+      }
+    },
+    "bcc_anderson_M9_L20000.h5": {
+      "widths": [
+        9
+      ],
+      "fits": {
+        "status": "insufficient_widths",
+        "reason": "at least two widths are required for FSS"
+      }
+    },
+    "bcc_anderson_M11_L20000.h5": {
+      "widths": [
+        11
+      ],
+      "fits": {
+        "status": "insufficient_widths",
+        "reason": "at least two widths are required for FSS"
+      }
+    },
+    "bcc_anderson_M13_L20000.h5": {
+      "widths": [
+        13
+      ],
+      "fits": {
+        "status": "insufficient_widths",
+        "reason": "at least two widths are required for FSS"
+      }
+    }
+  },
+  "combined": {
+    "widths": [
+      7,
+      9,
+      11,
+      13
+    ],
+    "fits": {
+      "2": {
+        "poly_order": 2,
+        "W_c": 20.763074990823412,
+        "W_c_err": 0.04210907923222326,
+        "nu": 1.558845427750504,
+        "nu_err": 0.05226004109321043,
+        "chi2_dof": 0.946151247305779,
+        "dof": 30,
+        "W_c_interval_68": [
+          20.719476112177002,
+          20.800907016291944
+        ],
+        "nu_interval_68": [
+          1.5010441053249393,
+          1.6050945706043005
+        ],
+        "b": -1.3838302344189297,
+        "b_err": 0.7274346286229969
+      },
+      "3": {
+        "poly_order": 3,
+        "W_c": 20.761304543033994,
+        "W_c_err": 0.04205011763516581,
+        "nu": 1.5362563837545882,
+        "nu_err": 0.05872944266769134,
+        "chi2_dof": 0.960424283041237,
+        "dof": 29,
+        "W_c_interval_68": [
+          20.71866428774858,
+          20.799695990438703
+        ],
+        "nu_interval_68": [
+          1.470019589073282,
+          1.5837808202123436
+        ],
+        "b": -1.4394313124411071,
+        "b_err": 0.736737727085013
+      },
+      "4": {
+        "poly_order": 4,
+        "W_c": 20.755441124370346,
+        "W_c_err": 0.042033758991096765,
+        "nu": 1.5380646593613074,
+        "nu_err": 0.05771070573126733,
+        "chi2_dof": 0.9571725818389524,
+        "dof": 28,
+        "W_c_interval_68": [
+          20.71304962579647,
+          20.792210312386242
+        ],
+        "nu_interval_68": [
+          1.4740730738984533,
+          1.584963135324109
+        ],
+        "b": -1.4970765693574046,
+        "b_err": 0.7375782951073029
+      }
+    }
+  }
+}

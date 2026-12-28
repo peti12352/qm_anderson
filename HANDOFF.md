@@ -51,14 +51,18 @@ finite-L differences of order a few percent were observed in the test.
   (nominal -0.36%, ~1.25 combined sigma) — retain as QR systematic.
 - Matched SC controls at L=20000/Vabs=1e7: M=8, M=10, and M=12 p=0.50..0.515
   complete and local (see below).
-- BCC Anderson M=7,9,11 L=20000 complete (M=11 optimized points 603.1 s each,
-  4.38x faster than old 2641 s/point). Three-width FSS (y=2.8, N=200):
-  order 2 `W_c=20.7075 +/- 0.0917`, `nu=1.5488 +/- 0.0759`,
-  `chi2/dof=0.858`; orders 3/4 `W_c=20.7065/20.7076`, `nu=1.514/1.515`
-  (`results/bcc_anderson_m7m9m11_production.json`). M=13 is running as the
-  four-width completion gate; M=11 HDF5 is local
+- BCC Anderson M=7,9,11,13 L=20000 complete (M=11 optimized points 603.1 s each,
+  4.38x faster than old 2641 s/point; M=13 full-QR control 2588.1 s/point).
+  Four-width FSS (y=2.8, N=200): order 2 `W_c=20.7631 +/- 0.0421`,
+  `nu=1.5588 +/- 0.0523`, `chi2/dof=0.946` (dof=30); orders 3/4
+  `W_c=20.7613/20.7554`, `nu=1.5363/1.5381`
+  (`results/bcc_anderson_four_width_production.json`). Compatible with
+  literature `W_c=20.85(1)`, `nu=1.61(1)`; much tighter than three-width
+  `20.7075 +/- 0.0917`. HDF5 local: M=11
   (`data/bcc_anderson_M11_L20000.h5`, SHA256
-  `f9f666d4d76b8db1db3aa348b2a696334febc5cb95a9e1c26e260a45272fb5e8`).
+  `f9f666d4d76b8db1db3aa348b2a696334febc5cb95a9e1c26e260a45272fb5e8`), M=13
+  (`data/bcc_anderson_M13_L20000.h5`, SHA256
+  `66e917939b783ea94b5bc62a4b0e43348311aeb74c6d17f0d75a723b646aba18`).
 - SC M=8,10,12 matched L=20000/Vabs=1e7 controls complete p=0.50..0.515.
   M=12 values: `0.51203951`, `0.54760137`, `0.58786089`, `0.62683442`
   (+0.16% to +0.62% versus archived L=10000); matched M=10-M=12 crossing
@@ -82,12 +86,12 @@ Runner script: `scripts/run_spark_optimized_campaign.sh`; log:
 1. Completed: BCC Anderson M=11, E=0, L=20000, N=200, batch=50,
    qr_interval=2, `--positive-modes`, W=20.3..21.5. Copied locally;
    checkpoints/manifest/log snapshot in `data/remote_spark/m11_optimized/`.
-2. Active: BCC Anderson M=13, E=0, L=20000, N=200, batch=25,
-   qr_interval=1 (full-QR control), `--positive-modes`, W=20.3..21.5; active
-   `LLM_chaos` PID `3994456` started 16:58 UTC. 5/9 points complete through
-   W=20.9 (`1.12015509 +/- 0.00208198`); 2588 s/point, ~2.9 h remaining.
-3. Queued: BCC dilution E=4.13 M=15, L=20000, N=200, batch=10,
-   qr_interval=2, `--positive-modes`, p=0.45..0.55.
+2. Completed: BCC Anderson M=13, E=0, L=20000, N=200, batch=25,
+   qr_interval=1 (full-QR control), `--positive-modes`, W=20.3..21.5; all 9
+   points complete; HDF5 copied locally.
+3. Active: BCC dilution E=4.13 M=15, L=20000, N=200, batch=10,
+   qr_interval=2, `--positive-modes`, p=0.45..0.55; active `LLM_chaos` PID
+   `29371` started 23:26 UTC; first point running.
 
 ### Tesla T4
 
