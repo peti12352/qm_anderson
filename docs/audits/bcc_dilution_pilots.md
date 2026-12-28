@@ -12,6 +12,10 @@ The crossing region is close to the classical BCC threshold p_c=0.24596. Taking 
 
 The M=7,9 pilot is complete. There is one clean crossing at p=0.48193. The cubic two-width FSS gives p_q=0.4970, nu=1.18, chi2/dof=10.6, so the fit is not acceptable as a threshold measurement, but the raw crossing is coherent. The estimated p_q-p_c is about 0.25 and xi_perc/A~3.4, smaller than the widths. This is the better primary energy for production.
 
+## Numerical diagnostics
+
+The pilot manifests record Lyapunov-pair residuals. For M=9, the median `gamma_min` pair residual is about 0.002-0.0045, with up to 40% of realizations above 5e-3 near the crossing. The maximum residual over the full spectrum is much larger (about 13) because high-vacancy-energy channels dominate the spectrum; this does not directly affect `gamma_min`, but it motivates the queued full-QR and Vabs=1e8 controls.
+
 ## Production choice
 
 - Primary: E=4.13t, precision widths M=9,11,13,15, L=20000, N=500 for M=9,11,13 and N=200 for M=15, fine p grid 0.45-0.55. M=7 is retained as a regulator diagnostic only.

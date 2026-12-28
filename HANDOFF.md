@@ -56,6 +56,7 @@ python analysis/analyze_sc_size_convergence.py --bootstrap 200 --output results/
 python analysis/analyze_bcc_pilots.py --bootstrap 300 --output results/bcc_pilot_analysis.json
 python analysis/analyze_bcc_anderson.py data/bcc_anderson_M7_L20000.h5 data/bcc_anderson_M9_L20000.h5 data/bcc_anderson_M11_L20000.h5 data/bcc_anderson_M13_L20000.h5 --bootstrap 300 --y 2.8 --orders 2,3,4
 python analysis/fss_analysis.py
+python analysis/plot_results.py data/sc_benchmark.h5 --widths 4,6,8,10 --window 15 18.5 --guess 16.5 --y 2.8 --order 4 --xlabel "Disorder $W/t$" --xc-label W_c --output figures/validation/sc_anderson
 ```
 
 Use `src/fss_vp.py`, raw-realization bootstrap, and report the y/order/window envelope. Do not quote two-width fits. Pull remote HDF5 files with `python scripts/pull_h5.py HOST REMOTE_PATH LOCAL_PATH` if scp is flaky.
