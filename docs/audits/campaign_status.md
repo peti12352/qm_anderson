@@ -32,5 +32,6 @@ Updated 2026-12-28. All GPU processes are launched through `LLM_chaos` interpret
 - Clean SC/BCC Bloch limits: absolute gamma error <3e-4.
 - SC M=10 length extrapolation: Lambda_inf ~0.5465-0.5473; L=20000 is about 0.7% low.
 - BCC M=7 length extrapolation: Lambda_inf ~2.91-2.92; L=20000 is about 0.3-0.8% low.
+- SC Anderson M=10 at W=16.54: L=20000 gives Lambda=0.575362 +/- 0.000937, versus 0.576440 interpolated from the archived L=10000 data (about -0.19%). The L=50000 point is running.
 - Two-step QR speedup: ~1.8x SC, ~1.7x BCC; selected final points must be repeated with full QR.
 - Vacancy regulator: production Vabs=1e7; precision SC M>=8, BCC M>=9.

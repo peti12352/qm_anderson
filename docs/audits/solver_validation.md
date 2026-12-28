@@ -75,6 +75,8 @@ The paired mean differences are several standard errors, so this is a real finit
 
 As a reproducibility check, the new deterministic SC M=10 run at `p=0.505`, `L=10000`, N=100 gives `Lambda=0.542176 +/- 0.001482`; the archived N=500 value at the same point is `0.543220 +/- 0.000634`. The difference is about 0.6 combined standard errors.
 
+For the Anderson benchmark at W=16.54, the new M=10 L=20000 run gives `Lambda=0.575362 +/- 0.000937`, compared with `0.576440` interpolated from the archived L=10000 data, a 0.19% decrease. This is small but measurable; the L=50000 point is running.
+
 ### Body-centered cubic
 
 At short lengths, different valid QR algorithms can produce different finite-length estimates because the Lyapunov spectrum has not yet equilibrated. This was observed for complex BCC matrices and is not a physics discrepancy.
