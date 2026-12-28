@@ -49,9 +49,8 @@ finite-L differences of order a few percent were observed in the test.
   is complete and pulled locally. Full-QR control at p=0.50:
   `0.50796149 +/- 0.00105583` vs two-step `0.50981520 +/- 0.00099893`
   (nominal -0.36%, ~1.25 combined sigma) — retain as QR systematic.
-- Matched SC controls at L=20000/Vabs=1e7: M=8 and M=10 p=0.50..0.515 complete
-  and local; M=12 p=0.50 saved and converted for continuation, remaining points
-  running on T4.
+- Matched SC controls at L=20000/Vabs=1e7: M=8, M=10, and M=12 p=0.50..0.515
+  complete and local (see below).
 - BCC Anderson M=7,9,11 L=20000 complete (M=11 optimized points 603.1 s each,
   4.38x faster than old 2641 s/point). Three-width FSS (y=2.8, N=200):
   order 2 `W_c=20.7075 +/- 0.0917`, `nu=1.5488 +/- 0.0759`,
@@ -85,7 +84,9 @@ Runner script: `scripts/run_spark_optimized_campaign.sh`; log:
    checkpoints/manifest/log snapshot in `data/remote_spark/m11_optimized/`.
 2. Active: BCC Anderson M=13, E=0, L=20000, N=200, batch=25,
    qr_interval=1 (full-QR control), `--positive-modes`, W=20.3..21.5; active
-   `LLM_chaos` PID `3994456` started 16:58 UTC; first point running.
+   `LLM_chaos` PID `3994456` started 16:58 UTC. 2/9 points complete:
+   W=20.3 `1.25070419 +/- 0.00232218`, W=20.45 `1.21577680 +/- 0.00225725`
+   (~2588 s/point, ~5 h remaining).
 3. Queued: BCC dilution E=4.13 M=15, L=20000, N=200, batch=10,
    qr_interval=2, `--positive-modes`, p=0.45..0.55.
 
@@ -99,7 +100,8 @@ Runner script: `scripts/run_x11_optimized_campaign.sh`; log:
    qr_interval=1, `--positive-modes`, p=0.50..0.515 (HDF5 copied locally).
 2. Active: SC M=14 dilution production, E=3.1, L=20000, N=500, batch=25,
    qr_interval=2, `--positive-modes`, 13 points p=0.48..0.54; first point
-   p=0.48 running (start 17:23 UTC, PID `1802746`).
+   p=0.48 running since 17:23 UTC (PID `1802746`; no checkpoint yet at
+   18:55 UTC; expected ~2 h/point).
 3. Queued: BCC dilution E=4.13 production, M=9,11,13, L=20000, N=500,
    batch=50, qr_interval=2, `--positive-modes`, p=0.45..0.55.
 
@@ -118,9 +120,11 @@ Measured optimized throughput: Spark BCC Anderson M=11 is 603.1 s/point
 (10.1 min) versus 2641 s/point before, a 4.38x speedup; T4 SC M=12 matched
 full-QR control is 1862-1884 s/point (31 min) versus 6960 s/point before, a
 3.7x speedup. SC M=14 two-step positive-mode production is projected near
-1.8-2 h/point at N=500; M=13 and BCC dilution timings should be measured from
-the first completed optimized points rather than the old full-solver
-estimates. No timing benchmark is being run concurrently with production.
+1.8-2 h/point at N=500; M=13 full-QR control is 2588 s/point (~43 min),
+giving ~5 h remaining for its 7 open points; BCC dilution timings should be
+measured from the first completed optimized points rather than the old
+full-solver estimates. No timing benchmark is being run concurrently with
+production.
 
 ## Analysis commands
 
@@ -165,6 +169,9 @@ runs. The helper scripts `scripts/run_spark_optimized_campaign.sh`,
   checkpoint reuse verified in logs.
 - Active GPU processes appear as `LLM_chaos`; unrelated PID `1157071`
   (`/lsiopy/bin/python3`) on Spark is intentional and untouched.
+- Remote repos last synced to `aaf96cc`; later commits (`a915fe3`, `e7f6d17`,
+  `a8ddadf`, `94b1dad`, `32d7c87`) are docs/results/analysis only, with no
+  production solver changes since `21a09e3`.
 
 ## Completion checklist
 
@@ -183,5 +190,6 @@ runs. The helper scripts `scripts/run_spark_optimized_campaign.sh`,
 
 ## Git
 
-Local and both server repositories are on `main`. Latest commit at handoff:
-`7a7b64b` (previous solver optimization commit `21a09e3`).
+Local is on `main`; latest commit at handoff: `32d7c87` (solver optimization
+commit `21a09e3`). Server repositories are on `main` at `aaf96cc` (docs-only
+difference).

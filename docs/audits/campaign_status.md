@@ -1,6 +1,6 @@
 # GPU campaign status
 
-Updated 2026-12-28 ~18:10 CET (17:10 UTC). All GPU processes are launched
+Updated 2026-12-28 ~19:00 CET (18:00 UTC). All GPU processes are launched
 through `LLM_chaos` interpreter symlinks.
 
 ## Solver optimization and migration
@@ -32,7 +32,10 @@ Log: `results/spark_optimized_campaign.log`; wrapper PID `3951108`; active
    HDF5 pulled locally as `data/bcc_anderson_M11_L20000.h5`
    (SHA256 `f9f666d4d76b8db1db3aa348b2a696334febc5cb95a9e1c26e260a45272fb5e8`).
 2. **Active: BCC Anderson M=13**, E=0, L=20000, N=200, batch=25, qr_interval=1
-   (full-QR control), `--positive-modes`, W=20.3..21.5; first point running.
+   (full-QR control), `--positive-modes`, W=20.3..21.5. 2/9 points complete:
+   W=20.3 `1.25070419 +/- 0.00232218` (2588.5 s), W=20.45
+   `1.21577680 +/- 0.00225725` (2588.1 s); ~2588 s/point, remaining 7 points
+   expected ~5 h (finish ~23:30 UTC). Checkpoints W000/W001 on remote.
 3. **Queued: BCC dilution E=4.13 M=15**, L=20000, N=200, batch=10,
    qr_interval=2, `--positive-modes`, p=0.45..0.55 in steps of 0.01.
 
@@ -53,7 +56,8 @@ Log: `results/x11_optimized_campaign.log`; wrapper PID `1802744`; active
    matched M=10-M=12 crossing is 0.50107 versus 0.50209 archived.
 2. **Active: SC M=14 dilution production**, E=3.1, L=20000, N=500, batch=25,
    qr_interval=2, `--positive-modes`, 13 points p=0.48..0.54; first point
-   p=0.48 running (start 17:23 UTC).
+   p=0.48 running since 17:23 UTC (no checkpoint yet at 18:55 UTC; expected
+   ~2 h/point).
 3. **Queued: BCC dilution E=4.13 production**, M=9,11,13, L=20000, N=500,
    batch=50, qr_interval=2, `--positive-modes`, p=0.45..0.55 (21 points).
 
@@ -63,13 +67,17 @@ Log: `results/x11_optimized_campaign.log`; wrapper PID `1802744`; active
   two-step QR; pulled from Spark).
 - `data/sc_dilution_E3p1_M14_fullqr_check.h5` (M=14, p=0.50, full QR;
   `Lambda=0.50796149 +/- 0.00105583`; pulled from T4).
-- `data/sc_dilution_M8_matched_controls.h5` and
-  `data/sc_dilution_M10_matched_controls.h5` (L=20000, Vabs=1e7, full QR;
-  pulled from T4).
-- `data/remote_x11/sc_dilution_M12_L20000_p000.npz` and `manifest.json`
-  (original full-spectrum p=0.50 checkpoint).
-- `data/remote_spark/bcc_anderson_M11_L20000_W000.npz`, `_W001.npz`,
-  `manifest.json`, and logs (original full-spectrum Spark data).
+- `data/sc_dilution_M8_matched_controls.h5` (SHA256
+  `07e3878354652eb2b0410865eaf55220155429b62a9ff1d64e16e5b57f9ebbdc`),
+  `data/sc_dilution_M10_matched_controls.h5` (SHA256
+  `5bee42d3862b691ff26419af2791b54e134d65b69d1c697cd1913992cee399e9`), and
+  `data/sc_dilution_M12_matched_controls.h5` (SHA256
+  `6868510fa1523f05d35894996241471b59b42bb009dd8c2752ec4d4c76b8b72b`)
+  (L=20000, Vabs=1e7, full QR; pulled from T4).
+- `data/remote_x11/m12_matched_optimized/` (p000, p001, manifest, log
+  snapshot; later scp retries hit banner timeouts).
+- `data/remote_spark/m11_optimized/` (completed M=11 checkpoints, manifest
+  and log snapshot).
 - `results/conv_sc_anderson_m10_x11.json`: SC Anderson M=10 L=20000 and L=50000.
 
 ## Completed numerical results
