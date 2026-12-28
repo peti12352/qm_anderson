@@ -25,9 +25,21 @@ cd "$(dirname "$0")/.."
   --output data/bcc_dilution_E4p13_pilot.h5 \
   --checkpoint-dir data/checkpoints/bcc_dilution_E4p13_pilot
 
+"$PY" runs/llm_chaos_scan.py \
+  --lattice bcc --mode dilution --M 7 --E 3.1 \
+  --L 10000 --n-real 50 --batch-size 50 --qr-interval 1 --absent-energy 1e8 \
+  --values 0.45 --output data/bcc_regulator_M7_E3p1_V1e8.h5 \
+  --checkpoint-dir data/checkpoints/bcc_regulator_M7_E3p1_V1e8
+
+"$PY" runs/llm_chaos_scan.py \
+  --lattice bcc --mode dilution --M 7 --E 4.13 \
+  --L 10000 --n-real 50 --batch-size 50 --qr-interval 1 --absent-energy 1e8 \
+  --values 0.50 --output data/bcc_regulator_M7_E4p13_V1e8.h5 \
+  --checkpoint-dir data/checkpoints/bcc_regulator_M7_E4p13_V1e8
+
 "$PY" scripts/convergence_scan.py \
   --lattice sc --M 10 --E 0 --W 16.54 --p 1.0 \
-  --lengths 20000,50000 --n-real 100 --batch-size 50 \
+  --lengths 20000,50000 --n-real 100 --batch-size 50 --absent-energy 1e7 \
   --output results/conv_sc_anderson_m10_x11.json
 
 "$PY" runs/llm_chaos_scan.py \
@@ -47,3 +59,7 @@ for M in 8 10 12; do
 done
 
 bash scripts/run_bcc_dilution_production.sh
+
+E=3.1 M_LIST=9,11,13 \
+P_VALUES=0.28,0.29,0.30,0.31,0.32,0.33,0.34,0.35,0.36,0.37,0.38,0.39,0.40 \
+  bash scripts/run_bcc_dilution_production.sh

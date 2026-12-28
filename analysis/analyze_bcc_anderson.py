@@ -66,9 +66,14 @@ def main() -> None:
               "orders": orders, "individual": {}, "combined": {}}
     for path in args.inputs:
         data = load_combined([path], window)
+        individual_widths = sorted(set(data["M"].tolist()))
+        if len(individual_widths) >= 2:
+            individual_fits = {str(order): fit(data, order, args.bootstrap, window, args.y) for order in orders}
+        else:
+            individual_fits = {"status": "insufficient_widths", "reason": "at least two widths are required for FSS"}
         report["individual"][path.name] = {
-            "widths": sorted(set(data["M"].tolist())),
-            "fits": {str(order): fit(data, order, args.bootstrap, window, args.y) for order in orders},
+            "widths": individual_widths,
+            "fits": individual_fits,
         }
     combined = load_combined(args.inputs, window)
     report["combined"] = {

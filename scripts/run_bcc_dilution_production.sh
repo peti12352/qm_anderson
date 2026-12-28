@@ -3,9 +3,9 @@
 # pilot analysis can set the final energy and p grid before this script starts.
 set -euo pipefail
 PY="${PY:-/home/grego/LLM_chaos_lab/x11/.pixi/envs/default/bin/LLM_chaos}"
-E="${E:-3.1}"
+E="${E:-4.13}"
 M_LIST="${M_LIST:-7,9,11,13}"
-P_VALUES="${P_VALUES:-0.30,0.32,0.34,0.36,0.38,0.40,0.42,0.44,0.46,0.48,0.50,0.52,0.54}"
+P_VALUES="${P_VALUES:-0.45,0.455,0.46,0.465,0.47,0.475,0.48,0.485,0.49,0.495,0.50,0.505,0.51,0.515,0.52,0.525,0.53,0.535,0.54,0.545,0.55}"
 L="${L:-20000}"
 N="${N:-500}"
 cd "$(dirname "$0")/.."

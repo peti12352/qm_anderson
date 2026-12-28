@@ -195,7 +195,9 @@ def main() -> None:
         # L is dynamic in the compiled kernel.  A short warmup compiles the
         # same executable without paying for a full discarded production run.
         warm_L = min(args.L, 200)
+        warm_t0 = time.time()
         _ = batched(first_keys, warm_L, warm_W, warm_p).block_until_ready()
+        print(f"M={M}: warmup complete in {time.time() - warm_t0:.1f}s", flush=True)
 
         for current_M, index, current_x in plan:
             if current_M != M:
@@ -203,6 +205,7 @@ def main() -> None:
             path = _checkpoint_path(args, M, index)
             point_hash = _config_hash(args, M, index)
             gammas = _load_checkpoint(path, point_hash, args.n_real, 2 * M * M)
+            numerical = None
             if gammas is not None:
                 print(f"M={M} x={current_x:.8g}: loaded checkpoint", flush=True)
             else:
@@ -228,11 +231,29 @@ def main() -> None:
                 _save_checkpoint(path, gammas, point_hash)
                 elapsed = time.time() - t0
                 mean, stderr = lambda_M(jnp.asarray(gammas), M)
+                n = M * M
+                pair_residual = gammas[:, :n] + gammas[:, n:][:, ::-1]
+                numerical = {
+                    "gamma_min_pair_residual_median": float(np.median(np.abs(pair_residual[:, -1]))),
+                    "gamma_min_pair_residual_max": float(np.max(np.abs(pair_residual[:, -1]))),
+                    "fraction_gamma_min_pair_residual_gt_5e3": float(np.mean(np.abs(pair_residual[:, -1]) > 5e-3)),
+                    "max_pair_residual": float(np.max(np.abs(pair_residual))),
+                }
                 print(f"M={M} x={current_x:.8g}: Lambda={mean:.8f} +/- {stderr:.8f} "
-                      f"({elapsed:.1f}s)", flush=True)
+                      f"({elapsed:.1f}s; pair_max={numerical['max_pair_residual']:.2e})", flush=True)
+            if numerical is None:
+                n = M * M
+                pair_residual = gammas[:, :n] + gammas[:, n:][:, ::-1]
+                numerical = {
+                    "gamma_min_pair_residual_median": float(np.median(np.abs(pair_residual[:, -1]))),
+                    "gamma_min_pair_residual_max": float(np.max(np.abs(pair_residual[:, -1]))),
+                    "fraction_gamma_min_pair_residual_gt_5e3": float(np.mean(np.abs(pair_residual[:, -1]) > 5e-3)),
+                    "max_pair_residual": float(np.max(np.abs(pair_residual))),
+                }
             all_gammas[M][current_x] = gammas
             manifest["completed"].append({"M": M, "x_index": index, "x": current_x,
-                                           "utc": _utc_now(), "checkpoint": str(path)})
+                                           "utc": _utc_now(), "checkpoint": str(path),
+                                           "numerical": numerical})
             _write_manifest(manifest_path, manifest)
 
         del batched

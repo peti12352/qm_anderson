@@ -32,7 +32,7 @@ Combine with archived M=8,10,12 data. Acceptance requires a new crossing near th
 
 ### 2. BCC Anderson benchmark
 
-At `E=0`, scan box disorder near `W_c=20.85` using odd M values, initially M=5,7,9,11 and then M=13,15 if needed. Use `L=20000` after a length check at the largest width. Two-step QR and batch size 50 are validated optimizations.
+At `E=0`, scan box disorder near `W_c=20.85` using odd M values M=7,9,11,13 at L=20000, N=200. M=7 and M=9 are complete; M=11 and M=13 are queued. Two-step QR and batch size 50 are validated optimizations for the smaller widths; M=13 uses full QR as a conservative control.
 
 Acceptance: `W_c` within about 0.15 of 20.85 and `nu` consistent with 1.6 within the size/model uncertainty. This validates BCC geometry, bandwidth, disorder normalization, and FSS together.
 
@@ -47,7 +47,7 @@ Use moderate L and N for exploration, odd widths, and identical boundary conditi
 
 ### 4. BCC production measurement
 
-At the selected energy, use at least four or five odd widths spanning roughly a factor of two, with M>=9 for the vacancy regulator, `L` validated by doubling, `Vabs=1e7`, two-step QR, batch size 50, and at least 500 realizations per point (more near the threshold if needed).
+At the selected energy, use four odd widths M=7,9,11,13, with M=7 receiving an explicit Vabs=1e8 regulator check, `L` validated by doubling, `Vabs=1e7`, two-step QR, batch size 50, and at least 500 realizations per point (more near the threshold if needed).
 
 Acceptance requires:
 

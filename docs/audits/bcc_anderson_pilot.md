@@ -18,6 +18,10 @@ order 4: W_c = 20.733 +/- 0.171 (stat), nu = 1.794 +/- 0.204 (stat), chi2/dof = 
 
 The central values are compatible with the literature benchmark at the current precision. Across polynomial orders 2-5, the y=2.8 fits give W_c=20.65-20.73 and nu=1.67-1.79; the legacy y=1.12 fits give W_c=20.39-20.51. This model spread is a systematic, not a statistical error. The exponent is higher than 1.61 but consistent within about one to two standard errors. The raw curves have the expected metallic/localized ordering, but the M=7,9 pair shows multiple small crossings due to finite-size/statistical wiggles; a crossing extrapolation is not stable.
 
+## Production M=9 check
+
+The M=9 run at L=20000, N=200 is complete. Its Lambda values agree with the L=10000 pilot within errors at all nine W points; the largest relative difference is about 0.8% at W=20.9. Bar-length effects are therefore small for this Anderson benchmark at the current precision. The matched M=7 and M=9 production files are also complete, but a two-width FSS fit is not identifiable: polynomial orders 2-4 give W_c anywhere from 20.30 to 20.82 with large errors. The M=11 and M=13 runs are therefore required before quoting a BCC Anderson critical point.
+
 ## Assessment
 
 - **Operational geometry/solver sanity: pass.** Smooth Lambda(W), expected ordering with M, finite checkpoints, and small statistical errors.

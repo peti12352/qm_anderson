@@ -285,6 +285,11 @@ class TestFSS:
 # ---------------------------------------------------------------------------
 
 class TestIndependentReferences:
+    def test_qr_interval_guard(self):
+        from src.tmm import make_tmm_fns
+        with pytest.raises(ValueError):
+            make_tmm_fns(2, "sc", qr_interval=3)
+
     @pytest.mark.parametrize("lattice,M,E", [("sc", 4, 10.0), ("bcc", 6, 10.0), ("bcc", 4, 10.0)])
     def test_clean_lattice_analytic_gamma(self, lattice, M, E):
         """Outside the clean band, Bloch transfer matrices give gamma exactly."""

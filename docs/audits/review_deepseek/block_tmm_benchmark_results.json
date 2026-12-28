@@ -1,0 +1,1445 @@
+{
+  "total_seconds": 189.84920144081116,
+  "runs": [
+    {
+      "variant": "full",
+      "lattice": "sc",
+      "M": 8,
+      "E": 3.1,
+      "W": 0.0,
+      "p": 0.505,
+      "L": 100,
+      "n_real": 4,
+      "qr_method": "auto",
+      "qr_interval": 1,
+      "burn_in": 0,
+      "absent_energy": 10000000.0,
+      "compile_seconds": 0.9238624572753906,
+      "jax_version": "0.12.2",
+      "devices": [
+        "cpu:0"
+      ],
+      "first_execute_seconds": 0.3856189250946045,
+      "times_seconds": [
+        0.3629302978515625,
+        0.3714640140533447
+      ],
+      "best_seconds": 0.3629302978515625,
+      "seconds_per_slice_per_realization": 0.0009073257446289062,
+      "gamma_min_mean": 0.3454491490288607,
+      "gamma_min_stderr": 0.06830515868562771,
+      "gamma_first": 0.44228684403719365,
+      "memory_analysis": {
+        "temp_size_in_bytes": 2239008,
+        "argument_size_in_bytes": 65592,
+        "output_size_in_bytes": 4096,
+        "alias_size_in_bytes": 0
+      },
+      "case": "sc_M8_qi1"
+    },
+    {
+      "variant": "block",
+      "lattice": "sc",
+      "M": 8,
+      "E": 3.1,
+      "W": 0.0,
+      "p": 0.505,
+      "L": 100,
+      "n_real": 4,
+      "qr_method": "auto",
+      "qr_interval": 1,
+      "burn_in": 0,
+      "absent_energy": 10000000.0,
+      "compile_seconds": 0.96781325340271,
+      "jax_version": "0.12.2",
+      "devices": [
+        "cpu:0"
+      ],
+      "first_execute_seconds": 0.4118640422821045,
+      "times_seconds": [
+        0.37638187408447266,
+        0.38112854957580566
+      ],
+      "best_seconds": 0.37638187408447266,
+      "seconds_per_slice_per_realization": 0.0009409546852111817,
+      "gamma_min_mean": 0.3454491490288607,
+      "gamma_min_stderr": 0.06830515868562771,
+      "gamma_first": 0.44228684403719365,
+      "memory_analysis": {
+        "temp_size_in_bytes": 1878544,
+        "argument_size_in_bytes": 65592,
+        "output_size_in_bytes": 4096,
+        "alias_size_in_bytes": 0
+      },
+      "case": "sc_M8_qi1"
+    },
+    {
+      "variant": "full",
+      "lattice": "sc",
+      "M": 8,
+      "E": 3.1,
+      "W": 0.0,
+      "p": 0.505,
+      "L": 100,
+      "n_real": 4,
+      "qr_method": "auto",
+      "qr_interval": 2,
+      "burn_in": 0,
+      "absent_energy": 10000000.0,
+      "compile_seconds": 1.4014735221862793,
+      "jax_version": "0.12.2",
+      "devices": [
+        "cpu:0"
+      ],
+      "first_execute_seconds": 0.3106968402862549,
+      "times_seconds": [
+        0.2205495834350586,
+        0.21662235260009766
+      ],
+      "best_seconds": 0.21662235260009766,
+      "seconds_per_slice_per_realization": 0.0005415558815002441,
+      "gamma_min_mean": 0.3455715319334891,
+      "gamma_min_stderr": 0.06850114579028718,
+      "gamma_first": 0.44248439964465064,
+      "memory_analysis": {
+        "temp_size_in_bytes": 2764544,
+        "argument_size_in_bytes": 65592,
+        "output_size_in_bytes": 4096,
+        "alias_size_in_bytes": 0
+      },
+      "case": "sc_M8_qi2"
+    },
+    {
+      "variant": "block",
+      "lattice": "sc",
+      "M": 8,
+      "E": 3.1,
+      "W": 0.0,
+      "p": 0.505,
+      "L": 100,
+      "n_real": 4,
+      "qr_method": "auto",
+      "qr_interval": 2,
+      "burn_in": 0,
+      "absent_energy": 10000000.0,
+      "compile_seconds": 1.3936541080474854,
+      "jax_version": "0.12.2",
+      "devices": [
+        "cpu:0"
+      ],
+      "first_execute_seconds": 0.22339773178100586,
+      "times_seconds": [
+        0.23244714736938477,
+        0.20680022239685059
+      ],
+      "best_seconds": 0.20680022239685059,
+      "seconds_per_slice_per_realization": 0.0005170005559921265,
+      "gamma_min_mean": 0.3455715319334891,
+      "gamma_min_stderr": 0.06850114579028718,
+      "gamma_first": 0.44248439964465064,
+      "memory_analysis": {
+        "temp_size_in_bytes": 2141920,
+        "argument_size_in_bytes": 65592,
+        "output_size_in_bytes": 4096,
+        "alias_size_in_bytes": 0
+      },
+      "case": "sc_M8_qi2"
+    },
+    {
+      "variant": "full",
+      "lattice": "sc",
+      "M": 10,
+      "E": 3.1,
+      "W": 0.0,
+      "p": 0.505,
+      "L": 50,
+      "n_real": 4,
+      "qr_method": "auto",
+      "qr_interval": 1,
+      "burn_in": 0,
+      "absent_energy": 10000000.0,
+      "compile_seconds": 0.9338164329528809,
+      "jax_version": "0.12.2",
+      "devices": [
+        "cpu:0"
+      ],
+      "first_execute_seconds": 0.8092758655548096,
+      "times_seconds": [
+        0.883641242980957,
+        0.9522364139556885
+      ],
+      "best_seconds": 0.883641242980957,
+      "seconds_per_slice_per_realization": 0.004418206214904785,
+      "gamma_min_mean": 0.2673957389825967,
+      "gamma_min_stderr": 0.02357233615836772,
+      "gamma_first": 0.23950135124777272,
+      "memory_analysis": {
+        "temp_size_in_bytes": 5460000,
+        "argument_size_in_bytes": 160056,
+        "output_size_in_bytes": 6400,
+        "alias_size_in_bytes": 0
+      },
+      "case": "sc_M10_qi1"
+    },
+    {
+      "variant": "block",
+      "lattice": "sc",
+      "M": 10,
+      "E": 3.1,
+      "W": 0.0,
+      "p": 0.505,
+      "L": 50,
+      "n_real": 4,
+      "qr_method": "auto",
+      "qr_interval": 1,
+      "burn_in": 0,
+      "absent_energy": 10000000.0,
+      "compile_seconds": 0.9658403396606445,
+      "jax_version": "0.12.2",
+      "devices": [
+        "cpu:0"
+      ],
+      "first_execute_seconds": 0.813370943069458,
+      "times_seconds": [
+        0.8394818305969238,
+        0.871605396270752
+      ],
+      "best_seconds": 0.8394818305969238,
+      "seconds_per_slice_per_realization": 0.004197409152984619,
+      "gamma_min_mean": 0.2673957389825967,
+      "gamma_min_stderr": 0.02357233615836772,
+      "gamma_first": 0.23950135124777272,
+      "memory_analysis": {
+        "temp_size_in_bytes": 4579984,
+        "argument_size_in_bytes": 160056,
+        "output_size_in_bytes": 6400,
+        "alias_size_in_bytes": 0
+      },
+      "case": "sc_M10_qi1"
+    },
+    {
+      "variant": "full",
+      "lattice": "sc",
+      "M": 10,
+      "E": 3.1,
+      "W": 0.0,
+      "p": 0.505,
+      "L": 50,
+      "n_real": 4,
+      "qr_method": "auto",
+      "qr_interval": 2,
+      "burn_in": 0,
+      "absent_energy": 10000000.0,
+      "compile_seconds": 1.0973167419433594,
+      "jax_version": "0.12.2",
+      "devices": [
+        "cpu:0"
+      ],
+      "first_execute_seconds": 0.43189382553100586,
+      "times_seconds": [
+        0.4498157501220703,
+        0.4218316078186035
+      ],
+      "best_seconds": 0.4218316078186035,
+      "seconds_per_slice_per_realization": 0.0021091580390930178,
+      "gamma_min_mean": 0.2674787280538505,
+      "gamma_min_stderr": 0.023406181492759644,
+      "gamma_first": 0.23981066685316968,
+      "memory_analysis": {
+        "temp_size_in_bytes": 6741248,
+        "argument_size_in_bytes": 160056,
+        "output_size_in_bytes": 6400,
+        "alias_size_in_bytes": 0
+      },
+      "case": "sc_M10_qi2"
+    },
+    {
+      "variant": "block",
+      "lattice": "sc",
+      "M": 10,
+      "E": 3.1,
+      "W": 0.0,
+      "p": 0.505,
+      "L": 50,
+      "n_real": 4,
+      "qr_method": "auto",
+      "qr_interval": 2,
+      "burn_in": 0,
+      "absent_energy": 10000000.0,
+      "compile_seconds": 1.61495041847229,
+      "jax_version": "0.12.2",
+      "devices": [
+        "cpu:0"
+      ],
+      "first_execute_seconds": 0.5496735572814941,
+      "times_seconds": [
+        0.4478800296783447,
+        0.46990466117858887
+      ],
+      "best_seconds": 0.4478800296783447,
+      "seconds_per_slice_per_realization": 0.0022394001483917237,
+      "gamma_min_mean": 0.2674787280538505,
+      "gamma_min_stderr": 0.023406181492759644,
+      "gamma_first": 0.23981066685316968,
+      "memory_analysis": {
+        "temp_size_in_bytes": 5221216,
+        "argument_size_in_bytes": 160056,
+        "output_size_in_bytes": 6400,
+        "alias_size_in_bytes": 0
+      },
+      "case": "sc_M10_qi2"
+    },
+    {
+      "variant": "full",
+      "lattice": "sc",
+      "M": 12,
+      "E": 3.1,
+      "W": 0.0,
+      "p": 0.505,
+      "L": 20,
+      "n_real": 4,
+      "qr_method": "auto",
+      "qr_interval": 1,
+      "burn_in": 0,
+      "absent_energy": 10000000.0,
+      "compile_seconds": 1.3628902435302734,
+      "jax_version": "0.12.2",
+      "devices": [
+        "cpu:0"
+      ],
+      "first_execute_seconds": 0.987830638885498,
+      "times_seconds": [
+        0.9244723320007324,
+        0.8467435836791992
+      ],
+      "best_seconds": 0.8467435836791992,
+      "seconds_per_slice_per_realization": 0.01058429479598999,
+      "gamma_min_mean": 0.3636794705289716,
+      "gamma_min_stderr": 0.059375698829158566,
+      "gamma_first": 0.2846204400028268,
+      "memory_analysis": {
+        "temp_size_in_bytes": 11314848,
+        "argument_size_in_bytes": 331832,
+        "output_size_in_bytes": 9216,
+        "alias_size_in_bytes": 0
+      },
+      "case": "sc_M12_qi1"
+    },
+    {
+      "variant": "block",
+      "lattice": "sc",
+      "M": 12,
+      "E": 3.1,
+      "W": 0.0,
+      "p": 0.505,
+      "L": 20,
+      "n_real": 4,
+      "qr_method": "auto",
+      "qr_interval": 1,
+      "burn_in": 0,
+      "absent_energy": 10000000.0,
+      "compile_seconds": 0.6950156688690186,
+      "jax_version": "0.12.2",
+      "devices": [
+        "cpu:0"
+      ],
+      "first_execute_seconds": 0.7640762329101562,
+      "times_seconds": [
+        0.7703142166137695,
+        0.7416441440582275
+      ],
+      "best_seconds": 0.7416441440582275,
+      "seconds_per_slice_per_realization": 0.009270551800727844,
+      "gamma_min_mean": 0.3636794705289716,
+      "gamma_min_stderr": 0.059375698829158566,
+      "gamma_first": 0.2846204400028268,
+      "memory_analysis": {
+        "temp_size_in_bytes": 9490064,
+        "argument_size_in_bytes": 331832,
+        "output_size_in_bytes": 9216,
+        "alias_size_in_bytes": 0
+      },
+      "case": "sc_M12_qi1"
+    },
+    {
+      "variant": "full",
+      "lattice": "sc",
+      "M": 12,
+      "E": 3.1,
+      "W": 0.0,
+      "p": 0.505,
+      "L": 20,
+      "n_real": 4,
+      "qr_method": "auto",
+      "qr_interval": 2,
+      "burn_in": 0,
+      "absent_energy": 10000000.0,
+      "compile_seconds": 1.0657343864440918,
+      "jax_version": "0.12.2",
+      "devices": [
+        "cpu:0"
+      ],
+      "first_execute_seconds": 0.4639005661010742,
+      "times_seconds": [
+        0.4271063804626465,
+        0.42821526527404785
+      ],
+      "best_seconds": 0.4271063804626465,
+      "seconds_per_slice_per_realization": 0.005338829755783081,
+      "gamma_min_mean": 0.36378970789556464,
+      "gamma_min_stderr": 0.05935764695202665,
+      "gamma_first": 0.2845260592047983,
+      "memory_analysis": {
+        "temp_size_in_bytes": 13970304,
+        "argument_size_in_bytes": 331832,
+        "output_size_in_bytes": 9216,
+        "alias_size_in_bytes": 0
+      },
+      "case": "sc_M12_qi2"
+    },
+    {
+      "variant": "block",
+      "lattice": "sc",
+      "M": 12,
+      "E": 3.1,
+      "W": 0.0,
+      "p": 0.505,
+      "L": 20,
+      "n_real": 4,
+      "qr_method": "auto",
+      "qr_interval": 2,
+      "burn_in": 0,
+      "absent_energy": 10000000.0,
+      "compile_seconds": 1.0461196899414062,
+      "jax_version": "0.12.2",
+      "devices": [
+        "cpu:0"
+      ],
+      "first_execute_seconds": 0.4088563919067383,
+      "times_seconds": [
+        0.3922584056854248,
+        0.40232110023498535
+      ],
+      "best_seconds": 0.3922584056854248,
+      "seconds_per_slice_per_realization": 0.00490323007106781,
+      "gamma_min_mean": 0.36378970789556464,
+      "gamma_min_stderr": 0.05935764695202665,
+      "gamma_first": 0.2845260592047983,
+      "memory_analysis": {
+        "temp_size_in_bytes": 10818400,
+        "argument_size_in_bytes": 331832,
+        "output_size_in_bytes": 9216,
+        "alias_size_in_bytes": 0
+      },
+      "case": "sc_M12_qi2"
+    },
+    {
+      "variant": "full",
+      "lattice": "sc",
+      "M": 14,
+      "E": 3.1,
+      "W": 0.0,
+      "p": 0.505,
+      "L": 10,
+      "n_real": 4,
+      "qr_method": "auto",
+      "qr_interval": 1,
+      "burn_in": 0,
+      "absent_energy": 10000000.0,
+      "compile_seconds": 0.8288068771362305,
+      "jax_version": "0.12.2",
+      "devices": [
+        "cpu:0"
+      ],
+      "first_execute_seconds": 1.1203303337097168,
+      "times_seconds": [
+        0.9966959953308105,
+        1.00752854347229
+      ],
+      "best_seconds": 0.9966959953308105,
+      "seconds_per_slice_per_realization": 0.024917399883270262,
+      "gamma_min_mean": 0.28447940092646734,
+      "gamma_min_stderr": 0.01925327169938871,
+      "gamma_first": 0.2943486704540518,
+      "memory_analysis": {
+        "temp_size_in_bytes": 20955168,
+        "argument_size_in_bytes": 614712,
+        "output_size_in_bytes": 12544,
+        "alias_size_in_bytes": 0
+      },
+      "case": "sc_M14_qi1"
+    },
+    {
+      "variant": "block",
+      "lattice": "sc",
+      "M": 14,
+      "E": 3.1,
+      "W": 0.0,
+      "p": 0.505,
+      "L": 10,
+      "n_real": 4,
+      "qr_method": "auto",
+      "qr_interval": 1,
+      "burn_in": 0,
+      "absent_energy": 10000000.0,
+      "compile_seconds": 0.8403792381286621,
+      "jax_version": "0.12.2",
+      "devices": [
+        "cpu:0"
+      ],
+      "first_execute_seconds": 1.319232702255249,
+      "times_seconds": [
+        0.9234912395477295,
+        1.232172966003418
+      ],
+      "best_seconds": 0.9234912395477295,
+      "seconds_per_slice_per_realization": 0.023087280988693237,
+      "gamma_min_mean": 0.28447940092646734,
+      "gamma_min_stderr": 0.01925327169938871,
+      "gamma_first": 0.2943486704540518,
+      "memory_analysis": {
+        "temp_size_in_bytes": 17574544,
+        "argument_size_in_bytes": 614712,
+        "output_size_in_bytes": 12544,
+        "alias_size_in_bytes": 0
+      },
+      "case": "sc_M14_qi1"
+    },
+    {
+      "variant": "full",
+      "lattice": "sc",
+      "M": 14,
+      "E": 3.1,
+      "W": 0.0,
+      "p": 0.505,
+      "L": 10,
+      "n_real": 4,
+      "qr_method": "auto",
+      "qr_interval": 2,
+      "burn_in": 0,
+      "absent_energy": 10000000.0,
+      "compile_seconds": 1.1625053882598877,
+      "jax_version": "0.12.2",
+      "devices": [
+        "cpu:0"
+      ],
+      "first_execute_seconds": 0.6036365032196045,
+      "times_seconds": [
+        0.6587810516357422,
+        0.8952364921569824
+      ],
+      "best_seconds": 0.6587810516357422,
+      "seconds_per_slice_per_realization": 0.016469526290893554,
+      "gamma_min_mean": 0.28452067868248887,
+      "gamma_min_stderr": 0.019280690198323618,
+      "gamma_first": 0.2946667209144239,
+      "memory_analysis": {
+        "temp_size_in_bytes": 25873664,
+        "argument_size_in_bytes": 614712,
+        "output_size_in_bytes": 12544,
+        "alias_size_in_bytes": 0
+      },
+      "case": "sc_M14_qi2"
+    },
+    {
+      "variant": "block",
+      "lattice": "sc",
+      "M": 14,
+      "E": 3.1,
+      "W": 0.0,
+      "p": 0.505,
+      "L": 10,
+      "n_real": 4,
+      "qr_method": "auto",
+      "qr_interval": 2,
+      "burn_in": 0,
+      "absent_energy": 10000000.0,
+      "compile_seconds": 1.2826128005981445,
+      "jax_version": "0.12.2",
+      "devices": [
+        "cpu:0"
+      ],
+      "first_execute_seconds": 0.6744556427001953,
+      "times_seconds": [
+        0.5483212471008301,
+        0.5532071590423584
+      ],
+      "best_seconds": 0.5483212471008301,
+      "seconds_per_slice_per_realization": 0.013708031177520752,
+      "gamma_min_mean": 0.28452067868248887,
+      "gamma_min_stderr": 0.019280690198323618,
+      "gamma_first": 0.2946667209144239,
+      "memory_analysis": {
+        "temp_size_in_bytes": 20034400,
+        "argument_size_in_bytes": 614712,
+        "output_size_in_bytes": 12544,
+        "alias_size_in_bytes": 0
+      },
+      "case": "sc_M14_qi2"
+    },
+    {
+      "variant": "full",
+      "lattice": "bcc",
+      "M": 7,
+      "E": 0.0,
+      "W": 20.0,
+      "p": 1.0,
+      "L": 20,
+      "n_real": 4,
+      "qr_method": "auto",
+      "qr_interval": 1,
+      "burn_in": 0,
+      "absent_energy": 10000000.0,
+      "compile_seconds": 1.0263471603393555,
+      "jax_version": "0.12.2",
+      "devices": [
+        "cpu:0"
+      ],
+      "first_execute_seconds": 0.047669172286987305,
+      "times_seconds": [
+        0.04579496383666992,
+        0.04555010795593262
+      ],
+      "best_seconds": 0.04555010795593262,
+      "seconds_per_slice_per_realization": 0.0005693763494491577,
+      "gamma_min_mean": 0.17725733659370257,
+      "gamma_min_stderr": 0.049780209263278,
+      "gamma_first": 0.008712575989089297,
+      "memory_analysis": {
+        "temp_size_in_bytes": 1314272,
+        "argument_size_in_bytes": 38472,
+        "output_size_in_bytes": 3136,
+        "alias_size_in_bytes": 0
+      },
+      "case": "bcc_M7_qi1"
+    },
+    {
+      "variant": "block",
+      "lattice": "bcc",
+      "M": 7,
+      "E": 0.0,
+      "W": 20.0,
+      "p": 1.0,
+      "L": 20,
+      "n_real": 4,
+      "qr_method": "auto",
+      "qr_interval": 1,
+      "burn_in": 0,
+      "absent_energy": 10000000.0,
+      "compile_seconds": 0.9124643802642822,
+      "jax_version": "0.12.2",
+      "devices": [
+        "cpu:0"
+      ],
+      "first_execute_seconds": 0.042844533920288086,
+      "times_seconds": [
+        0.04237699508666992,
+        0.04377150535583496
+      ],
+      "best_seconds": 0.04237699508666992,
+      "seconds_per_slice_per_realization": 0.000529712438583374,
+      "gamma_min_mean": 0.17725733659370257,
+      "gamma_min_stderr": 0.049780209263278,
+      "gamma_first": 0.008712575989089297,
+      "memory_analysis": {
+        "temp_size_in_bytes": 1102864,
+        "argument_size_in_bytes": 38472,
+        "output_size_in_bytes": 3136,
+        "alias_size_in_bytes": 0
+      },
+      "case": "bcc_M7_qi1"
+    },
+    {
+      "variant": "block_scaled",
+      "lattice": "bcc",
+      "M": 7,
+      "E": 0.0,
+      "W": 20.0,
+      "p": 1.0,
+      "L": 20,
+      "n_real": 4,
+      "qr_method": "auto",
+      "qr_interval": 1,
+      "burn_in": 0,
+      "absent_energy": 10000000.0,
+      "compile_seconds": 0.867013692855835,
+      "jax_version": "0.12.2",
+      "devices": [
+        "cpu:0"
+      ],
+      "first_execute_seconds": 0.04039645195007324,
+      "times_seconds": [
+        0.03870081901550293,
+        0.03503537178039551
+      ],
+      "best_seconds": 0.03503537178039551,
+      "seconds_per_slice_per_realization": 0.00043794214725494384,
+      "gamma_min_mean": 0.17725733659370257,
+      "gamma_min_stderr": 0.049780209263278,
+      "gamma_first": 0.008712575989089297,
+      "memory_analysis": {
+        "temp_size_in_bytes": 1081152,
+        "argument_size_in_bytes": 19264,
+        "output_size_in_bytes": 3136,
+        "alias_size_in_bytes": 0
+      },
+      "case": "bcc_M7_qi1"
+    },
+    {
+      "variant": "full",
+      "lattice": "bcc",
+      "M": 7,
+      "E": 0.0,
+      "W": 20.0,
+      "p": 1.0,
+      "L": 20,
+      "n_real": 4,
+      "qr_method": "auto",
+      "qr_interval": 2,
+      "burn_in": 0,
+      "absent_energy": 10000000.0,
+      "compile_seconds": 1.409754753112793,
+      "jax_version": "0.12.2",
+      "devices": [
+        "cpu:0"
+      ],
+      "first_execute_seconds": 0.03268551826477051,
+      "times_seconds": [
+        0.02823495864868164,
+        0.029790401458740234
+      ],
+      "best_seconds": 0.02823495864868164,
+      "seconds_per_slice_per_realization": 0.0003529369831085205,
+      "gamma_min_mean": 0.1772573365937014,
+      "gamma_min_stderr": 0.04978020926327713,
+      "gamma_first": 0.008712575989093481,
+      "memory_analysis": {
+        "temp_size_in_bytes": 1622848,
+        "argument_size_in_bytes": 38472,
+        "output_size_in_bytes": 3136,
+        "alias_size_in_bytes": 0
+      },
+      "case": "bcc_M7_qi2"
+    },
+    {
+      "variant": "block",
+      "lattice": "bcc",
+      "M": 7,
+      "E": 0.0,
+      "W": 20.0,
+      "p": 1.0,
+      "L": 20,
+      "n_real": 4,
+      "qr_method": "auto",
+      "qr_interval": 2,
+      "burn_in": 0,
+      "absent_energy": 10000000.0,
+      "compile_seconds": 1.4367468357086182,
+      "jax_version": "0.12.2",
+      "devices": [
+        "cpu:0"
+      ],
+      "first_execute_seconds": 0.02504706382751465,
+      "times_seconds": [
+        0.02139902114868164,
+        0.019519329071044922
+      ],
+      "best_seconds": 0.019519329071044922,
+      "seconds_per_slice_per_realization": 0.00024399161338806152,
+      "gamma_min_mean": 0.1772573365937014,
+      "gamma_min_stderr": 0.04978020926327713,
+      "gamma_first": 0.008712575989093481,
+      "memory_analysis": {
+        "temp_size_in_bytes": 1257760,
+        "argument_size_in_bytes": 38472,
+        "output_size_in_bytes": 3136,
+        "alias_size_in_bytes": 0
+      },
+      "case": "bcc_M7_qi2"
+    },
+    {
+      "variant": "block_scaled",
+      "lattice": "bcc",
+      "M": 7,
+      "E": 0.0,
+      "W": 20.0,
+      "p": 1.0,
+      "L": 20,
+      "n_real": 4,
+      "qr_method": "auto",
+      "qr_interval": 2,
+      "burn_in": 0,
+      "absent_energy": 10000000.0,
+      "compile_seconds": 1.4044890403747559,
+      "jax_version": "0.12.2",
+      "devices": [
+        "cpu:0"
+      ],
+      "first_execute_seconds": 0.021874666213989258,
+      "times_seconds": [
+        0.020769834518432617,
+        0.017837047576904297
+      ],
+      "best_seconds": 0.017837047576904297,
+      "seconds_per_slice_per_realization": 0.0002229630947113037,
+      "gamma_min_mean": 0.1772573365937014,
+      "gamma_min_stderr": 0.04978020926327713,
+      "gamma_first": 0.008712575989093481,
+      "memory_analysis": {
+        "temp_size_in_bytes": 1312832,
+        "argument_size_in_bytes": 19264,
+        "output_size_in_bytes": 3136,
+        "alias_size_in_bytes": 0
+      },
+      "case": "bcc_M7_qi2"
+    },
+    {
+      "variant": "full",
+      "lattice": "bcc",
+      "M": 9,
+      "E": 0.0,
+      "W": 20.0,
+      "p": 1.0,
+      "L": 20,
+      "n_real": 4,
+      "qr_method": "auto",
+      "qr_interval": 1,
+      "burn_in": 0,
+      "absent_energy": 10000000.0,
+      "compile_seconds": 1.0779852867126465,
+      "jax_version": "0.12.2",
+      "devices": [
+        "cpu:0"
+      ],
+      "first_execute_seconds": 0.2805757522583008,
+      "times_seconds": [
+        0.27037644386291504,
+        0.22929859161376953
+      ],
+      "best_seconds": 0.22929859161376953,
+      "seconds_per_slice_per_realization": 0.0028662323951721192,
+      "gamma_min_mean": 0.10654215878238904,
+      "gamma_min_stderr": 0.00850707322061548,
+      "gamma_first": 0.09725315446224768,
+      "memory_analysis": {
+        "temp_size_in_bytes": 3584288,
+        "argument_size_in_bytes": 105032,
+        "output_size_in_bytes": 5184,
+        "alias_size_in_bytes": 0
+      },
+      "case": "bcc_M9_qi1"
+    },
+    {
+      "variant": "block",
+      "lattice": "bcc",
+      "M": 9,
+      "E": 0.0,
+      "W": 20.0,
+      "p": 1.0,
+      "L": 20,
+      "n_real": 4,
+      "qr_method": "auto",
+      "qr_interval": 1,
+      "burn_in": 0,
+      "absent_energy": 10000000.0,
+      "compile_seconds": 0.9476923942565918,
+      "jax_version": "0.12.2",
+      "devices": [
+        "cpu:0"
+      ],
+      "first_execute_seconds": 0.23205351829528809,
+      "times_seconds": [
+        0.24754095077514648,
+        0.2225344181060791
+      ],
+      "best_seconds": 0.2225344181060791,
+      "seconds_per_slice_per_realization": 0.0027816802263259887,
+      "gamma_min_mean": 0.10654215878238904,
+      "gamma_min_stderr": 0.00850707322061548,
+      "gamma_first": 0.09725315446224768,
+      "memory_analysis": {
+        "temp_size_in_bytes": 3006800,
+        "argument_size_in_bytes": 105032,
+        "output_size_in_bytes": 5184,
+        "alias_size_in_bytes": 0
+      },
+      "case": "bcc_M9_qi1"
+    },
+    {
+      "variant": "block_scaled",
+      "lattice": "bcc",
+      "M": 9,
+      "E": 0.0,
+      "W": 20.0,
+      "p": 1.0,
+      "L": 20,
+      "n_real": 4,
+      "qr_method": "auto",
+      "qr_interval": 1,
+      "burn_in": 0,
+      "absent_energy": 10000000.0,
+      "compile_seconds": 0.8600375652313232,
+      "jax_version": "0.12.2",
+      "devices": [
+        "cpu:0"
+      ],
+      "first_execute_seconds": 0.24320459365844727,
+      "times_seconds": [
+        0.22060251235961914,
+        0.21645331382751465
+      ],
+      "best_seconds": 0.21645331382751465,
+      "seconds_per_slice_per_realization": 0.0027056664228439333,
+      "gamma_min_mean": 0.10654215878238904,
+      "gamma_min_stderr": 0.00850707322061548,
+      "gamma_first": 0.09725315446224768,
+      "memory_analysis": {
+        "temp_size_in_bytes": 2947648,
+        "argument_size_in_bytes": 52544,
+        "output_size_in_bytes": 5184,
+        "alias_size_in_bytes": 0
+      },
+      "case": "bcc_M9_qi1"
+    },
+    {
+      "variant": "full",
+      "lattice": "bcc",
+      "M": 9,
+      "E": 0.0,
+      "W": 20.0,
+      "p": 1.0,
+      "L": 20,
+      "n_real": 4,
+      "qr_method": "auto",
+      "qr_interval": 2,
+      "burn_in": 0,
+      "absent_energy": 10000000.0,
+      "compile_seconds": 1.1738488674163818,
+      "jax_version": "0.12.2",
+      "devices": [
+        "cpu:0"
+      ],
+      "first_execute_seconds": 0.12636494636535645,
+      "times_seconds": [
+        0.1376197338104248,
+        0.12273001670837402
+      ],
+      "best_seconds": 0.12273001670837402,
+      "seconds_per_slice_per_realization": 0.0015341252088546752,
+      "gamma_min_mean": 0.10654215878238985,
+      "gamma_min_stderr": 0.008507073220621083,
+      "gamma_first": 0.09725315446222635,
+      "memory_analysis": {
+        "temp_size_in_bytes": 4425344,
+        "argument_size_in_bytes": 105032,
+        "output_size_in_bytes": 5184,
+        "alias_size_in_bytes": 0
+      },
+      "case": "bcc_M9_qi2"
+    },
+    {
+      "variant": "block",
+      "lattice": "bcc",
+      "M": 9,
+      "E": 0.0,
+      "W": 20.0,
+      "p": 1.0,
+      "L": 20,
+      "n_real": 4,
+      "qr_method": "auto",
+      "qr_interval": 2,
+      "burn_in": 0,
+      "absent_energy": 10000000.0,
+      "compile_seconds": 1.17940354347229,
+      "jax_version": "0.12.2",
+      "devices": [
+        "cpu:0"
+      ],
+      "first_execute_seconds": 0.13501286506652832,
+      "times_seconds": [
+        0.11401247978210449,
+        0.12265276908874512
+      ],
+      "best_seconds": 0.11401247978210449,
+      "seconds_per_slice_per_realization": 0.0014251559972763062,
+      "gamma_min_mean": 0.10654215878238985,
+      "gamma_min_stderr": 0.008507073220621083,
+      "gamma_first": 0.09725315446222635,
+      "memory_analysis": {
+        "temp_size_in_bytes": 3427936,
+        "argument_size_in_bytes": 105032,
+        "output_size_in_bytes": 5184,
+        "alias_size_in_bytes": 0
+      },
+      "case": "bcc_M9_qi2"
+    },
+    {
+      "variant": "block_scaled",
+      "lattice": "bcc",
+      "M": 9,
+      "E": 0.0,
+      "W": 20.0,
+      "p": 1.0,
+      "L": 20,
+      "n_real": 4,
+      "qr_method": "auto",
+      "qr_interval": 2,
+      "burn_in": 0,
+      "absent_energy": 10000000.0,
+      "compile_seconds": 1.4466094970703125,
+      "jax_version": "0.12.2",
+      "devices": [
+        "cpu:0"
+      ],
+      "first_execute_seconds": 0.15791654586791992,
+      "times_seconds": [
+        0.14135527610778809,
+        0.12012672424316406
+      ],
+      "best_seconds": 0.12012672424316406,
+      "seconds_per_slice_per_realization": 0.0015015840530395509,
+      "gamma_min_mean": 0.10654215878238985,
+      "gamma_min_stderr": 0.008507073220621083,
+      "gamma_first": 0.09725315446222635,
+      "memory_analysis": {
+        "temp_size_in_bytes": 3578688,
+        "argument_size_in_bytes": 52544,
+        "output_size_in_bytes": 5184,
+        "alias_size_in_bytes": 0
+      },
+      "case": "bcc_M9_qi2"
+    },
+    {
+      "variant": "full",
+      "lattice": "bcc",
+      "M": 11,
+      "E": 0.0,
+      "W": 20.0,
+      "p": 1.0,
+      "L": 10,
+      "n_real": 4,
+      "qr_method": "auto",
+      "qr_interval": 1,
+      "burn_in": 0,
+      "absent_energy": 10000000.0,
+      "compile_seconds": 0.8703680038452148,
+      "jax_version": "0.12.2",
+      "devices": [
+        "cpu:0"
+      ],
+      "first_execute_seconds": 0.2949824333190918,
+      "times_seconds": [
+        0.28476953506469727,
+        0.2893795967102051
+      ],
+      "best_seconds": 0.28476953506469727,
+      "seconds_per_slice_per_realization": 0.007119238376617432,
+      "gamma_min_mean": 0.15328993255281564,
+      "gamma_min_stderr": 0.03933260866617176,
+      "gamma_first": 0.13997206872177456,
+      "memory_analysis": {
+        "temp_size_in_bytes": 7991328,
+        "argument_size_in_bytes": 234312,
+        "output_size_in_bytes": 7744,
+        "alias_size_in_bytes": 0
+      },
+      "case": "bcc_M11_qi1"
+    },
+    {
+      "variant": "block",
+      "lattice": "bcc",
+      "M": 11,
+      "E": 0.0,
+      "W": 20.0,
+      "p": 1.0,
+      "L": 10,
+      "n_real": 4,
+      "qr_method": "auto",
+      "qr_interval": 1,
+      "burn_in": 0,
+      "absent_energy": 10000000.0,
+      "compile_seconds": 0.8262174129486084,
+      "jax_version": "0.12.2",
+      "devices": [
+        "cpu:0"
+      ],
+      "first_execute_seconds": 0.3344564437866211,
+      "times_seconds": [
+        0.28851771354675293,
+        0.28457188606262207
+      ],
+      "best_seconds": 0.28457188606262207,
+      "seconds_per_slice_per_realization": 0.007114297151565552,
+      "gamma_min_mean": 0.15328993255281564,
+      "gamma_min_stderr": 0.03933260866617176,
+      "gamma_first": 0.13997206872177456,
+      "memory_analysis": {
+        "temp_size_in_bytes": 6702800,
+        "argument_size_in_bytes": 234312,
+        "output_size_in_bytes": 7744,
+        "alias_size_in_bytes": 0
+      },
+      "case": "bcc_M11_qi1"
+    },
+    {
+      "variant": "block_scaled",
+      "lattice": "bcc",
+      "M": 11,
+      "E": 0.0,
+      "W": 20.0,
+      "p": 1.0,
+      "L": 10,
+      "n_real": 4,
+      "qr_method": "auto",
+      "qr_interval": 1,
+      "burn_in": 0,
+      "absent_energy": 10000000.0,
+      "compile_seconds": 0.8316371440887451,
+      "jax_version": "0.12.2",
+      "devices": [
+        "cpu:0"
+      ],
+      "first_execute_seconds": 0.3327505588531494,
+      "times_seconds": [
+        0.26280879974365234,
+        0.26260900497436523
+      ],
+      "best_seconds": 0.26260900497436523,
+      "seconds_per_slice_per_realization": 0.006565225124359131,
+      "gamma_min_mean": 0.15328993255281564,
+      "gamma_min_stderr": 0.03933260866617176,
+      "gamma_first": 0.13997206872177456,
+      "memory_analysis": {
+        "temp_size_in_bytes": 6570944,
+        "argument_size_in_bytes": 117184,
+        "output_size_in_bytes": 7744,
+        "alias_size_in_bytes": 0
+      },
+      "case": "bcc_M11_qi1"
+    },
+    {
+      "variant": "full",
+      "lattice": "bcc",
+      "M": 11,
+      "E": 0.0,
+      "W": 20.0,
+      "p": 1.0,
+      "L": 10,
+      "n_real": 4,
+      "qr_method": "auto",
+      "qr_interval": 2,
+      "burn_in": 0,
+      "absent_energy": 10000000.0,
+      "compile_seconds": 1.2438185214996338,
+      "jax_version": "0.12.2",
+      "devices": [
+        "cpu:0"
+      ],
+      "first_execute_seconds": 0.20102190971374512,
+      "times_seconds": [
+        0.1637716293334961,
+        0.1623976230621338
+      ],
+      "best_seconds": 0.1623976230621338,
+      "seconds_per_slice_per_realization": 0.004059940576553345,
+      "gamma_min_mean": 0.15328993255282153,
+      "gamma_min_stderr": 0.039332608666166245,
+      "gamma_first": 0.13997206872178222,
+      "memory_analysis": {
+        "temp_size_in_bytes": 9866624,
+        "argument_size_in_bytes": 234312,
+        "output_size_in_bytes": 7744,
+        "alias_size_in_bytes": 0
+      },
+      "case": "bcc_M11_qi2"
+    },
+    {
+      "variant": "block",
+      "lattice": "bcc",
+      "M": 11,
+      "E": 0.0,
+      "W": 20.0,
+      "p": 1.0,
+      "L": 10,
+      "n_real": 4,
+      "qr_method": "auto",
+      "qr_interval": 2,
+      "burn_in": 0,
+      "absent_energy": 10000000.0,
+      "compile_seconds": 1.1386640071868896,
+      "jax_version": "0.12.2",
+      "devices": [
+        "cpu:0"
+      ],
+      "first_execute_seconds": 0.16176986694335938,
+      "times_seconds": [
+        0.174468994140625,
+        0.1748204231262207
+      ],
+      "best_seconds": 0.174468994140625,
+      "seconds_per_slice_per_realization": 0.004361724853515625,
+      "gamma_min_mean": 0.15328993255282153,
+      "gamma_min_stderr": 0.039332608666166245,
+      "gamma_first": 0.13997206872178222,
+      "memory_analysis": {
+        "temp_size_in_bytes": 7641056,
+        "argument_size_in_bytes": 234312,
+        "output_size_in_bytes": 7744,
+        "alias_size_in_bytes": 0
+      },
+      "case": "bcc_M11_qi2"
+    },
+    {
+      "variant": "block_scaled",
+      "lattice": "bcc",
+      "M": 11,
+      "E": 0.0,
+      "W": 20.0,
+      "p": 1.0,
+      "L": 10,
+      "n_real": 4,
+      "qr_method": "auto",
+      "qr_interval": 2,
+      "burn_in": 0,
+      "absent_energy": 10000000.0,
+      "compile_seconds": 1.1554975509643555,
+      "jax_version": "0.12.2",
+      "devices": [
+        "cpu:0"
+      ],
+      "first_execute_seconds": 0.14285564422607422,
+      "times_seconds": [
+        0.13707876205444336,
+        0.13488483428955078
+      ],
+      "best_seconds": 0.13488483428955078,
+      "seconds_per_slice_per_realization": 0.0033721208572387697,
+      "gamma_min_mean": 0.15328993255282153,
+      "gamma_min_stderr": 0.039332608666166245,
+      "gamma_first": 0.13997206872178222,
+      "memory_analysis": {
+        "temp_size_in_bytes": 7977664,
+        "argument_size_in_bytes": 117184,
+        "output_size_in_bytes": 7744,
+        "alias_size_in_bytes": 0
+      },
+      "case": "bcc_M11_qi2"
+    },
+    {
+      "variant": "full",
+      "lattice": "bcc",
+      "M": 13,
+      "E": 0.0,
+      "W": 20.0,
+      "p": 1.0,
+      "L": 10,
+      "n_real": 4,
+      "qr_method": "auto",
+      "qr_interval": 1,
+      "burn_in": 0,
+      "absent_energy": 10000000.0,
+      "compile_seconds": 0.9336326122283936,
+      "jax_version": "0.12.2",
+      "devices": [
+        "cpu:0"
+      ],
+      "first_execute_seconds": 1.1269073486328125,
+      "times_seconds": [
+        0.9923419952392578,
+        0.9756228923797607
+      ],
+      "best_seconds": 0.9756228923797607,
+      "seconds_per_slice_per_realization": 0.02439057230949402,
+      "gamma_min_mean": 0.15194535378798638,
+      "gamma_min_stderr": 0.039518190278205086,
+      "gamma_first": 0.28270320174343466,
+      "memory_analysis": {
+        "temp_size_in_bytes": 15581984,
+        "argument_size_in_bytes": 457032,
+        "output_size_in_bytes": 10816,
+        "alias_size_in_bytes": 0
+      },
+      "case": "bcc_M13_qi1"
+    },
+    {
+      "variant": "block",
+      "lattice": "bcc",
+      "M": 13,
+      "E": 0.0,
+      "W": 20.0,
+      "p": 1.0,
+      "L": 10,
+      "n_real": 4,
+      "qr_method": "auto",
+      "qr_interval": 1,
+      "burn_in": 0,
+      "absent_energy": 10000000.0,
+      "compile_seconds": 0.7601315975189209,
+      "jax_version": "0.12.2",
+      "devices": [
+        "cpu:0"
+      ],
+      "first_execute_seconds": 0.7818171977996826,
+      "times_seconds": [
+        0.9714004993438721,
+        0.8839550018310547
+      ],
+      "best_seconds": 0.8839550018310547,
+      "seconds_per_slice_per_realization": 0.022098875045776366,
+      "gamma_min_mean": 0.15194535378798638,
+      "gamma_min_stderr": 0.039518190278205086,
+      "gamma_first": 0.28270320174343466,
+      "memory_analysis": {
+        "temp_size_in_bytes": 13068496,
+        "argument_size_in_bytes": 457032,
+        "output_size_in_bytes": 10816,
+        "alias_size_in_bytes": 0
+      },
+      "case": "bcc_M13_qi1"
+    },
+    {
+      "variant": "block_scaled",
+      "lattice": "bcc",
+      "M": 13,
+      "E": 0.0,
+      "W": 20.0,
+      "p": 1.0,
+      "L": 10,
+      "n_real": 4,
+      "qr_method": "auto",
+      "qr_interval": 1,
+      "burn_in": 0,
+      "absent_energy": 10000000.0,
+      "compile_seconds": 0.8250844478607178,
+      "jax_version": "0.12.2",
+      "devices": [
+        "cpu:0"
+      ],
+      "first_execute_seconds": 1.0801010131835938,
+      "times_seconds": [
+        0.9604978561401367,
+        1.0562529563903809
+      ],
+      "best_seconds": 0.9604978561401367,
+      "seconds_per_slice_per_realization": 0.024012446403503418,
+      "gamma_min_mean": 0.15194535378798638,
+      "gamma_min_stderr": 0.039518190278205086,
+      "gamma_first": 0.28270320174343466,
+      "memory_analysis": {
+        "temp_size_in_bytes": 12811328,
+        "argument_size_in_bytes": 228544,
+        "output_size_in_bytes": 10816,
+        "alias_size_in_bytes": 0
+      },
+      "case": "bcc_M13_qi1"
+    },
+    {
+      "variant": "full",
+      "lattice": "bcc",
+      "M": 13,
+      "E": 0.0,
+      "W": 20.0,
+      "p": 1.0,
+      "L": 10,
+      "n_real": 4,
+      "qr_method": "auto",
+      "qr_interval": 2,
+      "burn_in": 0,
+      "absent_energy": 10000000.0,
+      "compile_seconds": 1.1249315738677979,
+      "jax_version": "0.12.2",
+      "devices": [
+        "cpu:0"
+      ],
+      "first_execute_seconds": 0.42096853256225586,
+      "times_seconds": [
+        0.41124749183654785,
+        0.6613254547119141
+      ],
+      "best_seconds": 0.41124749183654785,
+      "seconds_per_slice_per_realization": 0.010281187295913697,
+      "gamma_min_mean": 0.15194535378798613,
+      "gamma_min_stderr": 0.0395181902782034,
+      "gamma_first": 0.28270320174343316,
+      "memory_analysis": {
+        "temp_size_in_bytes": 19239040,
+        "argument_size_in_bytes": 457032,
+        "output_size_in_bytes": 10816,
+        "alias_size_in_bytes": 0
+      },
+      "case": "bcc_M13_qi2"
+    },
+    {
+      "variant": "block",
+      "lattice": "bcc",
+      "M": 13,
+      "E": 0.0,
+      "W": 20.0,
+      "p": 1.0,
+      "L": 10,
+      "n_real": 4,
+      "qr_method": "auto",
+      "qr_interval": 2,
+      "burn_in": 0,
+      "absent_energy": 10000000.0,
+      "compile_seconds": 1.2029387950897217,
+      "jax_version": "0.12.2",
+      "devices": [
+        "cpu:0"
+      ],
+      "first_execute_seconds": 0.6895179748535156,
+      "times_seconds": [
+        0.7243959903717041,
+        0.6177432537078857
+      ],
+      "best_seconds": 0.6177432537078857,
+      "seconds_per_slice_per_realization": 0.015443581342697143,
+      "gamma_min_mean": 0.15194535378798613,
+      "gamma_min_stderr": 0.0395181902782034,
+      "gamma_first": 0.28270320174343316,
+      "memory_analysis": {
+        "temp_size_in_bytes": 14897632,
+        "argument_size_in_bytes": 457032,
+        "output_size_in_bytes": 10816,
+        "alias_size_in_bytes": 0
+      },
+      "case": "bcc_M13_qi2"
+    },
+    {
+      "variant": "block_scaled",
+      "lattice": "bcc",
+      "M": 13,
+      "E": 0.0,
+      "W": 20.0,
+      "p": 1.0,
+      "L": 10,
+      "n_real": 4,
+      "qr_method": "auto",
+      "qr_interval": 2,
+      "burn_in": 0,
+      "absent_energy": 10000000.0,
+      "compile_seconds": 1.122068166732788,
+      "jax_version": "0.12.2",
+      "devices": [
+        "cpu:0"
+      ],
+      "first_execute_seconds": 0.5846574306488037,
+      "times_seconds": [
+        0.4015665054321289,
+        0.36355018615722656
+      ],
+      "best_seconds": 0.36355018615722656,
+      "seconds_per_slice_per_realization": 0.009088754653930664,
+      "gamma_min_mean": 0.15194535378798613,
+      "gamma_min_stderr": 0.0395181902782034,
+      "gamma_first": 0.28270320174343316,
+      "memory_analysis": {
+        "temp_size_in_bytes": 15554368,
+        "argument_size_in_bytes": 228544,
+        "output_size_in_bytes": 10816,
+        "alias_size_in_bytes": 0
+      },
+      "case": "bcc_M13_qi2"
+    }
+  ]
+}

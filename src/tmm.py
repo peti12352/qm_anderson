@@ -123,8 +123,8 @@ def make_tmm_fns(
     burn_in: int = 0,
     absent_energy: float = ABSENT_ENERGY,
 ):
-    if qr_interval < 1:
-        raise ValueError("qr_interval must be positive")
+    if qr_interval < 1 or qr_interval > 2:
+        raise ValueError("qr_interval must be 1 or 2; larger intervals are numerically unsafe")
     if burn_in < 0:
         raise ValueError("burn_in must be nonnegative")
     if burn_in % qr_interval != 0:

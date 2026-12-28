@@ -1,0 +1,509 @@
+{
+  "generated_utc": "2026-12-28T01:06:18.224557+00:00",
+  "settings": {
+    "inputs": [
+      "data\\bcc_dilution_E3p1_pilot.h5"
+    ],
+    "widths": null,
+    "window": null,
+    "poly_orders": [
+      2,
+      3
+    ],
+    "y_irrel": 2.8,
+    "nu_guess": 1.57,
+    "xc_guess": null,
+    "bootstrap": 100,
+    "seed": 20261227,
+    "classical_bcc_pc": 0.2459617,
+    "classical_3d_percolation_nu": 0.876
+  },
+  "missing": [],
+  "errors": [],
+  "files": [
+    {
+      "name": "bcc_dilution_E3p1_pilot.h5",
+      "path": "data\\bcc_dilution_E3p1_pilot.h5",
+      "metadata": {
+        "E": 3.1,
+        "L": 10000,
+        "M_list": [
+          7,
+          9
+        ],
+        "W": 0.0,
+        "absent_energy": 10000000.0,
+        "batch_size": 50,
+        "burn_in": 0,
+        "code_commit": "8b48a8e2f6bd80cc71be862de0e0aaf45d8c16ba",
+        "config_hash": "4d490793ca8bfbf05af063998dbb2056680903f2673cc38ec996aae2dd459ba1",
+        "finished_utc": "2026-12-28T00:50:59.458654+00:00",
+        "host": "x11",
+        "lattice": "bcc",
+        "n_real": 50,
+        "qr_interval": 2,
+        "qr_method": "auto",
+        "run_type": "dilution",
+        "seed": 20261227,
+        "started_utc": "2026-12-28T00:21:39.024926+00:00",
+        "t": 1.0,
+        "x_values": [
+          0.28,
+          0.32,
+          0.36,
+          0.4,
+          0.44,
+          0.48,
+          0.52
+        ]
+      },
+      "lattice": "bcc",
+      "run_type": "dilution",
+      "energy": 3.1,
+      "M_list": [
+        7,
+        9
+      ],
+      "selected_M": [
+        7,
+        9
+      ],
+      "p_grid": [
+        0.28,
+        0.32,
+        0.36,
+        0.4,
+        0.44,
+        0.48,
+        0.52
+      ],
+      "window": [
+        0.28,
+        0.52
+      ],
+      "analysis_p_grid": [
+        0.28,
+        0.32,
+        0.36,
+        0.4,
+        0.44,
+        0.48,
+        0.52
+      ],
+      "rows": [
+        {
+          "M": 7,
+          "p": 0.28,
+          "lambda_mean": 0.19089561612187292,
+          "lambda_stderr": 0.0004676365741936282,
+          "n_real": 50
+        },
+        {
+          "M": 7,
+          "p": 0.32,
+          "lambda_mean": 0.34380047834278615,
+          "lambda_stderr": 0.0010557949967304472,
+          "n_real": 50
+        },
+        {
+          "M": 7,
+          "p": 0.36,
+          "lambda_mean": 0.5929452283903212,
+          "lambda_stderr": 0.0018729516877991318,
+          "n_real": 50
+        },
+        {
+          "M": 7,
+          "p": 0.4,
+          "lambda_mean": 0.9841362725794229,
+          "lambda_stderr": 0.0035997974391894097,
+          "n_real": 50
+        },
+        {
+          "M": 7,
+          "p": 0.44,
+          "lambda_mean": 1.5839843439028523,
+          "lambda_stderr": 0.008581958697962785,
+          "n_real": 50
+        },
+        {
+          "M": 7,
+          "p": 0.48,
+          "lambda_mean": 2.3707212775515014,
+          "lambda_stderr": 0.011602595693657805,
+          "n_real": 50
+        },
+        {
+          "M": 7,
+          "p": 0.52,
+          "lambda_mean": 3.4981599350000754,
+          "lambda_stderr": 0.024641753039892248,
+          "n_real": 50
+        },
+        {
+          "M": 9,
+          "p": 0.28,
+          "lambda_mean": 0.19837478215862872,
+          "lambda_stderr": 0.000423489300827696,
+          "n_real": 50
+        },
+        {
+          "M": 9,
+          "p": 0.32,
+          "lambda_mean": 0.34326923078408844,
+          "lambda_stderr": 0.0008798084960596272,
+          "n_real": 50
+        },
+        {
+          "M": 9,
+          "p": 0.36,
+          "lambda_mean": 0.597242270210372,
+          "lambda_stderr": 0.00223406001882688,
+          "n_real": 50
+        },
+        {
+          "M": 9,
+          "p": 0.4,
+          "lambda_mean": 1.025770598594111,
+          "lambda_stderr": 0.0046851163645051114,
+          "n_real": 50
+        },
+        {
+          "M": 9,
+          "p": 0.44,
+          "lambda_mean": 1.7424253492999917,
+          "lambda_stderr": 0.011943837328073704,
+          "n_real": 50
+        },
+        {
+          "M": 9,
+          "p": 0.48,
+          "lambda_mean": 2.846470631304868,
+          "lambda_stderr": 0.023655670078380223,
+          "n_real": 50
+        },
+        {
+          "M": 9,
+          "p": 0.52,
+          "lambda_mean": 4.490292806113428,
+          "lambda_stderr": 0.05739624772109194,
+          "n_real": 50
+        }
+      ],
+      "analysis_rows": [
+        {
+          "M": 7,
+          "p": 0.28,
+          "lambda_mean": 0.19089561612187292,
+          "lambda_stderr": 0.0004676365741936282,
+          "n_real": 50
+        },
+        {
+          "M": 7,
+          "p": 0.32,
+          "lambda_mean": 0.34380047834278615,
+          "lambda_stderr": 0.0010557949967304472,
+          "n_real": 50
+        },
+        {
+          "M": 7,
+          "p": 0.36,
+          "lambda_mean": 0.5929452283903212,
+          "lambda_stderr": 0.0018729516877991318,
+          "n_real": 50
+        },
+        {
+          "M": 7,
+          "p": 0.4,
+          "lambda_mean": 0.9841362725794229,
+          "lambda_stderr": 0.0035997974391894097,
+          "n_real": 50
+        },
+        {
+          "M": 7,
+          "p": 0.44,
+          "lambda_mean": 1.5839843439028523,
+          "lambda_stderr": 0.008581958697962785,
+          "n_real": 50
+        },
+        {
+          "M": 7,
+          "p": 0.48,
+          "lambda_mean": 2.3707212775515014,
+          "lambda_stderr": 0.011602595693657805,
+          "n_real": 50
+        },
+        {
+          "M": 7,
+          "p": 0.52,
+          "lambda_mean": 3.4981599350000754,
+          "lambda_stderr": 0.024641753039892248,
+          "n_real": 50
+        },
+        {
+          "M": 9,
+          "p": 0.28,
+          "lambda_mean": 0.19837478215862872,
+          "lambda_stderr": 0.000423489300827696,
+          "n_real": 50
+        },
+        {
+          "M": 9,
+          "p": 0.32,
+          "lambda_mean": 0.34326923078408844,
+          "lambda_stderr": 0.0008798084960596272,
+          "n_real": 50
+        },
+        {
+          "M": 9,
+          "p": 0.36,
+          "lambda_mean": 0.597242270210372,
+          "lambda_stderr": 0.00223406001882688,
+          "n_real": 50
+        },
+        {
+          "M": 9,
+          "p": 0.4,
+          "lambda_mean": 1.025770598594111,
+          "lambda_stderr": 0.0046851163645051114,
+          "n_real": 50
+        },
+        {
+          "M": 9,
+          "p": 0.44,
+          "lambda_mean": 1.7424253492999917,
+          "lambda_stderr": 0.011943837328073704,
+          "n_real": 50
+        },
+        {
+          "M": 9,
+          "p": 0.48,
+          "lambda_mean": 2.846470631304868,
+          "lambda_stderr": 0.023655670078380223,
+          "n_real": 50
+        },
+        {
+          "M": 9,
+          "p": 0.52,
+          "lambda_mean": 4.490292806113428,
+          "lambda_stderr": 0.05739624772109194,
+          "n_real": 50
+        }
+      ],
+      "crossings": [
+        {
+          "pair": [
+            7,
+            9
+          ],
+          "adjacent_width": true,
+          "x": 0.31734721533480253,
+          "bracket": [
+            0.28,
+            0.32
+          ],
+          "kind": "sign_change",
+          "slope": 0.20026033988633796
+        },
+        {
+          "pair": [
+            7,
+            9
+          ],
+          "adjacent_width": true,
+          "x": 0.32440112443165453,
+          "bracket": [
+            0.32,
+            0.36
+          ],
+          "kind": "sign_change",
+          "slope": -0.1207072344687144
+        }
+      ],
+      "crossing_summary": {
+        "all": {
+          "n": 2,
+          "median": 0.32087416988322853,
+          "min": 0.31734721533480253,
+          "max": 0.32440112443165453,
+          "spread": 0.007053909096851996
+        },
+        "adjacent": {
+          "n": 2,
+          "median": 0.32087416988322853,
+          "min": 0.31734721533480253,
+          "max": 0.32440112443165453,
+          "spread": 0.007053909096851996
+        }
+      },
+      "fss": {
+        "2": {
+          "poly_order": 2,
+          "y_irrel": 2.8,
+          "fit_y_irrel": false,
+          "n_corrections": 1,
+          "n_widths": 2,
+          "n_data": 14,
+          "n_params": 6,
+          "window": [
+            0.28,
+            0.52
+          ],
+          "status": "ok",
+          "x_c_guess": 0.32087416988322853,
+          "x_c": 0.3587127090485503,
+          "nu": 2.9999999999999973,
+          "b": -8.128730100634195,
+          "b_err": 0.3937204557154281,
+          "coeffs": [
+            0.6330284551754647,
+            1.6069129240266018,
+            1.5233734198851094
+          ],
+          "chi2": 1767.174743782738,
+          "dof": 8,
+          "chi2_dof": 220.89684297284225,
+          "converged": true,
+          "at_window_boundary": false,
+          "bootstrap": {
+            "method": "raw_realization",
+            "requested": 100,
+            "used": 100,
+            "seed": 20261261,
+            "x_c_std": 0.002881051052345509,
+            "nu_std": 1.6135796856145455e-15,
+            "x_c_interval_68": [
+              0.3557093715455109,
+              0.3615287772770912
+            ],
+            "nu_interval_68": [
+              2.9999999999999996,
+              2.9999999999999996
+            ],
+            "x_c_interval_95": [
+              0.3529143149348613,
+              0.3635941584540617
+            ],
+            "nu_interval_95": [
+              2.9999999999999964,
+              2.9999999999999996
+            ],
+            "corr_x_c_nu": 0.020168533316262095
+          },
+          "warnings": [
+            "VP FSS chi2/dof=220.897; model/window may be inadequate"
+          ],
+          "caveats": [
+            "Finite-size pilot diagnostic only; no asymptotic quantum threshold is claimed.",
+            "With only two widths, p_c, nu, and the correction amplitude have insufficient leverage and can trade off; b and p_q/nu are not asymptotic determinations.",
+            "chi2/dof > 5 indicates an inadequate model or fit window."
+          ]
+        },
+        "3": {
+          "poly_order": 3,
+          "y_irrel": 2.8,
+          "fit_y_irrel": false,
+          "n_corrections": 1,
+          "n_widths": 2,
+          "n_data": 14,
+          "n_params": 7,
+          "window": [
+            0.28,
+            0.52
+          ],
+          "status": "ok",
+          "x_c_guess": 0.32087416988322853,
+          "x_c": 0.4156416608368804,
+          "nu": 1.2397394770133954,
+          "b": -41.65478257615078,
+          "b_err": 2.7699467055396516,
+          "coeffs": [
+            1.3657595063887267,
+            1.2047138544152831,
+            0.4900927953164825,
+            0.08085186686358761
+          ],
+          "chi2": 17.90685405258443,
+          "dof": 7,
+          "chi2_dof": 2.558122007512061,
+          "converged": true,
+          "at_window_boundary": false,
+          "bootstrap": {
+            "method": "raw_realization",
+            "requested": 100,
+            "used": 100,
+            "seed": 20261278,
+            "x_c_std": 0.002480104757589641,
+            "nu_std": 0.0612654489173148,
+            "x_c_interval_68": [
+              0.4134008828438509,
+              0.4179827129678199
+            ],
+            "nu_interval_68": [
+              1.1803827327573964,
+              1.2961181633363508
+            ],
+            "x_c_interval_95": [
+              0.41087893905855527,
+              0.42082969806656517
+            ],
+            "nu_interval_95": [
+              1.138036112314525,
+              1.3705303636756614
+            ],
+            "corr_x_c_nu": -0.6287921372440265
+          },
+          "warnings": [],
+          "caveats": [
+            "Finite-size pilot diagnostic only; no asymptotic quantum threshold is claimed.",
+            "With only two widths, p_c, nu, and the correction amplitude have insufficient leverage and can trade off; b and p_q/nu are not asymptotic determinations."
+          ]
+        }
+      },
+      "percolation_comparison": {
+        "status": "ok",
+        "primary": {
+          "p_q_diagnostic": 0.4156416608368804,
+          "delta_p": 0.16967996083688042,
+          "xi_perc_over_A": 4.7298093294347066,
+          "xi_perc_over_A_over_M_min": 0.6756870470621009,
+          "xi_perc_over_A_over_M_max": 0.5255343699371896,
+          "source": "vp_order_3",
+          "classical_pc": 0.2459617,
+          "classical_nu_perc": 0.876,
+          "formula": "xi_perc = A * abs(p_q - p_c)^(-nu_perc)",
+          "amplitude_note": "xi_perc_over_A uses A=1 and is not an absolute length; the nonuniversal amplitude A must be known for comparison to M.",
+          "caveat": "This p_q is a finite-size pilot diagnostic, not an asymptotic BCC quantum-percolation threshold.",
+          "interpretation": "With A=1, xi_perc is smaller than the smallest width (ratio=0.676); this does not by itself validate the asymptotic regime because A is unknown."
+        },
+        "by_polynomial_order": {
+          "2": {
+            "p_q_diagnostic": 0.3587127090485503,
+            "delta_p": 0.11275100904855029,
+            "xi_perc_over_A": 6.766163639708105,
+            "xi_perc_over_A_over_M_min": 0.9665948056725864,
+            "xi_perc_over_A_over_M_max": 0.7517959599675672
+          },
+          "3": {
+            "p_q_diagnostic": 0.4156416608368804,
+            "delta_p": 0.16967996083688042,
+            "xi_perc_over_A": 4.7298093294347066,
+            "xi_perc_over_A_over_M_min": 0.6756870470621009,
+            "xi_perc_over_A_over_M_max": 0.5255343699371896
+          }
+        }
+      }
+    }
+  ],
+  "energy_comparison": {
+    "status": "requires_two_files",
+    "reason": "at least two successfully loaded inputs are required"
+  },
+  "notes": [
+    "Crossings are linear interpolations of stored Lambda_M means over the selected range.",
+    "VP fits use fixed y=2.8 and one additive M^-y correction by default.",
+    "Bootstrap errors, when enabled, resample raw realizations rather than adding Gaussian noise.",
+    "Small-width p_q values are finite-size diagnostics, not asymptotic threshold measurements."
+  ],
+  "status": "ok"
+}
