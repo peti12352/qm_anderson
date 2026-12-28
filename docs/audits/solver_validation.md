@@ -162,6 +162,7 @@ Two additional QR accelerations were prototyped and rejected: blocked one-pass G
 - SC Anderson M=10, W=16.54, N=100: `Lambda(L=20000)=0.57536192 +/- 0.00093729`; `Lambda(L=50000)=0.57553480 +/- 0.00061706`; relative change `+0.030%`, paired difference `0.000173 +/- 0.000724`. The bar-length drift at L=20000 is negligible for the Anderson check.
 - SC M=14 dilution at E=3.1, p=0.50, L=20000, N=100: two-step QR `Lambda=0.50981520 +/- 0.00099893` versus full-QR control `Lambda=0.50796149 +/- 0.00105583` (nominal -0.36%, about 1.25 combined sigma). Keep this as a QR systematic and repeat selected points with full QR.
 - Matched SC controls at L=20000/Vabs=1e7 are complete for M=8 and M=10 (p=0.50..0.515); M=12 has p=0.50 checkpointed (`0.51203951 +/- 0.00082405`) and remains available for extension.
+- Preliminary size-convergence analysis combining archived M=8,10,12 (L=10000, N=500) with the M=14 pilot (L=20000, N=100, two-step QR) lowers the VP fixed-y=2.8 fits by about `0.003` (e.g. `x_c ~ 0.5115` versus `0.5145` for archived widths) and gives raw crossings `M8-M10=0.48224`, `M10-M12=0.50223`, `M12-M14=0.49873`. This mixed-length/mixed-QR pilot result is not a production threshold; M=14 production (L=20000, N=500) and matched M=12 controls are running. See `results/sc_size_convergence_with_M14_pilot.json`.
 
 ## 7. Consequences for production
 

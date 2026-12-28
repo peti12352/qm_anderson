@@ -1,14 +1,15 @@
 # Next steps
 
-Updated 27 December 2026 after the independent data, manuscript, literature, and solver audits. This supersedes the earlier planning notes where they conflict.
+Updated 28 December 2026 after the independent data, manuscript, literature, and solver audits and the positive-mode TMM optimization. This supersedes the earlier planning notes where they conflict. Live queue state and timings are in `HANDOFF.md` and `docs/audits/campaign_status.md`.
 
 ## Current state
 
-- The SC transfer-matrix solver is numerically validated at `L=10000` against Householder QR for the tested Anderson and dilution setups. Clean SC/BCC Bloch limits also pass.
+- The SC transfer-matrix solver is numerically validated against Householder QR for the tested Anderson and dilution setups, including production length `L=20000`. Clean SC/BCC Bloch limits also pass.
+- The exact positive-mode thin-QR path (`--positive-modes`) is integrated and validated: fixed-key SC/BCC tests give bitwise-identical positive modes and `gamma_min`, with 4.2-5.5x GPU speedup. New production runs use it with the sequential `auto` QR path. Matched SC Anderson length check at M=10, W=16.54: L=20000 `0.57536192 +/- 0.00093729`, L=50000 `0.57553480 +/- 0.00061706` (+0.030%, paired difference `0.000173 +/- 0.000724`).
 - The archived SC Anderson data are usable. With the literature-motivated correction exponent `y=2.8`, the quartic fit gives `W_c=16.47965`, `nu=1.57258`, `chi2/dof=2.651`. The legacy `y=1.12` fit is model-dependent and should not be the default.
-- The archived SC dilution data are pilot data only. Crossings are `0.482239` (M=8,10) and `0.502232` (M=10,12); the two-width `p_q=0.51670` is not a controlled measurement.
+- The archived SC dilution data are pilot data only. Crossings are `0.482239` (M=8,10) and `0.502232` (M=10,12); the two-width `p_q=0.51670` is not a controlled measurement. A new M=14 pilot at L=20000/p=0.48..0.54 (two-step QR, N=100) has a raw M=12-M=14 crossing near `0.4987`; its full-QR control at p=0.50 differs by -0.36% (about 1.3 sigma, different keys), retained as a QR systematic. M=14 production (N=500) and matched M=8,10,12 L=20000 controls are in progress.
 - `data/sc_dilution.h5` is an exact duplicate of `data/sc_dilution_E3p1.h5`, not an E=0 dataset. No genuine archived E=0 dilution file exists. The BCC Anderson pilot is new and is not an archived dilution result.
-- BCC Anderson M=7,9 production at L=20000 is complete, but two-width FSS is not identifiable. M=11 and M=13 are queued to complete the four-width benchmark.
+- BCC Anderson M=7,9 production at L=20000 is complete, but two-width FSS is not identifiable. M=11 is active (W=20.3 and 20.45 imported from completed checkpoints); M=13 is queued to complete the four-width benchmark.
 - BCC dilution pilots are complete. E=3.1 shows two close M=7,9 crossings near p=0.32 and likely percolation-crossover contamination. E=4.13 has one clean crossing at p=0.48193 and is selected as the primary production energy; E=3.1 is retained as a secondary, larger-width study.
 
 Details: `docs/audits/archived_data_audit.md`, `docs/audits/manuscript_physics_audit.md`, and `docs/audits/solver_validation.md`.
@@ -27,13 +28,13 @@ Vacant sites are represented by a large finite onsite energy as a numerical regu
 
 ### 1. SC size convergence at E=3.1
 
-Run M=14 first, and M=16 if the timing budget permits, with `L=20000`, 100 realizations for the pilot, `Vabs=1e7`, full QR, and batch size 50. Use a fine p grid around 0.48-0.54. Retain a coarse grid to detect spurious crossings. Precision fits exclude archived M=4,6 because the vacancy regulator is not converged there.
+The M=14 pilot (`L=20000`, N=100, two-step QR) is complete over p=0.48..0.54; its full-QR control at p=0.50 is `Lambda=0.50796149 +/- 0.00105583` versus two-step `0.50981520 +/- 0.00099893`. Production M=14 uses `L=20000`, N=500, `Vabs=1e7`, two-step QR, 13 points p=0.48..0.54 on T4 with `--positive-modes`; run M=16 only if the timing budget permits. Matched L=20000/Vabs=1e7 controls at M=8,10 are complete (p=0.50..0.515) and M=12 is completing. Precision fits exclude archived M=4,6 because the vacancy regulator is not converged there.
 
 Combine with archived M=8,10,12 data. Acceptance requires a new crossing near the published SC value `p_q=0.50628` and a stable extrapolation when the largest width is added. Do not force agreement by changing the fit window after seeing the result.
 
 ### 2. BCC Anderson benchmark
 
-At `E=0`, scan box disorder near `W_c=20.85` using odd M values M=7,9,11,13 at L=20000, N=200. M=7 and M=9 are complete; M=11 and M=13 are queued. Two-step QR and batch size 50 are validated optimizations for the smaller widths; M=13 uses full QR as a conservative control.
+At `E=0`, scan box disorder near `W_c=20.85` using odd M values M=7,9,11,13 at L=20000, N=200. M=7 and M=9 are complete; M=11 is running on Spark (W=20.3 and 20.45 preserved; optimized positive-mode solver gives 598.6 s/point, 4.4x faster than the old 2641 s/point) and M=13 is queued. M=11 uses two-step QR and batch size 50; M=13 uses full QR (`qr_interval=1`) and batch size 25 as a conservative control.
 
 Acceptance: `W_c` within about 0.15 of 20.85 and `nu` consistent with 1.6 within the size/model uncertainty. This validates BCC geometry, bandwidth, disorder normalization, and FSS together.
 
@@ -48,7 +49,7 @@ Use moderate L and N for exploration, odd widths, and identical boundary conditi
 
 ### 4. BCC production measurement
 
-At the selected energy, use precision widths M=9,11,13,15, with M=7 retained only as a regulator diagnostic, `L` validated by doubling, `Vabs=1e7`, two-step QR, batch size 50, and at least 500 realizations per point for M=9,11,13 (N=200 is acceptable for the expensive M=15 width if the error remains subdominant).
+At the selected energy E=4.13, use precision widths M=9,11,13,15, with M=7 retained only as a regulator diagnostic, `L` validated by doubling, `Vabs=1e7`, two-step QR, and `--positive-modes`. T4 runs M=9,11,13 with N=500 and batch 50 (p=0.45..0.55); Spark runs M=15 with N=200 and batch 10 (p=0.45..0.55).
 
 Acceptance requires:
 
@@ -73,7 +74,7 @@ Acceptance requires:
 
 Both the Tesla T4 and DGX Spark are available. Launch GPU Python through the `LLM_chaos` interpreter symlink so process lists use the requested neutral name.
 
-New runs use `runs/llm_chaos_scan.py`, which stores deterministic per-point keys, configuration hashes, checkpoints, code commit, host, timestamps, and JAX version. Raw HDF5 outputs remain local/server-side; lightweight results and analysis configurations are committed.
+New runs use `runs/llm_chaos_scan.py`, which stores deterministic per-point keys, configuration hashes, checkpoints, code commit, host, timestamps, and JAX version. New production runs add `--positive-modes`, which stores only the N positive exponents per realization `(N_real, N)`; `gamma_min` remains index N-1 and existing analysis loaders support both layouts. Raw HDF5 outputs remain local/server-side; lightweight results and analysis configurations are committed.
 
 ## Manuscript status
 
