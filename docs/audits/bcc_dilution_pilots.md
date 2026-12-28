@@ -10,8 +10,11 @@ The crossing region is close to the classical BCC threshold p_c=0.24596. Taking 
 
 ## E=4.13t
 
-Pilot in progress. This energy matches the SC reduced energy E/(zt) and is expected to move the threshold farther above p_c, shortening the classical percolation length.
+The M=7,9 pilot is complete. There is one clean crossing at p=0.48193. The cubic two-width FSS gives p_q=0.4970, nu=1.18, chi2/dof=10.6, so the fit is not acceptable as a threshold measurement, but the raw crossing is coherent. The estimated p_q-p_c is about 0.25 and xi_perc/A~3.4, smaller than the widths. This is the better primary energy for production.
 
-## Decision rule
+## Production choice
 
-Use the completed pilots to choose the primary BCC production energy and fine p grid. Do not quote either pilot FSS value as p_q. Production requires at least M=7,9,11,13 and a clean, monotonic crossing region.
+- Primary: E=4.13t, precision widths M=9,11,13,15, L=20000, N=500 for M=9,11,13 and N=200 for M=15, fine p grid 0.45-0.55. M=7 is retained as a regulator diagnostic only.
+- Secondary: E=3.1t, M=9,11,13, L=20000, N=500, p=0.28-0.40, to test the low-energy/percolation-crossover region with larger widths.
+
+Do not quote either pilot FSS value as p_q. Production requires a clean, monotonic crossing region and stability under addition of M=11,13.

@@ -100,6 +100,8 @@ The finite onsite energy used for vacant sites is a numerical regulator and must
 
 Production dilution runs therefore use `Vabs=1e7`. Precision SC fits use M>=8 and precision BCC fits use M>=9 unless a larger-regulator check is performed. Archived M=4,6 dilution data are retained as historical diagnostics but are not used for asymptotic thresholds. At `Vabs=1e7`, SC M=8 classical and Householder QR agree to about `1e-6` relative in `gamma_min`.
 
+An independent review found that SC M=10 can drift by about 0.35% per decade in Vabs, more than M=8 at some points. This is treated as a first-class systematic: matched M=8,10,12 controls at L=20000/Vabs=1e7 and Vabs=1e8 repeats are queued, and archived Vabs=1e6 data will not be combined blindly with production data.
+
 ## 4. FSS analysis validation
 
 `src/fss_vp.py` profiles out all linear polynomial and correction coefficients. Only `(x_c, nu)` and optionally `y` are optimized. Tests recover known synthetic parameters, including a freely fitted irrelevant exponent when the size range and signal make it identifiable.

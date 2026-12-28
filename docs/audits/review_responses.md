@@ -34,6 +34,7 @@ Not applied:
 
 - Switching the Lyapunov observable from `<1/(M gamma_min)>` to `1/(M <gamma_min>)`. The former matches standard TMM practice and the archived data; the difference is small and will be documented rather than mixed silently.
 - Exact-deletion scattering solver. The finite-V regulator is being converged empirically at the production widths; M=4,6 SC and M=7 BCC are excluded from precision fits or receive explicit regulator checks.
+- SC regulator drift is treated as a first-class systematic. Matched L=20000/Vabs=1e7 controls at M=8,10,12 and Vabs=1e8 repeats are queued; M=14 production will not be combined blindly with archived Vabs=1e6/L=10000 data.
 
 ## M14 logging correction
 

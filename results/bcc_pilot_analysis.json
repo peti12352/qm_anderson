@@ -1,0 +1,1152 @@
+{
+  "generated_utc": "2026-12-28T01:31:10.355871+00:00",
+  "settings": {
+    "inputs": [
+      "data\\bcc_dilution_E3p1_pilot.h5",
+      "data\\bcc_dilution_E4p13_pilot.h5"
+    ],
+    "widths": null,
+    "window": null,
+    "poly_orders": [
+      2,
+      3
+    ],
+    "y_irrel": 2.8,
+    "nu_guess": 1.57,
+    "xc_guess": null,
+    "bootstrap": 200,
+    "seed": 20261227,
+    "classical_bcc_pc": 0.2459617,
+    "classical_3d_percolation_nu": 0.876
+  },
+  "missing": [],
+  "errors": [],
+  "files": [
+    {
+      "name": "bcc_dilution_E3p1_pilot.h5",
+      "path": "data\\bcc_dilution_E3p1_pilot.h5",
+      "metadata": {
+        "E": 3.1,
+        "L": 10000,
+        "M_list": [
+          7,
+          9
+        ],
+        "W": 0.0,
+        "absent_energy": 10000000.0,
+        "batch_size": 50,
+        "burn_in": 0,
+        "code_commit": "8b48a8e2f6bd80cc71be862de0e0aaf45d8c16ba",
+        "config_hash": "4d490793ca8bfbf05af063998dbb2056680903f2673cc38ec996aae2dd459ba1",
+        "finished_utc": "2026-12-28T00:50:59.458654+00:00",
+        "host": "x11",
+        "lattice": "bcc",
+        "n_real": 50,
+        "qr_interval": 2,
+        "qr_method": "auto",
+        "run_type": "dilution",
+        "seed": 20261227,
+        "started_utc": "2026-12-28T00:21:39.024926+00:00",
+        "t": 1.0,
+        "x_values": [
+          0.28,
+          0.32,
+          0.36,
+          0.4,
+          0.44,
+          0.48,
+          0.52
+        ]
+      },
+      "lattice": "bcc",
+      "run_type": "dilution",
+      "energy": 3.1,
+      "M_list": [
+        7,
+        9
+      ],
+      "selected_M": [
+        7,
+        9
+      ],
+      "p_grid": [
+        0.28,
+        0.32,
+        0.36,
+        0.4,
+        0.44,
+        0.48,
+        0.52
+      ],
+      "window": [
+        0.28,
+        0.52
+      ],
+      "analysis_p_grid": [
+        0.28,
+        0.32,
+        0.36,
+        0.4,
+        0.44,
+        0.48,
+        0.52
+      ],
+      "rows": [
+        {
+          "M": 7,
+          "p": 0.28,
+          "lambda_mean": 0.19089561612187292,
+          "lambda_stderr": 0.0004676365741936282,
+          "n_real": 50
+        },
+        {
+          "M": 7,
+          "p": 0.32,
+          "lambda_mean": 0.34380047834278615,
+          "lambda_stderr": 0.0010557949967304472,
+          "n_real": 50
+        },
+        {
+          "M": 7,
+          "p": 0.36,
+          "lambda_mean": 0.5929452283903212,
+          "lambda_stderr": 0.0018729516877991318,
+          "n_real": 50
+        },
+        {
+          "M": 7,
+          "p": 0.4,
+          "lambda_mean": 0.9841362725794229,
+          "lambda_stderr": 0.0035997974391894097,
+          "n_real": 50
+        },
+        {
+          "M": 7,
+          "p": 0.44,
+          "lambda_mean": 1.5839843439028523,
+          "lambda_stderr": 0.008581958697962785,
+          "n_real": 50
+        },
+        {
+          "M": 7,
+          "p": 0.48,
+          "lambda_mean": 2.3707212775515014,
+          "lambda_stderr": 0.011602595693657805,
+          "n_real": 50
+        },
+        {
+          "M": 7,
+          "p": 0.52,
+          "lambda_mean": 3.4981599350000754,
+          "lambda_stderr": 0.024641753039892248,
+          "n_real": 50
+        },
+        {
+          "M": 9,
+          "p": 0.28,
+          "lambda_mean": 0.19837478215862872,
+          "lambda_stderr": 0.000423489300827696,
+          "n_real": 50
+        },
+        {
+          "M": 9,
+          "p": 0.32,
+          "lambda_mean": 0.34326923078408844,
+          "lambda_stderr": 0.0008798084960596272,
+          "n_real": 50
+        },
+        {
+          "M": 9,
+          "p": 0.36,
+          "lambda_mean": 0.597242270210372,
+          "lambda_stderr": 0.00223406001882688,
+          "n_real": 50
+        },
+        {
+          "M": 9,
+          "p": 0.4,
+          "lambda_mean": 1.025770598594111,
+          "lambda_stderr": 0.0046851163645051114,
+          "n_real": 50
+        },
+        {
+          "M": 9,
+          "p": 0.44,
+          "lambda_mean": 1.7424253492999917,
+          "lambda_stderr": 0.011943837328073704,
+          "n_real": 50
+        },
+        {
+          "M": 9,
+          "p": 0.48,
+          "lambda_mean": 2.846470631304868,
+          "lambda_stderr": 0.023655670078380223,
+          "n_real": 50
+        },
+        {
+          "M": 9,
+          "p": 0.52,
+          "lambda_mean": 4.490292806113428,
+          "lambda_stderr": 0.05739624772109194,
+          "n_real": 50
+        }
+      ],
+      "analysis_rows": [
+        {
+          "M": 7,
+          "p": 0.28,
+          "lambda_mean": 0.19089561612187292,
+          "lambda_stderr": 0.0004676365741936282,
+          "n_real": 50
+        },
+        {
+          "M": 7,
+          "p": 0.32,
+          "lambda_mean": 0.34380047834278615,
+          "lambda_stderr": 0.0010557949967304472,
+          "n_real": 50
+        },
+        {
+          "M": 7,
+          "p": 0.36,
+          "lambda_mean": 0.5929452283903212,
+          "lambda_stderr": 0.0018729516877991318,
+          "n_real": 50
+        },
+        {
+          "M": 7,
+          "p": 0.4,
+          "lambda_mean": 0.9841362725794229,
+          "lambda_stderr": 0.0035997974391894097,
+          "n_real": 50
+        },
+        {
+          "M": 7,
+          "p": 0.44,
+          "lambda_mean": 1.5839843439028523,
+          "lambda_stderr": 0.008581958697962785,
+          "n_real": 50
+        },
+        {
+          "M": 7,
+          "p": 0.48,
+          "lambda_mean": 2.3707212775515014,
+          "lambda_stderr": 0.011602595693657805,
+          "n_real": 50
+        },
+        {
+          "M": 7,
+          "p": 0.52,
+          "lambda_mean": 3.4981599350000754,
+          "lambda_stderr": 0.024641753039892248,
+          "n_real": 50
+        },
+        {
+          "M": 9,
+          "p": 0.28,
+          "lambda_mean": 0.19837478215862872,
+          "lambda_stderr": 0.000423489300827696,
+          "n_real": 50
+        },
+        {
+          "M": 9,
+          "p": 0.32,
+          "lambda_mean": 0.34326923078408844,
+          "lambda_stderr": 0.0008798084960596272,
+          "n_real": 50
+        },
+        {
+          "M": 9,
+          "p": 0.36,
+          "lambda_mean": 0.597242270210372,
+          "lambda_stderr": 0.00223406001882688,
+          "n_real": 50
+        },
+        {
+          "M": 9,
+          "p": 0.4,
+          "lambda_mean": 1.025770598594111,
+          "lambda_stderr": 0.0046851163645051114,
+          "n_real": 50
+        },
+        {
+          "M": 9,
+          "p": 0.44,
+          "lambda_mean": 1.7424253492999917,
+          "lambda_stderr": 0.011943837328073704,
+          "n_real": 50
+        },
+        {
+          "M": 9,
+          "p": 0.48,
+          "lambda_mean": 2.846470631304868,
+          "lambda_stderr": 0.023655670078380223,
+          "n_real": 50
+        },
+        {
+          "M": 9,
+          "p": 0.52,
+          "lambda_mean": 4.490292806113428,
+          "lambda_stderr": 0.05739624772109194,
+          "n_real": 50
+        }
+      ],
+      "crossings": [
+        {
+          "pair": [
+            7,
+            9
+          ],
+          "adjacent_width": true,
+          "x": 0.31734721533480253,
+          "bracket": [
+            0.28,
+            0.32
+          ],
+          "kind": "sign_change",
+          "slope": 0.20026033988633796
+        },
+        {
+          "pair": [
+            7,
+            9
+          ],
+          "adjacent_width": true,
+          "x": 0.32440112443165453,
+          "bracket": [
+            0.32,
+            0.36
+          ],
+          "kind": "sign_change",
+          "slope": -0.1207072344687144
+        }
+      ],
+      "crossing_summary": {
+        "all": {
+          "n": 2,
+          "median": 0.32087416988322853,
+          "min": 0.31734721533480253,
+          "max": 0.32440112443165453,
+          "spread": 0.007053909096851996
+        },
+        "adjacent": {
+          "n": 2,
+          "median": 0.32087416988322853,
+          "min": 0.31734721533480253,
+          "max": 0.32440112443165453,
+          "spread": 0.007053909096851996
+        }
+      },
+      "fss": {
+        "2": {
+          "poly_order": 2,
+          "y_irrel": 2.8,
+          "fit_y_irrel": false,
+          "n_corrections": 1,
+          "n_widths": 2,
+          "n_data": 14,
+          "n_params": 6,
+          "window": [
+            0.28,
+            0.52
+          ],
+          "status": "ok",
+          "x_c_guess": 0.32087416988322853,
+          "x_c": 0.3587127090485503,
+          "nu": 2.9999999999999973,
+          "b": -8.128730100634195,
+          "b_err": 0.41576562929663013,
+          "coeffs": [
+            0.6330284551754647,
+            1.6069129240266018,
+            1.5233734198851094
+          ],
+          "chi2": 1767.174743782738,
+          "dof": 8,
+          "chi2_dof": 220.89684297284225,
+          "converged": true,
+          "at_window_boundary": false,
+          "bootstrap": {
+            "method": "raw_realization",
+            "requested": 200,
+            "used": 200,
+            "seed": 20261261,
+            "x_c_std": 0.002961172197585093,
+            "nu_std": 4.201811799107141e-15,
+            "x_c_interval_68": [
+              0.35566155607232464,
+              0.36154139359810855
+            ],
+            "nu_interval_68": [
+              2.9999999999999996,
+              2.9999999999999996
+            ],
+            "x_c_interval_95": [
+              0.3528892333044729,
+              0.363975876634267
+            ],
+            "nu_interval_95": [
+              2.9999999999999925,
+              2.9999999999999996
+            ],
+            "corr_x_c_nu": -0.009218001648697398
+          },
+          "warnings": [
+            "VP FSS chi2/dof=220.897; model/window may be inadequate"
+          ],
+          "caveats": [
+            "Finite-size pilot diagnostic only; no asymptotic quantum threshold is claimed.",
+            "With only two widths, p_c, nu, and the correction amplitude have insufficient leverage and can trade off; b and p_q/nu are not asymptotic determinations.",
+            "chi2/dof > 5 indicates an inadequate model or fit window."
+          ]
+        },
+        "3": {
+          "poly_order": 3,
+          "y_irrel": 2.8,
+          "fit_y_irrel": false,
+          "n_corrections": 1,
+          "n_widths": 2,
+          "n_data": 14,
+          "n_params": 7,
+          "window": [
+            0.28,
+            0.52
+          ],
+          "status": "ok",
+          "x_c_guess": 0.32087416988322853,
+          "x_c": 0.4156416608368804,
+          "nu": 1.2397394770133954,
+          "b": -41.65478257615078,
+          "b_err": 2.689164136612187,
+          "coeffs": [
+            1.3657595063887267,
+            1.2047138544152831,
+            0.4900927953164825,
+            0.08085186686358761
+          ],
+          "chi2": 17.90685405258443,
+          "dof": 7,
+          "chi2_dof": 2.558122007512061,
+          "converged": true,
+          "at_window_boundary": false,
+          "bootstrap": {
+            "method": "raw_realization",
+            "requested": 200,
+            "used": 200,
+            "seed": 20261278,
+            "x_c_std": 0.0025907502645383567,
+            "nu_std": 0.058976260320024156,
+            "x_c_interval_68": [
+              0.41340140821854987,
+              0.4181499483601688
+            ],
+            "nu_interval_68": [
+              1.1859907728234123,
+              1.2961181633363508
+            ],
+            "x_c_interval_95": [
+              0.4104855779730002,
+              0.42086465865154193
+            ],
+            "nu_interval_95": [
+              1.1358503035901502,
+              1.374195801797231
+            ],
+            "corr_x_c_nu": -0.6916343167347753
+          },
+          "warnings": [],
+          "caveats": [
+            "Finite-size pilot diagnostic only; no asymptotic quantum threshold is claimed.",
+            "With only two widths, p_c, nu, and the correction amplitude have insufficient leverage and can trade off; b and p_q/nu are not asymptotic determinations."
+          ]
+        }
+      },
+      "percolation_comparison": {
+        "status": "ok",
+        "primary": {
+          "p_q_diagnostic": 0.4156416608368804,
+          "delta_p": 0.16967996083688042,
+          "xi_perc_over_A": 4.7298093294347066,
+          "xi_perc_over_A_over_M_min": 0.6756870470621009,
+          "xi_perc_over_A_over_M_max": 0.5255343699371896,
+          "source": "vp_order_3",
+          "classical_pc": 0.2459617,
+          "classical_nu_perc": 0.876,
+          "formula": "xi_perc = A * abs(p_q - p_c)^(-nu_perc)",
+          "amplitude_note": "xi_perc_over_A uses A=1 and is not an absolute length; the nonuniversal amplitude A must be known for comparison to M.",
+          "caveat": "This p_q is a finite-size pilot diagnostic, not an asymptotic BCC quantum-percolation threshold.",
+          "interpretation": "With A=1, xi_perc is smaller than the smallest width (ratio=0.676); this does not by itself validate the asymptotic regime because A is unknown."
+        },
+        "by_polynomial_order": {
+          "2": {
+            "p_q_diagnostic": 0.3587127090485503,
+            "delta_p": 0.11275100904855029,
+            "xi_perc_over_A": 6.766163639708105,
+            "xi_perc_over_A_over_M_min": 0.9665948056725864,
+            "xi_perc_over_A_over_M_max": 0.7517959599675672
+          },
+          "3": {
+            "p_q_diagnostic": 0.4156416608368804,
+            "delta_p": 0.16967996083688042,
+            "xi_perc_over_A": 4.7298093294347066,
+            "xi_perc_over_A_over_M_min": 0.6756870470621009,
+            "xi_perc_over_A_over_M_max": 0.5255343699371896
+          }
+        }
+      }
+    },
+    {
+      "name": "bcc_dilution_E4p13_pilot.h5",
+      "path": "data\\bcc_dilution_E4p13_pilot.h5",
+      "metadata": {
+        "E": 4.13,
+        "L": 10000,
+        "M_list": [
+          7,
+          9
+        ],
+        "W": 0.0,
+        "absent_energy": 10000000.0,
+        "batch_size": 50,
+        "burn_in": 0,
+        "code_commit": "8b48a8e2f6bd80cc71be862de0e0aaf45d8c16ba",
+        "config_hash": "cc9eefdcc88473f8c2ebc413c03f5173e7cbd3160ed4c4ec85c9e7ae7e8d5c14",
+        "finished_utc": "2026-12-28T01:20:18.399200+00:00",
+        "host": "x11",
+        "lattice": "bcc",
+        "n_real": 50,
+        "qr_interval": 2,
+        "qr_method": "auto",
+        "run_type": "dilution",
+        "seed": 20261227,
+        "started_utc": "2026-12-28T00:51:00.941780+00:00",
+        "t": 1.0,
+        "x_values": [
+          0.36,
+          0.4,
+          0.44,
+          0.48,
+          0.52,
+          0.56,
+          0.6
+        ]
+      },
+      "lattice": "bcc",
+      "run_type": "dilution",
+      "energy": 4.13,
+      "M_list": [
+        7,
+        9
+      ],
+      "selected_M": [
+        7,
+        9
+      ],
+      "p_grid": [
+        0.36,
+        0.4,
+        0.44,
+        0.48,
+        0.52,
+        0.56,
+        0.6
+      ],
+      "window": [
+        0.36,
+        0.6
+      ],
+      "analysis_p_grid": [
+        0.36,
+        0.4,
+        0.44,
+        0.48,
+        0.52,
+        0.56,
+        0.6
+      ],
+      "rows": [
+        {
+          "M": 7,
+          "p": 0.36,
+          "lambda_mean": 0.20733146315856626,
+          "lambda_stderr": 0.00033639575976170084,
+          "n_real": 50
+        },
+        {
+          "M": 7,
+          "p": 0.4,
+          "lambda_mean": 0.3155911973290157,
+          "lambda_stderr": 0.0005313475849961305,
+          "n_real": 50
+        },
+        {
+          "M": 7,
+          "p": 0.44,
+          "lambda_mean": 0.4949280720471691,
+          "lambda_stderr": 0.0012204447592208444,
+          "n_real": 50
+        },
+        {
+          "M": 7,
+          "p": 0.48,
+          "lambda_mean": 0.7899963360654102,
+          "lambda_stderr": 0.0024545362623597643,
+          "n_real": 50
+        },
+        {
+          "M": 7,
+          "p": 0.52,
+          "lambda_mean": 1.2562270341462567,
+          "lambda_stderr": 0.0066097609569736515,
+          "n_real": 50
+        },
+        {
+          "M": 7,
+          "p": 0.56,
+          "lambda_mean": 1.9499438456154012,
+          "lambda_stderr": 0.010311518531374379,
+          "n_real": 50
+        },
+        {
+          "M": 7,
+          "p": 0.6,
+          "lambda_mean": 3.016255267133677,
+          "lambda_stderr": 0.02088306883602103,
+          "n_real": 50
+        },
+        {
+          "M": 9,
+          "p": 0.36,
+          "lambda_mean": 0.17531001257171064,
+          "lambda_stderr": 0.00030515508792106733,
+          "n_real": 50
+        },
+        {
+          "M": 9,
+          "p": 0.4,
+          "lambda_mean": 0.2754290191472702,
+          "lambda_stderr": 0.000475015659872223,
+          "n_real": 50
+        },
+        {
+          "M": 9,
+          "p": 0.44,
+          "lambda_mean": 0.45487782600222487,
+          "lambda_stderr": 0.0013102040048841386,
+          "n_real": 50
+        },
+        {
+          "M": 9,
+          "p": 0.48,
+          "lambda_mean": 0.7838160666118453,
+          "lambda_stderr": 0.003518860775400381,
+          "n_real": 50
+        },
+        {
+          "M": 9,
+          "p": 0.52,
+          "lambda_mean": 1.3779337892859216,
+          "lambda_stderr": 0.007922761036055812,
+          "n_real": 50
+        },
+        {
+          "M": 9,
+          "p": 0.56,
+          "lambda_mean": 2.3156383985936273,
+          "lambda_stderr": 0.013467638662259826,
+          "n_real": 50
+        },
+        {
+          "M": 9,
+          "p": 0.6,
+          "lambda_mean": 3.7178136275161084,
+          "lambda_stderr": 0.03643782526198501,
+          "n_real": 50
+        }
+      ],
+      "analysis_rows": [
+        {
+          "M": 7,
+          "p": 0.36,
+          "lambda_mean": 0.20733146315856626,
+          "lambda_stderr": 0.00033639575976170084,
+          "n_real": 50
+        },
+        {
+          "M": 7,
+          "p": 0.4,
+          "lambda_mean": 0.3155911973290157,
+          "lambda_stderr": 0.0005313475849961305,
+          "n_real": 50
+        },
+        {
+          "M": 7,
+          "p": 0.44,
+          "lambda_mean": 0.4949280720471691,
+          "lambda_stderr": 0.0012204447592208444,
+          "n_real": 50
+        },
+        {
+          "M": 7,
+          "p": 0.48,
+          "lambda_mean": 0.7899963360654102,
+          "lambda_stderr": 0.0024545362623597643,
+          "n_real": 50
+        },
+        {
+          "M": 7,
+          "p": 0.52,
+          "lambda_mean": 1.2562270341462567,
+          "lambda_stderr": 0.0066097609569736515,
+          "n_real": 50
+        },
+        {
+          "M": 7,
+          "p": 0.56,
+          "lambda_mean": 1.9499438456154012,
+          "lambda_stderr": 0.010311518531374379,
+          "n_real": 50
+        },
+        {
+          "M": 7,
+          "p": 0.6,
+          "lambda_mean": 3.016255267133677,
+          "lambda_stderr": 0.02088306883602103,
+          "n_real": 50
+        },
+        {
+          "M": 9,
+          "p": 0.36,
+          "lambda_mean": 0.17531001257171064,
+          "lambda_stderr": 0.00030515508792106733,
+          "n_real": 50
+        },
+        {
+          "M": 9,
+          "p": 0.4,
+          "lambda_mean": 0.2754290191472702,
+          "lambda_stderr": 0.000475015659872223,
+          "n_real": 50
+        },
+        {
+          "M": 9,
+          "p": 0.44,
+          "lambda_mean": 0.45487782600222487,
+          "lambda_stderr": 0.0013102040048841386,
+          "n_real": 50
+        },
+        {
+          "M": 9,
+          "p": 0.48,
+          "lambda_mean": 0.7838160666118453,
+          "lambda_stderr": 0.003518860775400381,
+          "n_real": 50
+        },
+        {
+          "M": 9,
+          "p": 0.52,
+          "lambda_mean": 1.3779337892859216,
+          "lambda_stderr": 0.007922761036055812,
+          "n_real": 50
+        },
+        {
+          "M": 9,
+          "p": 0.56,
+          "lambda_mean": 2.3156383985936273,
+          "lambda_stderr": 0.013467638662259826,
+          "n_real": 50
+        },
+        {
+          "M": 9,
+          "p": 0.6,
+          "lambda_mean": 3.7178136275161084,
+          "lambda_stderr": 0.03643782526198501,
+          "n_real": 50
+        }
+      ],
+      "crossings": [
+        {
+          "pair": [
+            7,
+            9
+          ],
+          "adjacent_width": true,
+          "x": 0.48193304034501466,
+          "bracket": [
+            0.48,
+            0.52
+          ],
+          "kind": "sign_change",
+          "slope": -3.197175614830741
+        }
+      ],
+      "crossing_summary": {
+        "all": {
+          "n": 1,
+          "median": 0.48193304034501466,
+          "min": 0.48193304034501466,
+          "max": 0.48193304034501466,
+          "spread": 0.0
+        },
+        "adjacent": {
+          "n": 1,
+          "median": 0.48193304034501466,
+          "min": 0.48193304034501466,
+          "max": 0.48193304034501466,
+          "spread": 0.0
+        }
+      },
+      "fss": {
+        "2": {
+          "poly_order": 2,
+          "y_irrel": 2.8,
+          "fit_y_irrel": false,
+          "n_corrections": 1,
+          "n_widths": 2,
+          "n_data": 14,
+          "n_params": 6,
+          "window": [
+            0.36,
+            0.6
+          ],
+          "status": "ok",
+          "x_c_guess": 0.48193304034501466,
+          "x_c": 0.4377720751118651,
+          "nu": 2.6382078587245097,
+          "b": 11.928330084293242,
+          "b_err": 0.32208334711257147,
+          "coeffs": [
+            0.4484076480855076,
+            1.3422025536975886,
+            1.5062240477017412
+          ],
+          "chi2": 4696.262192017602,
+          "dof": 8,
+          "chi2_dof": 587.0327740022002,
+          "converged": true,
+          "at_window_boundary": false,
+          "bootstrap": {
+            "method": "raw_realization",
+            "requested": 200,
+            "used": 200,
+            "seed": 20262270,
+            "x_c_std": 0.0020310165300415515,
+            "nu_std": 0.11818218634911383,
+            "x_c_interval_68": [
+              0.435959329969509,
+              0.439696247436221
+            ],
+            "nu_interval_68": [
+              2.5180566232090222,
+              2.7310730137266743
+            ],
+            "x_c_interval_95": [
+              0.43324479753207834,
+              0.44139178534938095
+            ],
+            "nu_interval_95": [
+              2.40904754161174,
+              2.8607560625798865
+            ],
+            "corr_x_c_nu": -0.2875114581716568
+          },
+          "warnings": [
+            "VP FSS chi2/dof=587.033; model/window may be inadequate"
+          ],
+          "caveats": [
+            "Finite-size pilot diagnostic only; no asymptotic quantum threshold is claimed.",
+            "With only two widths, p_c, nu, and the correction amplitude have insufficient leverage and can trade off; b and p_q/nu are not asymptotic determinations.",
+            "chi2/dof > 5 indicates an inadequate model or fit window."
+          ]
+        },
+        "3": {
+          "poly_order": 3,
+          "y_irrel": 2.8,
+          "fit_y_irrel": false,
+          "n_corrections": 1,
+          "n_widths": 2,
+          "n_data": 14,
+          "n_params": 7,
+          "window": [
+            0.36,
+            0.6
+          ],
+          "status": "ok",
+          "x_c_guess": 0.48193304034501466,
+          "x_c": 0.49704335331199795,
+          "nu": 1.1775445680047374,
+          "b": -13.766870749171567,
+          "b_err": 1.1711352706258071,
+          "coeffs": [
+            1.0351758398022881,
+            1.0856853188360498,
+            0.5346881698324283,
+            0.10499011441353906
+          ],
+          "chi2": 74.42446289570627,
+          "dof": 7,
+          "chi2_dof": 10.632066127958039,
+          "converged": true,
+          "at_window_boundary": false,
+          "bootstrap": {
+            "method": "raw_realization",
+            "requested": 200,
+            "used": 200,
+            "seed": 20262287,
+            "x_c_std": 0.0015478774022153116,
+            "nu_std": 0.03819731205537542,
+            "x_c_interval_68": [
+              0.4955030357632902,
+              0.4983221798181537
+            ],
+            "nu_interval_68": [
+              1.1453255420118007,
+              1.2166232314550864
+            ],
+            "x_c_interval_95": [
+              0.49378555851471817,
+              0.49981187564047025
+            ],
+            "nu_interval_95": [
+              1.104134726630792,
+              1.2522868812490082
+            ],
+            "corr_x_c_nu": -0.3441302820348556
+          },
+          "warnings": [
+            "VP FSS chi2/dof=10.632; model/window may be inadequate"
+          ],
+          "caveats": [
+            "Finite-size pilot diagnostic only; no asymptotic quantum threshold is claimed.",
+            "With only two widths, p_c, nu, and the correction amplitude have insufficient leverage and can trade off; b and p_q/nu are not asymptotic determinations.",
+            "chi2/dof > 5 indicates an inadequate model or fit window."
+          ]
+        }
+      },
+      "percolation_comparison": {
+        "status": "ok",
+        "primary": {
+          "p_q_diagnostic": 0.49704335331199795,
+          "delta_p": 0.25108165331199794,
+          "xi_perc_over_A": 3.355537354047743,
+          "xi_perc_over_A_over_M_min": 0.4793624791496776,
+          "xi_perc_over_A_over_M_max": 0.37283748378308257,
+          "source": "vp_order_3",
+          "classical_pc": 0.2459617,
+          "classical_nu_perc": 0.876,
+          "formula": "xi_perc = A * abs(p_q - p_c)^(-nu_perc)",
+          "amplitude_note": "xi_perc_over_A uses A=1 and is not an absolute length; the nonuniversal amplitude A must be known for comparison to M.",
+          "caveat": "This p_q is a finite-size pilot diagnostic, not an asymptotic BCC quantum-percolation threshold.",
+          "interpretation": "With A=1, xi_perc is smaller than the smallest width (ratio=0.479); this does not by itself validate the asymptotic regime because A is unknown."
+        },
+        "by_polynomial_order": {
+          "2": {
+            "p_q_diagnostic": 0.4377720751118651,
+            "delta_p": 0.1918103751118651,
+            "xi_perc_over_A": 4.248191103197631,
+            "xi_perc_over_A_over_M_min": 0.6068844433139473,
+            "xi_perc_over_A_over_M_max": 0.4720212336886257
+          },
+          "3": {
+            "p_q_diagnostic": 0.49704335331199795,
+            "delta_p": 0.25108165331199794,
+            "xi_perc_over_A": 3.355537354047743,
+            "xi_perc_over_A_over_M_min": 0.4793624791496776,
+            "xi_perc_over_A_over_M_max": 0.37283748378308257
+          }
+        }
+      }
+    }
+  ],
+  "energy_comparison": {
+    "status": "ok",
+    "direction": "higher_E_minus_lower_E",
+    "low_file": "bcc_dilution_E3p1_pilot.h5",
+    "high_file": "bcc_dilution_E4p13_pilot.h5",
+    "low_label": "E=3.1",
+    "high_label": "E=4.13",
+    "low_energy": 3.1,
+    "high_energy": 4.13,
+    "low_window": [
+      0.28,
+      0.52
+    ],
+    "high_window": [
+      0.36,
+      0.6
+    ],
+    "same_window": false,
+    "low_selected_M": [
+      7,
+      9
+    ],
+    "high_selected_M": [
+      7,
+      9
+    ],
+    "same_energy": false,
+    "lambda_comparison": {
+      "status": "ok",
+      "n_common_points": 10,
+      "mean_abs_delta": 1.3600707896581554,
+      "max_abs_delta": 3.112359016827506,
+      "max_abs_delta_point": {
+        "M": 9,
+        "p": 0.52,
+        "low_mean": 4.490292806113428,
+        "high_mean": 1.3779337892859216,
+        "delta": -3.112359016827506,
+        "quadrature_stderr": 0.05794048148656858
+      },
+      "points": [
+        {
+          "M": 7,
+          "p": 0.36,
+          "low_mean": 0.5929452283903212,
+          "high_mean": 0.20733146315856626,
+          "delta": -0.3856137652317549,
+          "quadrature_stderr": 0.0019029214728977306
+        },
+        {
+          "M": 7,
+          "p": 0.4,
+          "low_mean": 0.9841362725794229,
+          "high_mean": 0.3155911973290157,
+          "delta": -0.6685450752504072,
+          "quadrature_stderr": 0.003638800882059343
+        },
+        {
+          "M": 7,
+          "p": 0.44,
+          "low_mean": 1.5839843439028523,
+          "high_mean": 0.4949280720471691,
+          "delta": -1.089056271855683,
+          "quadrature_stderr": 0.008668304361514351
+        },
+        {
+          "M": 7,
+          "p": 0.48,
+          "low_mean": 2.3707212775515014,
+          "high_mean": 0.7899963360654102,
+          "delta": -1.5807249414860913,
+          "quadrature_stderr": 0.011859383419627079
+        },
+        {
+          "M": 7,
+          "p": 0.52,
+          "low_mean": 3.4981599350000754,
+          "high_mean": 1.2562270341462567,
+          "delta": -2.2419329008538185,
+          "quadrature_stderr": 0.025512838587412653
+        },
+        {
+          "M": 9,
+          "p": 0.36,
+          "low_mean": 0.597242270210372,
+          "high_mean": 0.17531001257171064,
+          "delta": -0.4219322576386614,
+          "quadrature_stderr": 0.002254804602488844
+        },
+        {
+          "M": 9,
+          "p": 0.4,
+          "low_mean": 1.025770598594111,
+          "high_mean": 0.2754290191472702,
+          "delta": -0.7503415794468409,
+          "quadrature_stderr": 0.004709135294942951
+        },
+        {
+          "M": 9,
+          "p": 0.44,
+          "low_mean": 1.7424253492999917,
+          "high_mean": 0.45487782600222487,
+          "delta": -1.287547523297767,
+          "quadrature_stderr": 0.01201548520260007
+        },
+        {
+          "M": 9,
+          "p": 0.48,
+          "low_mean": 2.846470631304868,
+          "high_mean": 0.7838160666118453,
+          "delta": -2.0626545646930228,
+          "quadrature_stderr": 0.02391595927438046
+        },
+        {
+          "M": 9,
+          "p": 0.52,
+          "low_mean": 4.490292806113428,
+          "high_mean": 1.3779337892859216,
+          "delta": -3.112359016827506,
+          "quadrature_stderr": 0.05794048148656858
+        }
+      ],
+      "error_note": "Quadrature stderr assumes independent realizations; equal scan seeds can induce common-random-number correlations."
+    },
+    "crossing_comparison": [
+      {
+        "pair": [
+          7,
+          9
+        ],
+        "low_crossings": [
+          0.31734721533480253,
+          0.32440112443165453
+        ],
+        "high_crossings": [
+          0.48193304034501466
+        ],
+        "low_median": 0.32087416988322853,
+        "high_median": 0.48193304034501466,
+        "delta_median": 0.16105887046178613
+      }
+    ],
+    "fss_comparison": [
+      {
+        "poly_order": 2,
+        "low_x_c": 0.3587127090485503,
+        "high_x_c": 0.4377720751118651,
+        "delta_x_c": 0.07905936606331482,
+        "low_nu": 2.9999999999999973,
+        "high_nu": 2.6382078587245097,
+        "delta_nu": -0.36179214127548764,
+        "low_chi2_dof": 220.89684297284225,
+        "high_chi2_dof": 587.0327740022002,
+        "delta_chi2_dof": 366.13593102935795,
+        "low_x_c_bootstrap_std": 0.002961172197585093,
+        "high_x_c_bootstrap_std": 0.0020310165300415515
+      },
+      {
+        "poly_order": 3,
+        "low_x_c": 0.4156416608368804,
+        "high_x_c": 0.49704335331199795,
+        "delta_x_c": 0.08140169247511753,
+        "low_nu": 1.2397394770133954,
+        "high_nu": 1.1775445680047374,
+        "delta_nu": -0.062194909008657984,
+        "low_chi2_dof": 2.558122007512061,
+        "high_chi2_dof": 10.632066127958039,
+        "delta_chi2_dof": 8.073944120445978,
+        "low_x_c_bootstrap_std": 0.0025907502645383567,
+        "high_x_c_bootstrap_std": 0.0015478774022153116
+      }
+    ],
+    "primary_p_q_comparison": {
+      "low_source": "vp_order_3",
+      "high_source": "vp_order_3",
+      "low_p_q_diagnostic": 0.4156416608368804,
+      "high_p_q_diagnostic": 0.49704335331199795,
+      "delta_p_q_diagnostic": 0.08140169247511753,
+      "low_delta_p_from_classical_pc": 0.16967996083688042,
+      "high_delta_p_from_classical_pc": 0.25108165331199794,
+      "delta_delta_p": 0.08140169247511753
+    },
+    "note": "Energy differences are central-value diagnostics. No asymptotic threshold or significance claim is made from pilot widths."
+  },
+  "notes": [
+    "Crossings are linear interpolations of stored Lambda_M means over the selected range.",
+    "VP fits use fixed y=2.8 and one additive M^-y correction by default.",
+    "Bootstrap errors, when enabled, resample raw realizations rather than adding Gaussian noise.",
+    "Small-width p_q values are finite-size diagnostics, not asymptotic threshold measurements."
+  ],
+  "status": "ok"
+}

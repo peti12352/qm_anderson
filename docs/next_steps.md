@@ -8,7 +8,8 @@ Updated 27 December 2026 after the independent data, manuscript, literature, and
 - The archived SC Anderson data are usable. With the literature-motivated correction exponent `y=2.8`, the quartic fit gives `W_c=16.47965`, `nu=1.57258`, `chi2/dof=2.651`. The legacy `y=1.12` fit is model-dependent and should not be the default.
 - The archived SC dilution data are pilot data only. Crossings are `0.482239` (M=8,10) and `0.502232` (M=10,12); the two-width `p_q=0.51670` is not a controlled measurement.
 - `data/sc_dilution.h5` is an exact duplicate of `data/sc_dilution_E3p1.h5`, not an E=0 dataset. No genuine archived E=0 dilution file exists. The BCC Anderson pilot is new and is not an archived dilution result.
-- No BCC dilution simulation has been run. The BCC Anderson pilot (M=5,7,9, L=10000, N=100) gives `W_c=20.65 +/- 0.10`, `nu=1.75 +/- 0.15` (cubic, y=2.8), a provisional pass against `20.85`, `1.61`. M=9 production is active and M=11 is queued at L=20000, N=200.
+- BCC Anderson M=7,9 production at L=20000 is complete, but two-width FSS is not identifiable. M=11 and M=13 are queued to complete the four-width benchmark.
+- BCC dilution pilots are complete. E=3.1 shows two close M=7,9 crossings near p=0.32 and likely percolation-crossover contamination. E=4.13 has one clean crossing at p=0.48193 and is selected as the primary production energy; E=3.1 is retained as a secondary, larger-width study.
 
 Details: `docs/audits/archived_data_audit.md`, `docs/audits/manuscript_physics_audit.md`, and `docs/audits/solver_validation.md`.
 
@@ -47,7 +48,7 @@ Use moderate L and N for exploration, odd widths, and identical boundary conditi
 
 ### 4. BCC production measurement
 
-At the selected energy, use four odd widths M=7,9,11,13, with M=7 receiving an explicit Vabs=1e8 regulator check, `L` validated by doubling, `Vabs=1e7`, two-step QR, batch size 50, and at least 500 realizations per point (more near the threshold if needed).
+At the selected energy, use precision widths M=9,11,13,15, with M=7 retained only as a regulator diagnostic, `L` validated by doubling, `Vabs=1e7`, two-step QR, batch size 50, and at least 500 realizations per point for M=9,11,13 (N=200 is acceptable for the expensive M=15 width if the error remains subdominant).
 
 Acceptance requires:
 
