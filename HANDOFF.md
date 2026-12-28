@@ -58,7 +58,7 @@ python analysis/analyze_bcc_anderson.py data/bcc_anderson_M7_L20000.h5 data/bcc_
 python analysis/fss_analysis.py
 ```
 
-Use `src/fss_vp.py`, raw-realization bootstrap, and report the y/order/window envelope. Do not quote two-width fits.
+Use `src/fss_vp.py`, raw-realization bootstrap, and report the y/order/window envelope. Do not quote two-width fits. Pull remote HDF5 files with `python scripts/pull_h5.py HOST REMOTE_PATH LOCAL_PATH` if scp is flaky.
 
 ## Known systematics
 
