@@ -131,6 +131,7 @@ production.
 ```bash
 python analysis/analyze_sc_size_convergence.py --bootstrap 200 --output results/sc_size_convergence.json
 python analysis/analyze_bcc_pilots.py --bootstrap 300 --output results/bcc_pilot_analysis.json
+python analysis/analyze_bcc_dilution.py --input data/bcc_dilution_E4p13_M9M11M13.h5 --input data/bcc_dilution_E4p13_M15.h5 --bootstrap 200 --crossing-bootstrap 200 --output results/bcc_dilution_E4p13_production.json
 python analysis/analyze_bcc_anderson.py data/bcc_anderson_M7_L20000.h5 data/bcc_anderson_M9_L20000.h5 data/bcc_anderson_M11_L20000.h5 data/bcc_anderson_M13_L20000.h5 --bootstrap 300 --y 2.8 --orders 2,3,4
 python analysis/fss_analysis.py
 python analysis/plot_results.py data/sc_benchmark.h5 --widths 4,6,8,10 --window 15 18.5 --guess 16.5 --y 2.8 --order 4 --xlabel "Disorder $W/t$" --xc-label W_c --output figures/validation/sc_anderson

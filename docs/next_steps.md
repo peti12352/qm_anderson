@@ -49,7 +49,7 @@ Use moderate L and N for exploration, odd widths, and identical boundary conditi
 
 ### 4. BCC production measurement
 
-At the selected energy E=4.13, use precision widths M=9,11,13,15, with M=7 retained only as a regulator diagnostic, `L` validated by doubling, `Vabs=1e7`, two-step QR, and `--positive-modes`. T4 runs M=9,11,13 with N=500 and batch 50 (p=0.45..0.55); Spark runs M=15 with N=200 and batch 10 (p=0.45..0.55).
+At the selected energy E=4.13, use precision widths M=9,11,13,15, with M=7 retained only as a regulator diagnostic, `L` validated by doubling, `Vabs=1e7`, two-step QR, and `--positive-modes`. T4 runs M=9,11,13 with N=500 and batch 50 (p=0.45..0.55); Spark runs M=15 with N=200 and batch 10 (p=0.45..0.55). Combine the resulting files with `analysis/analyze_bcc_dilution.py --input ...` (explicit inputs; it rejects conflicting duplicate `(M, p)` points and reports crossings, cumulative-width FSS fits, and raw-realization bootstrap intervals).
 
 Acceptance requires:
 
