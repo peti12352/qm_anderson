@@ -32,10 +32,11 @@ Log: `results/spark_optimized_campaign.log`; wrapper PID `3951108`; active
    HDF5 pulled locally as `data/bcc_anderson_M11_L20000.h5`
    (SHA256 `f9f666d4d76b8db1db3aa348b2a696334febc5cb95a9e1c26e260a45272fb5e8`).
 2. **Active: BCC Anderson M=13**, E=0, L=20000, N=200, batch=25, qr_interval=1
-   (full-QR control), `--positive-modes`, W=20.3..21.5. 2/9 points complete:
-   W=20.3 `1.25070419 +/- 0.00232218` (2588.5 s), W=20.45
-   `1.21577680 +/- 0.00225725` (2588.1 s); ~2588 s/point, remaining 7 points
-   expected ~5 h (finish ~23:30 UTC). Checkpoints W000/W001 on remote.
+   (full-QR control), `--positive-modes`, W=20.3..21.5. 5/9 points complete:
+   W=20.3 `1.25070419 +/- 0.00232218`, 20.45 `1.21577680 +/- 0.00225725`,
+   20.6 `1.18286528 +/- 0.00237182`, 20.75 `1.14862648 +/- 0.00211818`,
+   20.9 `1.12015509 +/- 0.00208198`; 2588.1 s/point, remaining 4 points
+   expected ~2.9 h (finish ~23:35 UTC). Checkpoints W000..W004 on remote.
 3. **Queued: BCC dilution E=4.13 M=15**, L=20000, N=200, batch=10,
    qr_interval=2, `--positive-modes`, p=0.45..0.55 in steps of 0.01.
 
@@ -55,9 +56,9 @@ Log: `results/x11_optimized_campaign.log`; wrapper PID `1802744`; active
    matched points are +0.16% to +0.62% above archived L=10000 inputs; the
    matched M=10-M=12 crossing is 0.50107 versus 0.50209 archived.
 2. **Active: SC M=14 dilution production**, E=3.1, L=20000, N=500, batch=25,
-   qr_interval=2, `--positive-modes`, 13 points p=0.48..0.54; first point
-   p=0.48 running since 17:23 UTC (no checkpoint yet at 18:55 UTC; expected
-   ~2 h/point).
+   qr_interval=2, `--positive-modes`, 13 points p=0.48..0.54. First point
+   p=0.48 complete (`Lambda=0.37819354 +/- 0.00029950`, 12015.4 s = 3.34 h);
+   checkpoint p000 saved. Remaining 12 points projected ~40 h total.
 3. **Queued: BCC dilution E=4.13 production**, M=9,11,13, L=20000, N=500,
    batch=50, qr_interval=2, `--positive-modes`, p=0.45..0.55 (21 points).
 

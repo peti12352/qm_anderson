@@ -84,9 +84,8 @@ Runner script: `scripts/run_spark_optimized_campaign.sh`; log:
    checkpoints/manifest/log snapshot in `data/remote_spark/m11_optimized/`.
 2. Active: BCC Anderson M=13, E=0, L=20000, N=200, batch=25,
    qr_interval=1 (full-QR control), `--positive-modes`, W=20.3..21.5; active
-   `LLM_chaos` PID `3994456` started 16:58 UTC. 2/9 points complete:
-   W=20.3 `1.25070419 +/- 0.00232218`, W=20.45 `1.21577680 +/- 0.00225725`
-   (~2588 s/point, ~5 h remaining).
+   `LLM_chaos` PID `3994456` started 16:58 UTC. 5/9 points complete through
+   W=20.9 (`1.12015509 +/- 0.00208198`); 2588 s/point, ~2.9 h remaining.
 3. Queued: BCC dilution E=4.13 M=15, L=20000, N=200, batch=10,
    qr_interval=2, `--positive-modes`, p=0.45..0.55.
 
@@ -99,9 +98,9 @@ Runner script: `scripts/run_x11_optimized_campaign.sh`; log:
 1. Completed: SC M=12 matched controls, E=3.1, L=20000, N=100, batch=25,
    qr_interval=1, `--positive-modes`, p=0.50..0.515 (HDF5 copied locally).
 2. Active: SC M=14 dilution production, E=3.1, L=20000, N=500, batch=25,
-   qr_interval=2, `--positive-modes`, 13 points p=0.48..0.54; first point
-   p=0.48 running since 17:23 UTC (PID `1802746`; no checkpoint yet at
-   18:55 UTC; expected ~2 h/point).
+   qr_interval=2, `--positive-modes`, 13 points p=0.48..0.54. First point
+   p=0.48 complete (`Lambda=0.37819354 +/- 0.00029950`, 12015.4 s = 3.34 h);
+   checkpoint p000 saved; remaining 12 points projected ~40 h.
 3. Queued: BCC dilution E=4.13 production, M=9,11,13, L=20000, N=500,
    batch=50, qr_interval=2, `--positive-modes`, p=0.45..0.55.
 
@@ -119,12 +118,12 @@ Raw HDF5 files are ignored by git but preserved locally under `data/`:
 Measured optimized throughput: Spark BCC Anderson M=11 is 603.1 s/point
 (10.1 min) versus 2641 s/point before, a 4.38x speedup; T4 SC M=12 matched
 full-QR control is 1862-1884 s/point (31 min) versus 6960 s/point before, a
-3.7x speedup. SC M=14 two-step positive-mode production is projected near
-1.8-2 h/point at N=500; M=13 full-QR control is 2588 s/point (~43 min),
-giving ~5 h remaining for its 7 open points; BCC dilution timings should be
-measured from the first completed optimized points rather than the old
-full-solver estimates. No timing benchmark is being run concurrently with
-production.
+3.7x speedup. SC M=14 two-step positive-mode production measured 12015.4 s
+(3.34 h) for the first N=500 point (p=0.48), so the 13-point scan projects
+~43 h total. M=13 full-QR control is 2588 s/point (~43 min), giving ~3 h
+remaining for its open points; BCC dilution timings should be measured from
+the first completed optimized points. No timing benchmark is being run
+concurrently with production.
 
 ## Analysis commands
 
