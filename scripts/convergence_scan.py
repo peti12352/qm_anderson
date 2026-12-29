@@ -34,6 +34,8 @@ def main() -> None:
     parser.add_argument("--positive-modes", action="store_true",
                         help="propagate only positive modes (exact for production QR paths)")
     parser.add_argument("--transfer-application", choices=["dense", "sparse"], default="dense")
+    parser.add_argument("--key-mode", choices=["legacy", "matched"], default="legacy")
+    parser.add_argument("--matched-max-width", type=int, default=32)
     parser.add_argument("--absent-energy", type=float,
                         default=src.config.ABSENT_ENERGY)
     parser.add_argument("--output", required=True)
@@ -51,6 +53,7 @@ def main() -> None:
         qr_interval=args.qr_interval, burn_in=args.burn_in,
         absent_energy=args.absent_energy, positive_modes=args.positive_modes,
         record_lengths=tuple(lengths), transfer_application=args.transfer_application,
+        key_mode=args.key_mode, matched_max_width=args.matched_max_width,
     )
     t0 = time.time()
     recorded_chunks = [
@@ -72,6 +75,8 @@ def main() -> None:
             "L": L, "n_real": args.n_real, "absent_energy": args.absent_energy,
             "positive_modes": bool(args.positive_modes),
             "transfer_application": args.transfer_application,
+            "key_mode": args.key_mode,
+            "matched_max_width": args.matched_max_width,
             "lambda_mean": float(lam.mean()),
             "lambda_stderr": float(lam.std(ddof=1) / np.sqrt(len(lam))),
             "seconds": elapsed,

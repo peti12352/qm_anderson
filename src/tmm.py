@@ -132,6 +132,8 @@ def make_tmm_fns(
     positive_modes: bool = False,
     record_lengths: tuple[int, ...] | None = None,
     transfer_application: str = "dense",
+    key_mode: str = "legacy",
+    matched_max_width: int = 32,
 ):
     """
     Factory: create JIT-compiled TMM functions for given (M, lattice, E, t).
@@ -163,6 +165,12 @@ def make_tmm_fns(
     instead of a dense matrix multiplication.  It is algebraically exact but
     not bitwise identical; it remains opt-in until benchmarked and validated.
 
+    ``key_mode="matched"`` draws each slice's disorder and dilution fields on
+    a fixed ``matched_max_width`` square and crops the leading ``M x M``
+    region.  With matched realization keys this gives common random numbers
+    across widths and parameter points while preserving each site's marginal
+    distribution.  The default ``"legacy"`` path is unchanged.
+
     Returns
     -------
     tmm_single  : (key, L, W, p) -> (2N,) or (N,) Lyapunov exponents (descending)
@@ -186,6 +194,10 @@ def make_tmm_fns(
             raise ValueError("recorded lengths must exceed burn_in")
     if transfer_application not in ("dense", "sparse"):
         raise ValueError("transfer_application must be 'dense' or 'sparse'")
+    if key_mode not in ("legacy", "matched"):
+        raise ValueError("key_mode must be 'legacy' or 'matched'")
+    if matched_max_width < M:
+        raise ValueError("matched_max_width must be at least M")
 
     N = M * M
     dim = 2 * N
@@ -237,6 +249,18 @@ def make_tmm_fns(
     def disorder_at(n, key_dis, key_dil, W, p):
         k_dis = jax.random.fold_in(key_dis, n)
         k_dil = jax.random.fold_in(key_dil, n)
+        if key_mode == "matched":
+            dis_field = jax.random.uniform(
+                k_dis, (matched_max_width, matched_max_width),
+                minval=-W / 2.0, maxval=W / 2.0,
+            )
+            mask_field = jax.random.uniform(
+                k_dil, (matched_max_width, matched_max_width)
+            ) < p
+            return (
+                dis_field[:M, :M].reshape(N),
+                mask_field[:M, :M].reshape(N),
+            )
         dis_slice = jax.random.uniform(k_dis, (N,), minval=-W / 2.0, maxval=W / 2.0)
         mask_slice = jax.random.uniform(k_dil, (N,)) < p
         return dis_slice, mask_slice

@@ -61,6 +61,9 @@ def _config_hash(args: argparse.Namespace, M: int, x_index: int) -> str:
     }
     if args.transfer_application != "dense":
         payload["transfer_application"] = args.transfer_application
+    if args.key_mode != "legacy":
+        payload["key_mode"] = args.key_mode
+        payload["matched_max_width"] = args.matched_max_width
     digest.update(json.dumps(payload, sort_keys=True).encode())
     return digest.hexdigest()
 
@@ -75,6 +78,13 @@ def _grid(args: argparse.Namespace) -> list[float]:
     if not values or not np.all(np.isfinite(values)):
         raise ValueError("parameter grid must be nonempty and finite")
     return sorted(set(values))
+
+
+def _realization_keys(base_key, M: int, index: int, count: int, key_mode: str):
+    if key_mode == "matched":
+        return jax.random.split(base_key, count)
+    point_key = jax.random.fold_in(jax.random.fold_in(base_key, M), index)
+    return jax.random.split(point_key, count)
 
 
 def _checkpoint_path(args: argparse.Namespace, M: int, index: int) -> Path:
@@ -151,6 +161,10 @@ def main() -> None:
                         help="propagate only the N positive Lyapunov modes (exact for production QR paths)")
     parser.add_argument("--transfer-application", choices=["dense", "sparse"], default="dense",
                         help="dense matrix multiply or exact sparse/FFT transfer application")
+    parser.add_argument("--key-mode", choices=["legacy", "matched"], default="legacy",
+                        help="legacy independent streams or common 2D random fields across widths/points")
+    parser.add_argument("--matched-max-width", type=int, default=32,
+                        help="square field size used to crop matched random fields")
     parser.add_argument("--values", default=None, help="comma-separated p or W grid")
     parser.add_argument("--minimum", type=float, default=None)
     parser.add_argument("--maximum", type=float, default=None)
@@ -166,6 +180,8 @@ def main() -> None:
     else:
         args.W, args.p = 0.0, None
     widths = [int(m) for m in args.M.split(",")]
+    if args.matched_max_width < max(widths):
+        raise ValueError("matched-max-width must be at least the largest width")
     values = _grid(args)
     if args.batch_size < 1 or args.batch_size > args.n_real:
         raise ValueError("batch-size must be between 1 and n-real")
@@ -202,6 +218,8 @@ def main() -> None:
         "burn_in": args.burn_in, "absent_energy": args.absent_energy,
         "positive_modes": bool(args.positive_modes),
         "transfer_application": args.transfer_application,
+        "key_mode": args.key_mode,
+        "matched_max_width": args.matched_max_width,
         "output": str(args.output),
         "completed": [],
     }
@@ -217,13 +235,15 @@ def main() -> None:
             absent_energy=args.absent_energy,
             positive_modes=args.positive_modes,
             transfer_application=args.transfer_application,
+            key_mode=args.key_mode, matched_max_width=args.matched_max_width,
         )
         base_key = jax.random.PRNGKey(args.seed)
 
         # Compile once at the production batch size; discard the warmup result.
         first_M, first_index, first_x = next(item for item in plan if item[0] == M)
-        first_key = jax.random.fold_in(jax.random.fold_in(base_key, first_M), first_index)
-        first_keys = jax.random.split(first_key, args.batch_size)
+        first_keys = _realization_keys(
+            base_key, first_M, first_index, args.batch_size, args.key_mode
+        )
         warm_W = first_x if args.mode == "anderson" else 0.0
         warm_p = 1.0 if args.mode == "anderson" else first_x
         print(f"M={M}: compiling batch={args.batch_size}, dim={2*M*M}", flush=True)
@@ -245,9 +265,8 @@ def main() -> None:
             if gammas is not None:
                 print(f"M={M} x={current_x:.8g}: loaded checkpoint", flush=True)
             else:
-                point_keys = jax.random.split(
-                    jax.random.fold_in(jax.random.fold_in(base_key, M), index),
-                    args.n_real,
+                point_keys = _realization_keys(
+                    base_key, M, index, args.n_real, args.key_mode
                 )
                 chunks = []
                 t0 = time.time()
@@ -308,6 +327,8 @@ def main() -> None:
         "absent_energy": args.absent_energy,
         "positive_modes": bool(args.positive_modes),
         "transfer_application": args.transfer_application,
+        "key_mode": args.key_mode,
+        "matched_max_width": args.matched_max_width,
         "spectrum_columns": "M^2" if args.positive_modes else "2*M^2",
         "code_commit": manifest["code_commit"], "host": manifest["host"],
         "config_hash": _config_hash(args, complete_M[0], 0),

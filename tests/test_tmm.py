@@ -375,6 +375,25 @@ class TestSparseTransfer:
         np.testing.assert_allclose(actual, expected, rtol=1e-9, atol=1e-8)
 
 
+class TestMatchedRandomFields:
+    def test_matched_mode_is_deterministic_and_finite(self):
+        from src.tmm import make_tmm_fns
+        single, _ = make_tmm_fns(
+            5, "bcc", E=4.13, qr_interval=2, positive_modes=True,
+            key_mode="matched", matched_max_width=8,
+        )
+        key = jax.random.PRNGKey(41)
+        first = np.asarray(single(key, 200, 0.0, 0.7))
+        second = np.asarray(single(key, 200, 0.0, 0.7))
+        np.testing.assert_array_equal(first, second)
+        assert np.all(np.isfinite(first))
+
+    def test_matched_field_must_cover_width(self):
+        from src.tmm import make_tmm_fns
+        with pytest.raises(ValueError):
+            make_tmm_fns(5, "bcc", key_mode="matched", matched_max_width=4)
+
+
 # ---------------------------------------------------------------------------
 # FSS tests
 # ---------------------------------------------------------------------------
