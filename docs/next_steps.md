@@ -49,7 +49,7 @@ Use moderate L and N for exploration, odd widths, and identical boundary conditi
 
 ### 4. BCC production measurement
 
-At the selected energy E=4.13, use precision widths M=9,11,13,15, with M=7 retained only as a regulator diagnostic, `L` validated by doubling, `Vabs=1e7`, two-step QR, and `--positive-modes`. Extension pilots show the M9-M15 crossing near p=0.714, so production is retargeted to p=0.67..0.76 (10 points). T4 runs M=9,11,13 with N=500 and batch 50 after SC M=14; Spark runs M=15 with N=200 and batch 50. All fine-grid runs use `--key-mode matched`; the analyzer applies paired bootstrap when counts and seeds match. Combine the resulting files with `analysis/analyze_bcc_dilution.py --input ...` (explicit inputs; it rejects conflicting duplicate `(M, p)` points and reports crossings, cumulative-width FSS fits, and raw-realization bootstrap intervals).
+At the selected energy E=4.13, use precision widths M=9,11,13,15, with M=7 retained only as a regulator diagnostic, `L` validated by doubling, `Vabs=1e7`, two-step QR, and `--positive-modes`. Extension pilots show the M9-M15 crossing near p=0.714, so production is retargeted to p=0.67..0.76 (10 points). T4 runs M=9,11,13 with N=500 and batch 50 after SC M=14; Spark runs M=15 with N=200 and batch 10. All fine-grid runs use `--key-mode matched` with a 16x16 field; the analyzer applies paired bootstrap when counts and seeds match. Combine the resulting files with `analysis/analyze_bcc_dilution.py --input ...` (explicit inputs; it rejects conflicting duplicate `(M, p)` points and reports crossings, cumulative-width FSS fits, and raw-realization bootstrap intervals).
 
 Acceptance requires:
 
@@ -59,6 +59,15 @@ Acceptance requires:
 - raw-realization bootstrap errors;
 - stability under polynomial order, fit window, correction exponent, and reasonable ansatz variations;
 - no mixture of time-reversal classes or boundary conditions.
+
+### 5. BCC energy dependence (Setup B)
+
+After the primary E=4.13 widths, run BCC E=3.1 at M=9,11,13,15. Spark first
+runs a larger-width N=100 pilot over p=0.25..0.45, then M=15 N=200 production;
+T4 runs M=9,11,13 N=500 on the same broad grid. Refine the grid only after the
+pilot identifies the stable crossing. A third BCC energy is optional future
+work; see `future_energy_dependence.md`. Do not spend large compute on
+L=50000 repeats unless the extracted threshold is length-limited.
 
 ## Analysis rules
 

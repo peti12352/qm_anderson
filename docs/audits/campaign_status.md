@@ -25,8 +25,12 @@ on servers; see `HANDOFF.md` for analysis rules.
 - Active: `scripts/run_spark_bcc_m15_fine.sh`, log
   `results/spark_bcc_m15_fine.log`, wrapper PID in
   `results/spark_bcc_m15_fine.pid`. BCC dilution M=15, E=4.13,
-  L=20000, N=200, batch=50, qr_interval=2, `--positive-modes --key-mode matched`,
-  p=0.67..0.76, output `data/bcc_dilution_E4.13_production.h5`.
+  L=20000, N=200, batch=10, qr_interval=2, `--positive-modes --key-mode matched`,
+  matched field 16x16, p=0.67..0.76, output `data/bcc_dilution_E4.13_production.h5`.
+- Queued: `scripts/run_spark_bcc_e31_setup_b.sh 679154`, PID in
+  `results/spark_bcc_e31_setup_b.pid`, log `results/spark_bcc_e31_setup_b.log`.
+  Runs BCC E=3.1 larger-width pilot M=9,11,13,15 (N=100), then M=15 broad
+  production (N=200), p=0.25..0.45.
 - Data-driven retarget: M9-M15 pilot crossing is near p=0.714; the old
   p=0.45..0.55 fine grid was therefore superseded for production. Points above
   p~0.85 in the M15 extension pilot show loss of positivity and are excluded.
@@ -35,14 +39,18 @@ on servers; see `HANDOFF.md` for analysis rules.
 
 - Active: SC dilution E=3.1 M=14 production, L=20000, N=500, batch=25,
   qr_interval=2, `--positive-modes`, `LLM_chaos` PID `1804845`, log
-  `results/x11_optimized_campaign.log`. Points p=0.48..0.505 complete;
-  ~3.2-3.4 h/point, ~22-24 h remaining. Old wrapper PID `1802744` was stopped
+  `results/x11_optimized_campaign.log`. Points p=0.48..0.515 complete;
+  ~3.2-3.4 h/point, ~16-17 h remaining. Old wrapper PID `1802744` was stopped
   after checkpoints; M=14 child continues.
 - Queued: `scripts/run_x11_post_m14_bcc.sh 1804845`, PID in
   `results/x11_post_m14_bcc.pid`, log `results/x11_post_m14_bcc.log`. After
   M=14 finishes, runs BCC dilution E=4.13 M=9,11,13, L=20000, N=500,
   batch=50, qr_interval=2, `--positive-modes --key-mode matched`,
-  p=0.67..0.76, output `data/bcc_dilution_E4.13_production.h5`.
+  matched field 16x16, p=0.67..0.76, output
+  `data/bcc_dilution_E4.13_production.h5`.
+- Queued: `scripts/run_x11_bcc_e31_setup_b.sh 1827699`, PID in
+  `results/x11_bcc_e31_setup_b.pid`, log `results/x11_bcc_e31_setup_b.log`.
+  Runs BCC E=3.1 M=9,11,13, N=500, p=0.25..0.45 after E=4.13.
 
 ## Local preserved HDF5
 

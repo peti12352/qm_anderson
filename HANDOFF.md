@@ -78,22 +78,37 @@ data/checkpoints are ignored by git and preserved on servers/local `data/`.
   M9/M15 extension pilots p=0.60..0.95.
 - Active: `scripts/run_spark_bcc_m15_fine.sh`, log
   `results/spark_bcc_m15_fine.log`, PID file `results/spark_bcc_m15_fine.pid`.
-  BCC dilution E=4.13 M=15, L=20000, N=200, batch=50, qr_interval=2,
-  `--positive-modes --key-mode matched`, p=0.67..0.76 (10 points), output
-  `data/bcc_dilution_E4.13_production.h5`. First point started 16:02 UTC.
+  BCC dilution E=4.13 M=15, L=20000, N=200, batch=10, qr_interval=2,
+  `--positive-modes --key-mode matched`, matched field 16x16,
+  p=0.67..0.76 (10 points), output `data/bcc_dilution_E4.13_production.h5`.
+  First point started 17:52 UTC. A batch-50/max-field-32 attempt was stopped
+  before any point completed because it was substantially slower; its log is
+  preserved as `results/spark_bcc_m15_fine_batch50_aborted.log`.
+- Queued after M=15 E=4.13: `scripts/run_spark_bcc_e31_setup_b.sh 679154`
+  (PID in `results/spark_bcc_e31_setup_b.pid`, log
+  `results/spark_bcc_e31_setup_b.log`). It first runs a larger-width BCC E=3.1
+  pilot at M=9,11,13,15, N=100, p=0.25..0.45, then M=15 broad production at
+  N=200 on the same grid. Outputs are
+  `data/bcc_dilution_E3.1_large_width_pilot.h5` and
+  `data/bcc_dilution_E3.1_production.h5`.
 
 ### Tesla T4
 
 - Active: SC dilution E=3.1 M=14 production, L=20000, N=500, batch=25,
   qr_interval=2, `--positive-modes`, PID `1804845`, log
-  `results/x11_optimized_campaign.log`. Points p=0.48..0.505 complete;
-  ~3.2-3.4 h/point, ~7 points remaining (~22-24 h). Superseded old wrapper
+  `results/x11_optimized_campaign.log`. Points p=0.48..0.515 complete;
+  ~3.2-3.4 h/point, ~5 points remaining (~16-17 h). Superseded old wrapper
   `1802744` was stopped after checkpointing; M=14 child continues normally.
 - Queued: `scripts/run_x11_post_m14_bcc.sh 1804845` (PID monitored in
   `results/x11_post_m14_bcc.pid`, log `results/x11_post_m14_bcc.log`). After
   M=14 finishes it runs BCC dilution E=4.13 M=9,11,13, L=20000, N=500,
   batch=50, qr_interval=2, `--positive-modes --key-mode matched`,
-  p=0.67..0.76, output `data/bcc_dilution_E4.13_production.h5`.
+  matched field 16x16, p=0.67..0.76, output
+  `data/bcc_dilution_E4.13_production.h5`.
+- Queued after BCC E=4.13: `scripts/run_x11_bcc_e31_setup_b.sh 1827699`
+  (PID in `results/x11_bcc_e31_setup_b.pid`, log
+  `results/x11_bcc_e31_setup_b.log`). Runs BCC E=3.1 M=9,11,13, N=500,
+  p=0.25..0.45, output `data/bcc_dilution_E3.1_production.h5`.
 
 ## Analysis and handoff rules
 
