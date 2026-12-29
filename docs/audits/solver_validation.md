@@ -165,7 +165,44 @@ Two additional QR accelerations were prototyped and rejected: blocked one-pass G
 - BCC Anderson M=7,9,11,13 production FSS (L=20000, N=200, y=2.8) gives `W_c=20.7631 +/- 0.0421`, `nu=1.5588 +/- 0.0523`, `chi2/dof=0.946` at quadratic order, with quartic `W_c=20.7554`, `nu=1.5381`; consistent with literature `W_c=20.85(1)`, `nu=1.61(1)` and stable against polynomial order. See `results/bcc_anderson_four_width_production.json`. M=13 used full-QR (`qr_interval=1`) positive-mode control.
 - Preliminary size-convergence analysis combining archived M=8,10,12 (L=10000, N=500) with the M=14 pilot (L=20000, N=100, two-step QR) lowers the VP fixed-y=2.8 fits by about `0.003` (e.g. `x_c ~ 0.5115` versus `0.5145` for archived widths) and gives raw crossings `M8-M10=0.48224`, `M10-M12=0.50223`, `M12-M14=0.49873`. This mixed-length/mixed-QR pilot result is not a production threshold; M=14 production (L=20000, N=500) and matched M=12 controls are running. See `results/sc_size_convergence_with_M14_pilot.json`.
 
-## 7. Consequences for production
+## 7. Additional exact and statistical optimizations (2026-12-29)
+
+- Exact length-prefix reuse: `make_tmm_fns(..., record_lengths=(...))`
+  propagates once to the largest requested length and returns exact Lyapunov
+  prefixes. Temporary QR at non-QR boundaries reproduces separate-run arithmetic
+  without altering the continuing schedule. CPU tests and SPARK GPU checks are
+  bitwise identical for qr_interval=1 and 2. SPARK BCC M=11 (L=2000,5000,
+  N=50) gave 1.21x speedup; SC M=10 gave 1.13x. `scripts/convergence_scan.py`
+  now uses this path and supports `--positive-modes`.
+- Sparse SC / FFT BCC transfer application: unit tests match the dense block to
+  FP64 roundoff, but SPARK production-style benchmarks gave 0.986x (BCC M=11)
+  and 1.005x (SC M=10). No speed benefit, so production remains dense.
+- Common random fields: `--key-mode matched` draws fixed 32x32 fields and crops
+  the leading MxM region, giving common random numbers across widths and points
+  without changing marginal distributions. A BCC M=7,9,11 pilot at E=4.13,
+  p=0.71, L=5000, N=100 showed variance ratios 1.94 (M7-M11) and 1.41
+  (M9-M11), with no runtime penalty; M7-M9 was not improved. New BCC fine-grid
+  production uses matched keys and paired bootstrap. Legacy paths and old
+  checkpoint hashes are unchanged.
+- Benchmark records: `results/optimization_benchmarks_spark/`.
+
+## 8. Literature consistency (2026-12-29)
+
+- BCC Anderson: Eilmes, Fischer, Roemer, PRB 77, 245117 (2008),
+  DOI 10.1103/PhysRevB.77.245117, W_c=20.85(1), nu=1.61(1). Their individual
+  acceptable fits span roughly W_c=20.75-20.95 and nu=1.51-1.70. Our four-width
+  result W_c~20.76, nu~1.56 is broad consistency, not a precision discrepancy.
+  The traditional Lambda_M estimator matches ours; it differs from the later
+  Slevin-Ohtsuki Gamma observable by averaging order.
+- SC quantum site percolation E=3.1: Ujfalusi-Varga, PRB 90, 174203 (2014),
+  DOI 10.1103/PhysRevB.90.174203, p_q=0.50628 (95% [0.50606,0.50647]),
+  nu=1.603. Their method uses exact deletion and largest-cluster
+  diagonalization, so our small-M finite-Vabs TMM data should be compared as
+  finite-size constraints, not forced into that narrow interval.
+- BCC E=4.13: no verified primary p_q benchmark found. The energy is a
+  reduced-energy match to SC E=3.1, not a literature prediction.
+
+## 9. Consequences for production
 
 - Preserve the archived SC data unchanged; they remain useful benchmark and pilot data.
 - Do not quote the May SC dilution threshold or exponent as final results.

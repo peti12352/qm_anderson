@@ -1,0 +1,81 @@
+{
+  "config": {
+    "lattice": "bcc",
+    "M": [
+      7,
+      9,
+      11
+    ],
+    "E": 4.13,
+    "W": 0.0,
+    "p": 0.71,
+    "L": 5000,
+    "n_real": 100,
+    "batch_size": 25,
+    "qr_interval": 2,
+    "seed": 20261227,
+    "matched_max_width": 16,
+    "output": "results/pilot_matched_rng_bcc_M7M9M11_p071.json"
+  },
+  "devices": [
+    "cuda:0"
+  ],
+  "runs": {
+    "legacy_M7": {
+      "seconds": 15.77408480644226,
+      "lambda_mean": 8.6130852231246,
+      "lambda_stderr": 0.11333248760565832
+    },
+    "legacy_M9": {
+      "seconds": 33.056243896484375,
+      "lambda_mean": 8.689637379450227,
+      "lambda_stderr": 0.13620885837020683
+    },
+    "legacy_M11": {
+      "seconds": 61.97997212409973,
+      "lambda_mean": 11.312868982964714,
+      "lambda_stderr": 0.28223510306129207
+    },
+    "matched_M7": {
+      "seconds": 14.77574872970581,
+      "lambda_mean": 8.747643304382047,
+      "lambda_stderr": 0.13685719207970398
+    },
+    "matched_M9": {
+      "seconds": 32.29342985153198,
+      "lambda_mean": 8.728700024860164,
+      "lambda_stderr": 0.14451844786159657
+    },
+    "matched_M11": {
+      "seconds": 59.27116775512695,
+      "lambda_mean": 11.08012365417107,
+      "lambda_stderr": 0.2083238732969575
+    }
+  },
+  "pairs": {
+    "M7_M9": {
+      "legacy_difference_mean": -0.07655215632562885,
+      "legacy_difference_stderr": 0.1621839692041829,
+      "matched_difference_mean": 0.018943279521884255,
+      "matched_difference_stderr": 0.20377825392138801,
+      "variance_ratio_legacy_over_matched": 0.6334322581892403,
+      "stderr_ratio_legacy_over_matched": 0.7958845759211823
+    },
+    "M7_M11": {
+      "legacy_difference_mean": -2.699783759840116,
+      "legacy_difference_stderr": 0.31924886970518573,
+      "matched_difference_mean": -2.3324803497890247,
+      "matched_difference_stderr": 0.22906859699348972,
+      "variance_ratio_legacy_over_matched": 1.9423506038718545,
+      "stderr_ratio_legacy_over_matched": 1.3936823898836688
+    },
+    "M9_M11": {
+      "legacy_difference_mean": -2.623231603514487,
+      "legacy_difference_stderr": 0.3112035927856904,
+      "matched_difference_mean": -2.351423629310909,
+      "matched_difference_stderr": 0.2621519483376201,
+      "variance_ratio_legacy_over_matched": 1.4092337149419574,
+      "stderr_ratio_legacy_over_matched": 1.1871115006358743
+    }
+  }
+}

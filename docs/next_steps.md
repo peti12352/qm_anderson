@@ -9,8 +9,8 @@ Updated 28 December 2026 after the independent data, manuscript, literature, and
 - The archived SC Anderson data are usable. With the literature-motivated correction exponent `y=2.8`, the quartic fit gives `W_c=16.47965`, `nu=1.57258`, `chi2/dof=2.651`. The legacy `y=1.12` fit is model-dependent and should not be the default.
 - The archived SC dilution data are pilot data only. Crossings are `0.482239` (M=8,10) and `0.502232` (M=10,12); the two-width `p_q=0.51670` is not a controlled measurement. A new M=14 pilot at L=20000/p=0.48..0.54 (two-step QR, N=100) has a raw M=12-M=14 crossing near `0.4987`; its full-QR control at p=0.50 differs by -0.36% (about 1.3 sigma, different keys), retained as a QR systematic. M=14 production (N=500) and matched M=8,10,12 L=20000 controls are in progress.
 - `data/sc_dilution.h5` is an exact duplicate of `data/sc_dilution_E3p1.h5`, not an E=0 dataset. No genuine archived E=0 dilution file exists. The BCC Anderson pilot is new and is not an archived dilution result.
-- BCC Anderson M=7,9 production at L=20000 is complete, but two-width FSS is not identifiable. M=11 is active (W=20.3 and 20.45 imported from completed checkpoints); M=13 is queued to complete the four-width benchmark.
-- BCC dilution pilots are complete. E=3.1 shows two close M=7,9 crossings near p=0.32 and likely percolation-crossover contamination. E=4.13 has one clean crossing at p=0.48193 and is selected as the primary production energy; E=3.1 is retained as a secondary, larger-width study.
+- BCC Anderson M=7,9,11,13 production at L=20000 is complete. Four-width FSS gives `W_c~20.76`, `nu~1.56`, `chi2/dof~0.95`, broadly consistent with literature `20.85(1)`, `1.61(1)`; see `results/bcc_anderson_four_width_production.json`.
+- BCC dilution pilots are complete. E=3.1 shows two close M=7,9 crossings near p=0.32 and likely percolation-crossover contamination. E=4.13 has a small-width M=7,9 crossing at p=0.48193, but M=15 extension data move the M9-M15 crossing to ~0.714; the latter is the production window. E=3.1 is retained as a secondary, larger-width study.
 
 Details: `docs/audits/archived_data_audit.md`, `docs/audits/manuscript_physics_audit.md`, and `docs/audits/solver_validation.md`.
 
@@ -28,9 +28,9 @@ Vacant sites are represented by a large finite onsite energy as a numerical regu
 
 ### 1. SC size convergence at E=3.1
 
-The M=14 pilot (`L=20000`, N=100, two-step QR) is complete over p=0.48..0.54; its full-QR control at p=0.50 is `Lambda=0.50796149 +/- 0.00105583` versus two-step `0.50981520 +/- 0.00099893`. Production M=14 uses `L=20000`, N=500, `Vabs=1e7`, two-step QR, 13 points p=0.48..0.54 on T4 with `--positive-modes`; run M=16 only if the timing budget permits. Matched L=20000/Vabs=1e7 controls at M=8,10 are complete (p=0.50..0.515) and M=12 is completing. Precision fits exclude archived M=4,6 because the vacancy regulator is not converged there.
+The M=14 pilot (`L=20000`, N=100, two-step QR) is complete over p=0.48..0.54; its full-QR control at p=0.50 is `Lambda=0.50796149 +/- 0.00105583` versus two-step `0.50981520 +/- 0.00099893`. Production M=14 uses `L=20000`, N=500, `Vabs=1e7`, two-step QR, 13 points p=0.48..0.54 on T4 with `--positive-modes`; p=0.48..0.505 are complete. Matched L=20000/Vabs=1e7 controls at M=8,10,12 are complete (p=0.50..0.515). Run M=16 only if the timing budget permits.
 
-Combine with archived M=8,10,12 data. Acceptance requires a new crossing near the published SC value `p_q=0.50628` and a stable extrapolation when the largest width is added. Do not force agreement by changing the fit window after seeing the result.
+Combine with archived M=8,10,12 data. Acceptance requires a new crossing near the published SC value `p_q=0.50628` and a stable extrapolation when the largest width is added. Do not force agreement by changing the fit window after seeing the result. Precision fits exclude archived M=4,6 because the vacancy regulator is not converged there.
 
 ### 2. BCC Anderson benchmark
 
@@ -49,7 +49,7 @@ Use moderate L and N for exploration, odd widths, and identical boundary conditi
 
 ### 4. BCC production measurement
 
-At the selected energy E=4.13, use precision widths M=9,11,13,15, with M=7 retained only as a regulator diagnostic, `L` validated by doubling, `Vabs=1e7`, two-step QR, and `--positive-modes`. T4 runs M=9,11,13 with N=500 and batch 50 (p=0.45..0.55); Spark runs M=15 with N=200 and batch 10 (p=0.45..0.55). Combine the resulting files with `analysis/analyze_bcc_dilution.py --input ...` (explicit inputs; it rejects conflicting duplicate `(M, p)` points and reports crossings, cumulative-width FSS fits, and raw-realization bootstrap intervals).
+At the selected energy E=4.13, use precision widths M=9,11,13,15, with M=7 retained only as a regulator diagnostic, `L` validated by doubling, `Vabs=1e7`, two-step QR, and `--positive-modes`. Extension pilots show the M9-M15 crossing near p=0.714, so production is retargeted to p=0.67..0.76 (10 points). T4 runs M=9,11,13 with N=500 and batch 50 after SC M=14; Spark runs M=15 with N=200 and batch 50. All fine-grid runs use `--key-mode matched`; the analyzer applies paired bootstrap when counts and seeds match. Combine the resulting files with `analysis/analyze_bcc_dilution.py --input ...` (explicit inputs; it rejects conflicting duplicate `(M, p)` points and reports crossings, cumulative-width FSS fits, and raw-realization bootstrap intervals).
 
 Acceptance requires:
 

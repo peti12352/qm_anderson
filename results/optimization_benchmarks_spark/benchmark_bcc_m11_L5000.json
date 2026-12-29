@@ -1,0 +1,44 @@
+{
+  "config": {
+    "lattice": "bcc",
+    "M": 11,
+    "E": 4.13,
+    "W": 0.0,
+    "p": 0.71,
+    "L": 5000,
+    "n_real": 50,
+    "batch_size": 25,
+    "qr_interval": 2,
+    "seed": 20261227,
+    "positive_modes": true,
+    "dtype": "float64"
+  },
+  "devices": [
+    "cuda:0"
+  ],
+  "dense": {
+    "seconds": 31.80971384048462,
+    "lambda_mean": 10.633691313207763,
+    "lambda_stderr": 0.2923871560346269
+  },
+  "sparse": {
+    "seconds": 32.26111102104187,
+    "speedup": 0.9860080088294904,
+    "lambda_mean": 10.697358595283674,
+    "lambda_stderr": 0.29847426707317287,
+    "mean_lambda_difference": 0.06366728207591266,
+    "mean_lambda_difference_stderr": 0.04963193400309597,
+    "max_abs_lambda_difference": 1.4428888304942546
+  },
+  "prefix_reuse": {
+    "lengths": [
+      2000,
+      5000
+    ],
+    "separate_seconds": 44.57126188278198,
+    "shared_seconds": 36.770872354507446,
+    "speedup": 1.2121350141783718,
+    "max_abs_gamma_difference": 0.0,
+    "bitwise_identical": true
+  }
+}
