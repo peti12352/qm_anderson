@@ -57,9 +57,10 @@ def _config_hash(args: argparse.Namespace, M: int, x_index: int) -> str:
         "qr_interval": args.qr_interval, "burn_in": args.burn_in,
         "absent_energy": args.absent_energy,
         "positive_modes": bool(args.positive_modes),
-        "transfer_application": args.transfer_application,
         "grid": _grid(args),
     }
+    if args.transfer_application != "dense":
+        payload["transfer_application"] = args.transfer_application
     digest.update(json.dumps(payload, sort_keys=True).encode())
     return digest.hexdigest()
 
