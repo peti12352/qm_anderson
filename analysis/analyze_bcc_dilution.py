@@ -6,9 +6,9 @@ by one scan and M=15 by another.  This script merges raw per-realization
 Lambda_M samples from explicit ``--input`` files, refuses ambiguous duplicate
 (M, p) points, reports pairwise crossings (with optional raw-realization
 crossing bootstrap), and runs fixed-y variable-projection FSS fits with
-raw-realization bootstrap.  Each width is keyed independently by the runner
-(``fold_in`` of the point index and M), so per-point resampling is appropriate;
-points sharing the same realization count are still resampled independently.
+raw-realization bootstrap.  Inputs using ``key_mode="matched"`` with a common
+seed and equal realization counts are resampled as paired bundles; legacy or
+unequal-count inputs retain independent per-point resampling.
 
 No transfer-matrix or GPU job is run here.  Results are finite-size constraints
 for the listed widths and windows, not by themselves an asymptotic threshold.
@@ -143,6 +143,8 @@ def load_inputs(
                     "energy": energy,
                     "L": int(metadata["L"]) if "L" in metadata else None,
                     "n_real": int(len(sample)),
+                    "key_mode": str(metadata.get("key_mode", "legacy")),
+                    "seed": metadata.get("seed"),
                 }
                 counts.add(len(sample))
                 points += 1
@@ -311,26 +313,40 @@ def _bootstrap_crossing(
 ) -> dict:
     left_m1, left_m2 = row["_left_points"]
     right_m1, right_m2 = row["_right_points"]
+    points = (left_m1, left_m2, right_m1, right_m2)
+    counts = {len(point["samples"]) for point in points}
+    seeds = {point.get("seed") for point in points}
+    paired = (
+        all(point.get("key_mode", "legacy") == "matched" for point in points)
+        and len(counts) == 1
+        and len(seeds) == 1
+    )
+    bootstrap_mode = "paired" if paired else "independent"
     x_left, x_right = row["bracket"]
     if x_left == x_right or n_boot <= 0:
-        return {"n_requested": n_boot, "n_valid": 0, "note": "fixed grid-point crossing"}
+        return {
+            "n_requested": n_boot, "n_valid": 0,
+            "bootstrap_mode": bootstrap_mode,
+            "note": "fixed grid-point crossing",
+        }
     values: list[float] = []
     for _ in range(n_boot):
+        if paired:
+            n_real = next(iter(counts))
+            shared_index = rng.integers(0, n_real, size=n_real)
+            indices = [shared_index] * 4
+        else:
+            indices = [
+                rng.integers(0, len(point["samples"]), size=len(point["samples"]))
+                for point in points
+            ]
         d_left = float(
-            left_m1["samples"][
-                rng.integers(0, len(left_m1["samples"]), size=len(left_m1["samples"]))
-            ].mean()
-            - left_m2["samples"][
-                rng.integers(0, len(left_m2["samples"]), size=len(left_m2["samples"]))
-            ].mean()
+            left_m1["samples"][indices[0]].mean()
+            - left_m2["samples"][indices[1]].mean()
         )
         d_right = float(
-            right_m1["samples"][
-                rng.integers(0, len(right_m1["samples"]), size=len(right_m1["samples"]))
-            ].mean()
-            - right_m2["samples"][
-                rng.integers(0, len(right_m2["samples"]), size=len(right_m2["samples"]))
-            ].mean()
+            right_m1["samples"][indices[2]].mean()
+            - right_m2["samples"][indices[3]].mean()
         )
         denominator = d_right - d_left
         if not math.isfinite(denominator) or denominator == 0.0:
@@ -339,11 +355,16 @@ def _bootstrap_crossing(
         if math.isfinite(value):
             values.append(float(value))
     if not values:
-        return {"n_requested": n_boot, "n_valid": 0, "note": "no finite bootstrap crossings"}
+        return {
+            "n_requested": n_boot, "n_valid": 0,
+            "bootstrap_mode": bootstrap_mode,
+            "note": "no finite bootstrap crossings",
+        }
     array = np.asarray(values)
     return {
         "n_requested": n_boot,
         "n_valid": len(values),
+        "bootstrap_mode": bootstrap_mode,
         "std": float(np.std(array, ddof=1)) if len(array) > 1 else None,
         "ci68": np.percentile(array, [16, 84]).tolist(),
         "ci95": np.percentile(array, [2.5, 97.5]).tolist(),
@@ -489,6 +510,14 @@ def run_fss_fit(
     else:
         guess = 0.5 * (window[0] + window[1])
     samples = [row["samples"] for row in rows]
+    sample_counts = {len(sample) for sample in samples}
+    sample_seeds = {row.get("seed") for row in rows}
+    paired_bootstrap = (
+        all(row.get("key_mode", "legacy") == "matched" for row in rows)
+        and len(sample_counts) == 1
+        and len(sample_seeds) == 1
+    )
+    base["bootstrap_mode"] = "paired" if paired_bootstrap else "independent"
     fit_seed = int(seed + order * 17 + sum(widths) * 101)
     caught: list[str] = []
     try:
@@ -510,6 +539,7 @@ def run_fss_fit(
                 lambda_samples=samples,
                 seed=fit_seed,
                 multi_start=True,
+                paired_bootstrap=paired_bootstrap,
             )
             caught = [str(item.message) for item in warning_rows]
     except Exception as exc:

@@ -77,3 +77,30 @@ def test_vp_raw_bootstrap_and_legacy_agreement():
     assert abs(vp.nu - legacy.nu) < 1e-4
     assert vp.x_c_err > 0 and vp.nu_err > 0
     assert details.bootstrap_xc is not None and len(details.bootstrap_xc) == 20
+
+
+def test_vp_paired_bootstrap_runs():
+    M, x, lam, err, samples = _synthetic(seed=12, free_y=False)
+    _, details = fit_fss_vp(
+        M, x, lam, err, x_c_guess=0.50, nu_guess=1.57,
+        poly_order=3, y_irrel=2.2, n_corrections=1,
+        x_range=(0.47, 0.54), n_boot=5, lambda_samples=samples,
+        paired_bootstrap=True,
+    )
+    assert details.bootstrap_xc is not None and len(details.bootstrap_xc) == 5
+
+
+def test_vp_paired_bootstrap_rejects_unequal_counts():
+    M, x, lam, err, samples = _synthetic(seed=13, free_y=False)
+    samples[-1] = samples[-1][:-1]
+    try:
+        fit_fss_vp(
+            M, x, lam, err, x_c_guess=0.50, nu_guess=1.57,
+            poly_order=3, y_irrel=2.2, n_corrections=1,
+            x_range=(0.47, 0.54), n_boot=2, lambda_samples=samples,
+            paired_bootstrap=True,
+        )
+    except ValueError as exc:
+        assert "equal realization counts" in str(exc)
+    else:
+        raise AssertionError("unequal paired samples should fail")

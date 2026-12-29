@@ -100,6 +100,7 @@ def fit_fss_vp(
     lambda_samples: list[np.ndarray] | np.ndarray | None = None,
     seed: int = 0,
     multi_start: bool = True,
+    paired_bootstrap: bool = False,
 ) -> tuple[FSSResult, VPFitDetails]:
     """Fit Lambda_M(x)=F(M^(1/nu)(x-x_c)/x_c)+sum b_k M^(-k y).
 
@@ -107,7 +108,10 @@ def fit_fss_vp(
     supplies the individual per-realization Lambda_M values as a list of
     arrays (one per data point) or a rectangular ``(n_data, n_real)`` array.
     When supplied, the bootstrap resamples realizations rather than adding
-    Gaussian noise to the means.
+    Gaussian noise to the means.  ``paired_bootstrap=True`` uses one common
+    realization-index resample for every data point and therefore requires
+    equal realization counts; use it only for genuine common-random-number
+    bundles.
     """
     M = np.asarray(M_list, dtype=np.float64)
     x = np.asarray(x_list, dtype=np.float64)
@@ -186,18 +190,35 @@ def fit_fss_vp(
                 if isinstance(lambda_samples, np.ndarray):
                     if lambda_samples.ndim != 2 or lambda_samples.shape[0] != len(lam):
                         raise ValueError("lambda_samples array must have shape (n_data, n_real)")
-                    idx = rng.integers(0, lambda_samples.shape[1],
-                                       size=lambda_samples.shape)
-                    lam_boot = np.mean(
-                        np.take_along_axis(lambda_samples, idx, axis=1), axis=1
-                    )
+                    if paired_bootstrap:
+                        idx = rng.integers(0, lambda_samples.shape[1],
+                                           size=lambda_samples.shape[1])
+                        lam_boot = np.mean(lambda_samples[:, idx], axis=1)
+                    else:
+                        idx = rng.integers(0, lambda_samples.shape[1],
+                                           size=lambda_samples.shape)
+                        lam_boot = np.mean(
+                            np.take_along_axis(lambda_samples, idx, axis=1), axis=1
+                        )
                 else:
                     if len(lambda_samples) != len(lam):
                         raise ValueError("lambda_samples list must have one array per data point")
-                    lam_boot = np.array([
-                        np.mean(samples[rng.integers(0, len(samples), size=len(samples))])
-                        for samples in lambda_samples
-                    ])
+                    counts = {len(samples) for samples in lambda_samples}
+                    if paired_bootstrap and len(counts) != 1:
+                        raise ValueError(
+                            "paired_bootstrap requires equal realization counts"
+                        )
+                    if paired_bootstrap:
+                        n_real = counts.pop()
+                        idx = rng.integers(0, n_real, size=n_real)
+                        lam_boot = np.array([
+                            np.mean(samples[idx]) for samples in lambda_samples
+                        ])
+                    else:
+                        lam_boot = np.array([
+                            np.mean(samples[rng.integers(0, len(samples), size=len(samples))])
+                            for samples in lambda_samples
+                        ])
             boot = _fit_nonlinear(
                 M, x, lam_boot, err, x_c, nu, poly_order, y_irrel,
                 fit_y_irrel, n_corrections, x_bounds, start=theta, max_nfev=300,
