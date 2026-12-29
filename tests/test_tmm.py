@@ -286,6 +286,95 @@ class TestPositiveModes:
         )
 
 
+class TestLengthPrefixReuse:
+    @pytest.mark.parametrize("qr_interval", [1, 2])
+    @pytest.mark.parametrize("positive_modes", [False, True])
+    @pytest.mark.parametrize("lattice,M,E,W,p", [
+        ("sc", 4, 3.1, 0.0, 0.5),
+        ("bcc", 5, 4.13, 0.0, 0.7),
+    ])
+    def test_recorded_prefixes_match_separate_runs(
+        self, qr_interval, positive_modes, lattice, M, E, W, p
+    ):
+        """One propagation must reproduce every requested prefix exactly."""
+        from src.tmm import make_tmm_fns
+        burn_in = 20 if qr_interval == 2 else 10
+        lengths = (burn_in + 101, burn_in + 200, burn_in + 301)
+        L = burn_in + 400
+        key = jax.random.PRNGKey(29)
+        reference, _ = make_tmm_fns(
+            M, lattice, E=E, qr_interval=qr_interval, burn_in=burn_in,
+            positive_modes=positive_modes, absent_energy=1e7,
+        )
+        recorded, _ = make_tmm_fns(
+            M, lattice, E=E, qr_interval=qr_interval, burn_in=burn_in,
+            positive_modes=positive_modes, absent_energy=1e7,
+            record_lengths=lengths,
+        )
+        gamma_L, gamma_prefixes = recorded(key, L, W, p)
+        np.testing.assert_array_equal(
+            np.asarray(gamma_L), np.asarray(reference(key, L, W, p))
+        )
+        for index, length in enumerate(lengths):
+            np.testing.assert_array_equal(
+                np.asarray(gamma_prefixes[index]),
+                np.asarray(reference(key, length, W, p)),
+            )
+
+    def test_batched_recorded_prefixes_match_separate_runs(self):
+        from src.tmm import make_tmm_fns
+        M, E, W, p = 4, 3.1, 0.0, 0.5
+        lengths = (101, 200, 301)
+        L = 400
+        keys = jax.random.split(jax.random.PRNGKey(31), 3)
+        _, reference_batched = make_tmm_fns(
+            M, "sc", E=E, qr_interval=2, positive_modes=True,
+        )
+        _, recorded = make_tmm_fns(
+            M, "sc", E=E, qr_interval=2, positive_modes=True,
+            record_lengths=lengths,
+        )
+        gamma_L, gamma_prefixes = recorded(keys, L, W, p)
+        np.testing.assert_array_equal(
+            np.asarray(gamma_L), np.asarray(reference_batched(keys, L, W, p))
+        )
+        for index, length in enumerate(lengths):
+            np.testing.assert_array_equal(
+                np.asarray(gamma_prefixes[:, index, :]),
+                np.asarray(reference_batched(keys, length, W, p)),
+            )
+
+    def test_invalid_record_lengths(self):
+        from src.tmm import make_tmm_fns
+        with pytest.raises(ValueError):
+            make_tmm_fns(4, "sc", record_lengths=(200, 100))
+        with pytest.raises(ValueError):
+            make_tmm_fns(4, "sc", record_lengths=(100, 100))
+        with pytest.raises(ValueError):
+            make_tmm_fns(4, "sc", burn_in=10, record_lengths=(10,))
+
+
+class TestSparseTransfer:
+    @pytest.mark.parametrize("lattice,M,E", [
+        ("sc", 7, 3.1),
+        ("bcc", 7, 4.13),
+        ("bcc", 15, 4.13),
+        ("bcc", 8, 4.13),
+    ])
+    def test_sparse_apply_matches_dense_block(self, lattice, M, E):
+        from src.lattice import make_upper_left_apply_fn, make_upper_left_fn
+        rng = np.random.default_rng(123)
+        N = M * M
+        disorder = jnp.asarray(rng.uniform(-1.0, 1.0, N))
+        mask = jnp.asarray(rng.random(N) > 0.2)
+        Q = jnp.asarray(rng.normal(size=(N, 13)))
+        dense = make_upper_left_fn(M, lattice, E=E, absent_energy=1e7)
+        sparse = make_upper_left_apply_fn(M, lattice, E=E, absent_energy=1e7)
+        expected = np.asarray(dense(disorder, mask) @ Q)
+        actual = np.asarray(sparse(disorder, mask, Q))
+        np.testing.assert_allclose(actual, expected, rtol=1e-9, atol=1e-8)
+
+
 # ---------------------------------------------------------------------------
 # FSS tests
 # ---------------------------------------------------------------------------

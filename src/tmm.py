@@ -54,7 +54,11 @@ import jax
 import jax.numpy as jnp
 
 from src.config import ABSENT_ENERGY
-from src.lattice import make_transfer_matrix_fn, make_upper_left_fn
+from src.lattice import (
+    make_transfer_matrix_fn,
+    make_upper_left_apply_fn,
+    make_upper_left_fn,
+)
 
 
 def mgs_qr(A: jnp.ndarray, reorthogonalize: bool = False) -> tuple[jnp.ndarray, jnp.ndarray]:
@@ -126,6 +130,8 @@ def make_tmm_fns(
     burn_in: int = 0,
     absent_energy: float = ABSENT_ENERGY,
     positive_modes: bool = False,
+    record_lengths: tuple[int, ...] | None = None,
+    transfer_application: str = "dense",
 ):
     """
     Factory: create JIT-compiled TMM functions for given (M, lattice, E, t).
@@ -143,6 +149,20 @@ def make_tmm_fns(
     arrays have shape ``(N,)`` / ``(B, N)`` instead of ``(2N,)`` / ``(B, 2N)``;
     the gamma_min index is N-1 in both representations.
 
+    If ``record_lengths`` is given, the returned functions instead return
+    ``(gamma_at_L, gamma_at_recorded_lengths)``.  The second array has shape
+    ``(n_record, ncols)`` (or ``(B, n_record, ncols)`` for the batched function)
+    and follows the order of ``record_lengths``.  One propagation to ``L`` is
+    shared by all requested prefixes.  Temporary QR factorizations at non-QR
+    boundaries reproduce the arithmetic of separate runs without changing the
+    continuing QR schedule.  Every recorded length must exceed ``burn_in`` and
+    not exceed the runtime ``L``.
+
+    ``transfer_application="sparse"`` applies the upper-left transfer block
+    with SC nearest-neighbor rolls or the analytic BCC Fourier eigenvalues
+    instead of a dense matrix multiplication.  It is algebraically exact but
+    not bitwise identical; it remains opt-in until benchmarked and validated.
+
     Returns
     -------
     tmm_single  : (key, L, W, p) -> (2N,) or (N,) Lyapunov exponents (descending)
@@ -154,6 +174,18 @@ def make_tmm_fns(
         raise ValueError("burn_in must be nonnegative")
     if burn_in % qr_interval != 0:
         raise ValueError("burn_in must be a multiple of qr_interval")
+    if record_lengths is not None:
+        record_lengths = tuple(int(length) for length in record_lengths)
+        if not record_lengths:
+            raise ValueError("record_lengths must be nonempty")
+        if len(set(record_lengths)) != len(record_lengths):
+            raise ValueError("record_lengths must not contain duplicates")
+        if record_lengths != tuple(sorted(record_lengths)):
+            raise ValueError("record_lengths must be in strictly increasing order")
+        if any(length <= burn_in for length in record_lengths):
+            raise ValueError("recorded lengths must exceed burn_in")
+    if transfer_application not in ("dense", "sparse"):
+        raise ValueError("transfer_application must be 'dense' or 'sparse'")
 
     N = M * M
     dim = 2 * N
@@ -162,6 +194,10 @@ def make_tmm_fns(
     build_A = (
         make_upper_left_fn(M, lattice, E, t, absent_energy=absent_energy)
         if positive_modes else None
+    )
+    build_A_apply = (
+        make_upper_left_apply_fn(M, lattice, E, t, absent_energy=absent_energy)
+        if transfer_application == "sparse" else None
     )
 
     # Probe the transfer matrix dtype once (at factory time, not inside JIT).
@@ -198,6 +234,34 @@ def make_tmm_fns(
     else:
         raise ValueError(f"Unknown qr_method: {qr_method}")
 
+    def disorder_at(n, key_dis, key_dil, W, p):
+        k_dis = jax.random.fold_in(key_dis, n)
+        k_dil = jax.random.fold_in(key_dil, n)
+        dis_slice = jax.random.uniform(k_dis, (N,), minval=-W / 2.0, maxval=W / 2.0)
+        mask_slice = jax.random.uniform(k_dil, (N,)) < p
+        return dis_slice, mask_slice
+
+    def transfer_at(n, key_dis, key_dil, W, p):
+        dis_slice, mask_slice = disorder_at(n, key_dis, key_dil, W, p)
+        return build_T(dis_slice, mask_slice)
+
+    def apply_slice(n, Q, key_dis, key_dil, W, p):
+        if positive_modes or transfer_application == "sparse":
+            dis_slice, mask_slice = disorder_at(n, key_dis, key_dil, W, p)
+            Q_top = Q[:N, :]
+            Q_bot = Q[N:, :]
+            if transfer_application == "sparse":
+                upper = build_A_apply(dis_slice, mask_slice, Q_top)
+            else:
+                A = build_A(dis_slice, mask_slice)
+                upper = A @ Q_top
+            return jnp.concatenate([upper - Q_bot, Q_top], axis=0)
+        return transfer_at(n, key_dis, key_dil, W, p) @ Q
+
+    def advance(n, Q, key_dis, key_dil, W, p):
+        Q, diag_r = _orthogonalize(apply_slice(n, Q, key_dis, key_dil, W, p))
+        return Q, diag_r
+
     def _tmm_core(key: jax.Array, L: int, W: float, p: float) -> jnp.ndarray:
         """
         Single TMM run. Returns all 2N Lyapunov exponents in descending order.
@@ -227,43 +291,19 @@ def make_tmm_fns(
             Q0 = jnp.eye(dim, dtype=_mat_dtype)
         log_norms0 = jnp.zeros(ncols, dtype=jnp.float64)
 
-        def disorder_at(n):
-            k_dis = jax.random.fold_in(key_dis, n)
-            k_dil = jax.random.fold_in(key_dil, n)
-            dis_slice = jax.random.uniform(k_dis, (N,), minval=-W / 2.0, maxval=W / 2.0)
-            mask_slice = jax.random.uniform(k_dil, (N,)) < p
-            return dis_slice, mask_slice
-
-        def transfer_at(n):
-            dis_slice, mask_slice = disorder_at(n)
-            return build_T(dis_slice, mask_slice)
-
-        def apply_slice(n, Q):
-            if positive_modes:
-                dis_slice, mask_slice = disorder_at(n)
-                A = build_A(dis_slice, mask_slice)
-                Q_top = Q[:N, :]
-                Q_bot = Q[N:, :]
-                return jnp.concatenate([A @ Q_top - Q_bot, Q_top], axis=0)
-            return transfer_at(n) @ Q
-
-        def advance(n, Q):
-            Q, diag_r = _orthogonalize(apply_slice(n, Q))
-            return Q, diag_r
-
         if qr_interval == 1:
             # fori_loop compiles as a plain while-loop; L is dynamic (not static),
             # so one kernel covers all bar lengths - no recompilation when L changes.
             def production(n, carry):
                 Q, log_norms = carry
-                Q, diag_r = advance(n, Q)
+                Q, diag_r = advance(n, Q, key_dis, key_dil, W, p)
                 return Q, log_norms + jnp.log(diag_r)
 
             if burn_in == 0:
                 _, log_norms = jax.lax.fori_loop(0, L, production, (Q0, log_norms0))
             else:
                 def warmup(n, Q):
-                    Q, _ = advance(n, Q)
+                    Q, _ = advance(n, Q, key_dis, key_dil, W, p)
                     return Q
 
                 Q_warm = jax.lax.fori_loop(0, burn_in, warmup, Q0)
@@ -283,7 +323,7 @@ def make_tmm_fns(
                 Q, log_norms = carry
                 product = Q
                 for offset in range(qr_interval):
-                    product = apply_slice(block * qr_interval + offset, product)
+                    product = apply_slice(block * qr_interval + offset, product, key_dis, key_dil, W, p)
                 Q, diag_r = _orthogonalize(product)
                 if record:
                     log_norms = log_norms + jnp.log(diag_r)
@@ -305,7 +345,7 @@ def make_tmm_fns(
                 product = Q
 
                 def body_remainder(offset, product):
-                    return apply_slice(n_blocks * qr_interval + offset, product)
+                    return apply_slice(n_blocks * qr_interval + offset, product, key_dis, key_dil, W, p)
 
                 product = jax.lax.fori_loop(0, remainder, body_remainder, product)
                 _, diag_r = _orthogonalize(product)
@@ -317,6 +357,125 @@ def make_tmm_fns(
 
         gamma = log_norms / (L - burn_in)
         return jnp.sort(gamma)[::-1]
+
+    if record_lengths is not None:
+        lengths_array = jnp.asarray(record_lengths, dtype=jnp.int32)
+        n_record = len(record_lengths)
+
+        def _tmm_core_lengths(
+            key: jax.Array, L: int, W: float, p: float
+        ) -> tuple[jnp.ndarray, jnp.ndarray]:
+            """Propagate once to L and record exact Lyapunov prefixes."""
+            W = jnp.float64(W)
+            p = jnp.float64(p)
+            key_dis, key_dil = jax.random.split(key)
+
+            if positive_modes:
+                Q0 = jnp.zeros((dim, ncols), dtype=_mat_dtype)
+                Q0 = Q0.at[:N, :].set(jnp.eye(N, dtype=_mat_dtype))
+            else:
+                Q0 = jnp.eye(dim, dtype=_mat_dtype)
+            log_norms0 = jnp.zeros(ncols, dtype=jnp.float64)
+
+            if qr_interval == 1:
+                if burn_in == 0:
+                    Q_warm = Q0
+                else:
+                    def warmup(n, Q):
+                        Q, _ = advance(n, Q, key_dis, key_dil, W, p)
+                        return Q
+
+                    Q_warm = jax.lax.fori_loop(0, burn_in, warmup, Q0)
+            else:
+                warm_blocks = burn_in // qr_interval
+
+                def warmup_block(block, Q):
+                    product = Q
+                    for offset in range(qr_interval):
+                        product = apply_slice(
+                            block * qr_interval + offset, product,
+                            key_dis, key_dil, W, p,
+                        )
+                    Q, _ = _orthogonalize(product)
+                    return Q
+
+                Q_warm = jax.lax.fori_loop(0, warm_blocks, warmup_block, Q0)
+
+            recorded0 = jnp.zeros((n_record, ncols), dtype=jnp.float64)
+            carry0 = (Q_warm, log_norms0, Q_warm, jnp.int32(0), recorded0)
+
+            def production(n, carry):
+                Q, log_norms, product, record_index, recorded = carry
+                product = apply_slice(n, product, key_dis, key_dil, W, p)
+                at_boundary = ((n + 1) % qr_interval == 0)
+
+                def boundary_step(_):
+                    Q_new, diag_r = _orthogonalize(product)
+                    return Q_new, log_norms + jnp.log(diag_r), Q_new
+
+                def interior_step(_):
+                    return Q, log_norms, product
+
+                Q, log_norms, product = jax.lax.cond(
+                    at_boundary, boundary_step, interior_step, operand=None
+                )
+
+                safe_index = jnp.minimum(record_index, n_record - 1)
+                should_record = (
+                    (record_index < n_record)
+                    & (n + 1 == lengths_array[safe_index])
+                )
+
+                def record_step(_):
+                    def boundary_record(_):
+                        gamma = log_norms / (n + 1 - burn_in)
+                        return jnp.sort(gamma)[::-1]
+
+                    def interior_record(_):
+                        # A separate run ending here would QR the partial
+                        # product.  Do that only for recording; the continuing
+                        # trajectory keeps its original QR schedule.
+                        _, diag_r = _orthogonalize(product)
+                        gamma = (log_norms + jnp.log(diag_r)) / (n + 1 - burn_in)
+                        return jnp.sort(gamma)[::-1]
+
+                    gamma_record = jax.lax.cond(
+                        at_boundary, boundary_record, interior_record, operand=None
+                    )
+                    return (
+                        recorded.at[safe_index].set(gamma_record),
+                        record_index + 1,
+                    )
+
+                def no_record(_):
+                    return recorded, record_index
+
+                recorded, record_index = jax.lax.cond(
+                    should_record, record_step, no_record, operand=None
+                )
+                return Q, log_norms, product, record_index, recorded
+
+            _, log_norms, product, _, recorded = jax.lax.fori_loop(
+                burn_in, L, production, carry0
+            )
+            remainder = L % qr_interval
+
+            def finish_remainder(_):
+                _, diag_r = _orthogonalize(product)
+                return log_norms + jnp.log(diag_r)
+
+            log_norms = jax.lax.cond(
+                remainder > 0, finish_remainder,
+                lambda _: log_norms, operand=None,
+            )
+            gamma = jnp.sort(log_norms / (L - burn_in))[::-1]
+            return gamma, recorded
+
+        tmm_single = jax.jit(_tmm_core_lengths)
+        tmm_batched = jax.jit(
+            jax.vmap(_tmm_core_lengths, in_axes=(0, None, None, None))
+        )
+        return tmm_single, tmm_batched
 
     # L is no longer static: fori_loop accepts a dynamic upper bound.
     # One compiled kernel handles any L value - no recompilation between

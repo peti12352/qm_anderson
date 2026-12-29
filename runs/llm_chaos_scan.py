@@ -57,6 +57,7 @@ def _config_hash(args: argparse.Namespace, M: int, x_index: int) -> str:
         "qr_interval": args.qr_interval, "burn_in": args.burn_in,
         "absent_energy": args.absent_energy,
         "positive_modes": bool(args.positive_modes),
+        "transfer_application": args.transfer_application,
         "grid": _grid(args),
     }
     digest.update(json.dumps(payload, sort_keys=True).encode())
@@ -147,6 +148,8 @@ def main() -> None:
                         help="vacancy regulator for dilution; validated production value is 1e7")
     parser.add_argument("--positive-modes", action="store_true",
                         help="propagate only the N positive Lyapunov modes (exact for production QR paths)")
+    parser.add_argument("--transfer-application", choices=["dense", "sparse"], default="dense",
+                        help="dense matrix multiply or exact sparse/FFT transfer application")
     parser.add_argument("--values", default=None, help="comma-separated p or W grid")
     parser.add_argument("--minimum", type=float, default=None)
     parser.add_argument("--maximum", type=float, default=None)
@@ -197,6 +200,7 @@ def main() -> None:
         "qr_method": args.qr_method, "qr_interval": args.qr_interval,
         "burn_in": args.burn_in, "absent_energy": args.absent_energy,
         "positive_modes": bool(args.positive_modes),
+        "transfer_application": args.transfer_application,
         "output": str(args.output),
         "completed": [],
     }
@@ -211,6 +215,7 @@ def main() -> None:
             qr_interval=args.qr_interval, burn_in=args.burn_in,
             absent_energy=args.absent_energy,
             positive_modes=args.positive_modes,
+            transfer_application=args.transfer_application,
         )
         base_key = jax.random.PRNGKey(args.seed)
 
@@ -301,6 +306,7 @@ def main() -> None:
         "qr_interval": args.qr_interval, "burn_in": args.burn_in,
         "absent_energy": args.absent_energy,
         "positive_modes": bool(args.positive_modes),
+        "transfer_application": args.transfer_application,
         "spectrum_columns": "M^2" if args.positive_modes else "2*M^2",
         "code_commit": manifest["code_commit"], "host": manifest["host"],
         "config_hash": _config_hash(args, complete_M[0], 0),

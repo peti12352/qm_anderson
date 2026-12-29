@@ -240,3 +240,75 @@ def make_upper_left_fn(
 
     return _upper_left_bcc
 
+
+def make_upper_left_apply_fn(
+    M: int,
+    lattice: str,
+    E: float = 0.0,
+    t: float = 1.0,
+    absent_energy: float = ABSENT_ENERGY,
+):
+    """Return ``apply(disorder, mask, Q) -> A @ Q`` without forming ``A``.
+
+    SC uses the four in-plane nearest-neighbor rolls.  Untwisted BCC uses the
+    analytic two-dimensional Fourier eigenvalues of the static coupling
+    matrix.  The twisted complex BCC path falls back to the validated dense
+    inverse.  This is an algebraic optimization only; callers must validate
+    the floating-point difference before production use.
+    """
+    if lattice not in ("sc", "bcc"):
+        raise ValueError(f"lattice must be 'sc' or 'bcc', got {lattice}")
+    N = M * M
+
+    if lattice == "sc":
+        @jax.jit
+        def _apply_sc(
+            disorder: jnp.ndarray, mask: jnp.ndarray, Q: jnp.ndarray
+        ) -> jnp.ndarray:
+            eps = jnp.where(mask, disorder, absent_energy)
+            Q_grid = Q.reshape(M, M, -1)
+            mask_grid = mask.reshape(M, M, 1)
+            neighbors = (
+                jnp.roll(Q_grid, 1, axis=0) * jnp.roll(mask_grid, 1, axis=0)
+                + jnp.roll(Q_grid, -1, axis=0) * jnp.roll(mask_grid, -1, axis=0)
+                + jnp.roll(Q_grid, 1, axis=1) * jnp.roll(mask_grid, 1, axis=1)
+                + jnp.roll(Q_grid, -1, axis=1) * jnp.roll(mask_grid, -1, axis=1)
+            )
+            neighbors = mask_grid * neighbors
+            return (eps - E)[:, None] * Q / t - neighbors.reshape(N, -1)
+
+        return _apply_sc
+
+    twisted = _needs_twisted_bc(M)
+    matrix_dtype = jnp.complex128 if twisted else jnp.float64
+    if twisted:
+        V_np = _bcc_coupling_matrix(M, t, twisted=True)
+        V_inv = jnp.array(np.linalg.inv(V_np))
+
+        @jax.jit
+        def _apply_bcc_twisted(
+            disorder: jnp.ndarray, mask: jnp.ndarray, Q: jnp.ndarray
+        ) -> jnp.ndarray:
+            eps = jnp.where(mask, disorder, absent_energy).astype(matrix_dtype)
+            return V_inv @ ((E - eps)[:, None] * Q)
+
+        return _apply_bcc_twisted
+
+    k = 2.0 * jnp.pi * jnp.arange(M, dtype=jnp.float64) / M
+    eigenvalues = -4.0 * t * jnp.cos(k)[:, None] * jnp.cos(k)[None, :]
+    inverse_eigenvalues = (1.0 / eigenvalues)[:, : M // 2 + 1]
+
+    @jax.jit
+    def _apply_bcc_real(
+        disorder: jnp.ndarray, mask: jnp.ndarray, Q: jnp.ndarray
+    ) -> jnp.ndarray:
+        eps = jnp.where(mask, disorder, absent_energy)
+        scaled = (E - eps)[:, None] * Q
+        transformed = jnp.fft.rfft2(scaled.reshape(M, M, -1), axes=(0, 1))
+        transformed = transformed * inverse_eigenvalues[:, :, None]
+        return jnp.fft.irfft2(
+            transformed, s=(M, M), axes=(0, 1)
+        ).reshape(N, -1)
+
+    return _apply_bcc_real
+
