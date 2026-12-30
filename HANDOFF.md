@@ -86,6 +86,11 @@ data/checkpoints are ignored by git and preserved on servers/local `data/`.
   `results/fullqr_controls.log`. Runs full-QR E=3.1 M=9,11,13,15 pilot at
   p=0.50,0.60,0.70,0.80, then full-QR E=4.13 M=13/M=15 controls. BCC E=3.1
   production must use `qr_interval=1`.
+- Fixed long queue: `scripts/run_spark_66h_queue.sh 1582796`, log
+  `results/spark_66h_queue.log`. After the low-p full-QR pilot it runs
+  full-QR E=4.13 M=15 production, full-QR E=3.1 M=15 production, an E=5.5
+  all-width pilot, and E=5.5 M=15 production. Estimated >75h including
+  current controls.
 
 ### Tesla T4
 
@@ -99,6 +104,10 @@ data/checkpoints are ignored by git and preserved on servers/local `data/`.
   queued with `qr_interval=1` after the full-QR pilot identifies the crossing.
 - Queued after E=4.13: `scripts/run_x11_e413_fullqr_controls.sh 1827699`,
   log `results/x11_e413_fullqr_controls.log`, for M=9/M=11 full-QR spot checks.
+- Fixed long queue: `scripts/run_x11_66h_queue.sh 1853164`, log
+  `results/x11_66h_queue.log`. Runs full-QR E=3.1 M=9,11,13 production,
+  full-QR E=4.13 M=13 production, an E=5.5 M=9,11,13 pilot, and E=5.5 M=13
+  production. Estimated >90h including the current E=4.13 run.
 
 ## Analysis and handoff rules
 

@@ -28,6 +28,8 @@ on servers; see `HANDOFF.md` for analysis rules.
   p=0.50,0.60,0.70,0.80, followed by full-QR E=4.13 M=13/M=15 controls.
   Log `results/fullqr_controls.log`. This was prompted by a large M=15 E=3.1
   two-step/full-QR discrepancy at p=0.60; E=3.1 production must use full QR.
+- Fixed long queue: `scripts/run_spark_66h_queue.sh 1582796`, log
+  `results/spark_66h_queue.log`; >75h estimated including current controls.
 - Data-driven retarget: M9-M15 pilot crossing is near p=0.714; the old
   p=0.45..0.55 fine grid was therefore superseded for production. Points above
   p~0.85 in the M15 extension pilot show loss of positivity and are excluded.
@@ -40,9 +42,13 @@ on servers; see `HANDOFF.md` for analysis rules.
   see `results/sc_matched_M8M10M12M14_production.json`.
 - Active: BCC dilution E=4.13 M=9,11,13 fine production. M=9 is complete;
   M=11 is running. Log `results/x11_post_m14_bcc.log`.
-- Held: BCC E=3.1 production queue was stopped before launch because the
-  p=0.25..0.45 pilot showed no stable crossing. Queue it after the Spark
-  p=0.50..0.80 extension pilot is analyzed.
+- Held: BCC E=3.1 production queue was stopped before launch. The
+  two-step pilot is unreliable (see Spark note), so E=3.1 production will use
+  `qr_interval=1`.
+- Queued after E=4.13: `scripts/run_x11_e413_fullqr_controls.sh 1827699`,
+  log `results/x11_e413_fullqr_controls.log`, for M=9/M=11 full-QR spot checks.
+- Fixed long queue: `scripts/run_x11_66h_queue.sh 1853164`, log
+  `results/x11_66h_queue.log`; >90h estimated including the current E=4.13 run.
 
 ## Local preserved HDF5
 
