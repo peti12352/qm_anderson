@@ -85,36 +85,30 @@ data/checkpoints are ignored by git and preserved on servers/local `data/`.
   before any point completed because it was substantially slower; its log is
   preserved as `results/spark_bcc_m15_fine_batch50_aborted.log`.
 - Queued after M=15 E=4.13: `scripts/run_spark_bcc_e31_setup_b.sh 679154`
-  (PID in `results/spark_bcc_e31_setup_b.pid`, log
-  `results/spark_bcc_e31_setup_b.log`). It first runs a larger-width BCC E=3.1
-  pilot at M=9,11,13,15, N=100, p=0.25..0.45, then M=15 broad production at
-  N=200 on the same grid. Outputs are
-  `data/bcc_dilution_E3.1_large_width_pilot.h5` and
-  `data/bcc_dilution_E3.1_production.h5`.
+  completed the larger-width BCC E=3.1 pilot. Its p=0.25..0.45 curves showed
+  no stable adjacent-width crossing, so M=15 production was stopped after one
+  saved point and replaced by a p=0.50..0.80 extension pilot
+  (`results/bcc_e31_extension_pilot.log`). The T4 E=3.1 queue was also held
+  pending this diagnostic.
 
 ### Tesla T4
 
-- Active: SC dilution E=3.1 M=14 production, L=20000, N=500, batch=25,
-  qr_interval=2, `--positive-modes`, PID `1804845`, log
-  `results/x11_optimized_campaign.log`. Points p=0.48..0.515 complete;
-  ~3.2-3.4 h/point, ~5 points remaining (~16-17 h). Superseded old wrapper
-  `1802744` was stopped after checkpointing; M=14 child continues normally.
-- Queued: `scripts/run_x11_post_m14_bcc.sh 1804845` (PID monitored in
-  `results/x11_post_m14_bcc.pid`, log `results/x11_post_m14_bcc.log`). After
-  M=14 finishes it runs BCC dilution E=4.13 M=9,11,13, L=20000, N=500,
-  batch=50, qr_interval=2, `--positive-modes --key-mode matched`,
-  matched field 16x16, p=0.67..0.76, output
-  `data/bcc_dilution_E4.13_production.h5`.
-- Queued after BCC E=4.13: `scripts/run_x11_bcc_e31_setup_b.sh 1827699`
-  (PID in `results/x11_bcc_e31_setup_b.pid`, log
-  `results/x11_bcc_e31_setup_b.log`). Runs BCC E=3.1 M=9,11,13, N=500,
-  p=0.25..0.45, output `data/bcc_dilution_E3.1_production.h5`.
+- Completed: SC dilution E=3.1 M=14 production; HDF5 local as
+  `data/sc_dilution_E3p1_M14_production.h5`. Matched M8/10/12/14 analysis is in
+  `results/sc_matched_M8M10M12M14_production.json`.
+- Active: BCC dilution E=4.13 M=9,11,13 fine production, log
+  `results/x11_post_m14_bcc.log`. M=9 is complete; M=11 is running.
+- Held: the BCC E=3.1 production queue was stopped before launch because the
+  p=0.25..0.45 pilot showed no stable crossing. Queue it after the Spark
+  p=0.50..0.80 extension pilot is analyzed.
 
 ## Analysis and handoff rules
 
-- Pull HDF5 with `python scripts/pull_h5.py HOST REMOTE LOCAL` when scp stalls.
-- For partial checkpoints use `scripts/assemble_checkpoints.py` on pulled
-  manifest + npz files, then pass the interim HDF5 explicitly to analyzers.
+- Pull HDF5 with `python scripts/pull_h5.py HOST REMOTE LOCAL`; for npz or
+  other files use `python scripts/pull_file.py HOST REMOTE LOCAL` when scp
+  stalls. For partial checkpoints use `scripts/assemble_checkpoints.py
+  --allow-missing` on pulled manifest + npz files, then pass the interim HDF5
+  explicitly to analyzers.
 - Combine BCC fine-grid HDF5 files with
   `analysis/analyze_bcc_dilution.py --input ... --bootstrap 200
   --crossing-bootstrap 200 --output results/bcc_dilution_E4p13_production.json`.
