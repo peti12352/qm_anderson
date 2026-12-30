@@ -24,10 +24,10 @@ on servers; see `HANDOFF.md` for analysis rules.
   p=0.45..0.55 (N=200); M9/M15 extension pilots p=0.60..0.95 (N=50).
 - Completed: BCC dilution E=4.13 M=15 fine production, p=0.67..0.76;
   HDF5 local as `data/bcc_dilution_E4.13_M15_production.h5`.
-- Active: BCC E=3.1 extension pilot M=9,11,13,15, N=50, p=0.50..0.80,
-  log `results/bcc_e31_extension_pilot.log`. The earlier p=0.25..0.45
-  larger-width pilot is complete but showed no stable adjacent-width crossing;
-  M=15 production was stopped after one saved point pending this extension.
+- Active: full-QR BCC E=3.1 all-width pilot M=9,11,13,15, N=50,
+  p=0.50,0.60,0.70,0.80, followed by full-QR E=4.13 M=13/M=15 controls.
+  Log `results/fullqr_controls.log`. This was prompted by a large M=15 E=3.1
+  two-step/full-QR discrepancy at p=0.60; E=3.1 production must use full QR.
 - Data-driven retarget: M9-M15 pilot crossing is near p=0.714; the old
   p=0.45..0.55 fine grid was therefore superseded for production. Points above
   p~0.85 in the M15 extension pilot show loss of positivity and are excluded.

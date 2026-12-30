@@ -185,6 +185,13 @@ Two additional QR accelerations were prototyped and rejected: blocked one-pass G
   production uses matched keys and paired bootstrap. Legacy paths and old
   checkpoint hashes are unchanged.
 - Benchmark records: `results/optimization_benchmarks_spark/`.
+- Critical 2026-12-30 finding: two-step QR is not reliable for BCC E=3.1 at
+  larger widths. At M=15, p=0.60, N=50, full QR gives `Lambda~11.27` versus
+  `~1.88` for two-step; at p=0.80 the two agree. M=9 full-QR controls are also
+  systematically below the two-step pilot by roughly 10-20%. All BCC E=3.1
+  production must therefore use `qr_interval=1`; the existing two-step E=3.1
+  pilots are retained only as diagnostics. Full-QR all-width pilots and
+  selected E=4.13 controls are queued.
 
 ## 8. Literature consistency (2026-12-29)
 

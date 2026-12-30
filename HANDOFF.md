@@ -76,20 +76,16 @@ data/checkpoints are ignored by git and preserved on servers/local `data/`.
 
 - Finished: BCC Anderson M=11/M=13, BCC dilution E=4.13 M=15 broad p=0.45..0.55,
   M9/M15 extension pilots p=0.60..0.95.
-- Active: `scripts/run_spark_bcc_m15_fine.sh`, log
-  `results/spark_bcc_m15_fine.log`, PID file `results/spark_bcc_m15_fine.pid`.
-  BCC dilution E=4.13 M=15, L=20000, N=200, batch=10, qr_interval=2,
-  `--positive-modes --key-mode matched`, matched field 16x16,
-  p=0.67..0.76 (10 points), output `data/bcc_dilution_E4.13_production.h5`.
-  First point started 17:52 UTC. A batch-50/max-field-32 attempt was stopped
-  before any point completed because it was substantially slower; its log is
-  preserved as `results/spark_bcc_m15_fine_batch50_aborted.log`.
-- Queued after M=15 E=4.13: `scripts/run_spark_bcc_e31_setup_b.sh 679154`
-  completed the larger-width BCC E=3.1 pilot. Its p=0.25..0.45 curves showed
-  no stable adjacent-width crossing, so M=15 production was stopped after one
-  saved point and replaced by a p=0.50..0.80 extension pilot
-  (`results/bcc_e31_extension_pilot.log`). The T4 E=3.1 queue was also held
-  pending this diagnostic.
+- Completed: BCC dilution E=4.13 M=15 fine production; HDF5 local as
+  `data/bcc_dilution_E4.13_M15_production.h5`.
+- Completed diagnostics: BCC E=3.1 two-step pilots are not reliable for
+  production. M=15 p=0.60 differs by about 6x between full and two-step QR;
+  M=9 full-QR controls are 10-20% below the two-step pilot. Existing E=3.1
+  two-step files are retained as diagnostics only.
+- Active: `scripts/run_spark_fullqr_controls.sh 1488941`, log
+  `results/fullqr_controls.log`. Runs full-QR E=3.1 M=9,11,13,15 pilot at
+  p=0.50,0.60,0.70,0.80, then full-QR E=4.13 M=13/M=15 controls. BCC E=3.1
+  production must use `qr_interval=1`.
 
 ### Tesla T4
 
@@ -98,9 +94,11 @@ data/checkpoints are ignored by git and preserved on servers/local `data/`.
   `results/sc_matched_M8M10M12M14_production.json`.
 - Active: BCC dilution E=4.13 M=9,11,13 fine production, log
   `results/x11_post_m14_bcc.log`. M=9 is complete; M=11 is running.
-- Held: the BCC E=3.1 production queue was stopped before launch because the
-  p=0.25..0.45 pilot showed no stable crossing. Queue it after the Spark
-  p=0.50..0.80 extension pilot is analyzed.
+- Held: the BCC E=3.1 production queue was stopped before launch. The
+  two-step pilot is unreliable (see Spark note), so E=3.1 production will be
+  queued with `qr_interval=1` after the full-QR pilot identifies the crossing.
+- Queued after E=4.13: `scripts/run_x11_e413_fullqr_controls.sh 1827699`,
+  log `results/x11_e413_fullqr_controls.log`, for M=9/M=11 full-QR spot checks.
 
 ## Analysis and handoff rules
 
