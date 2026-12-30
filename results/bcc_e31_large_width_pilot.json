@@ -1,0 +1,388 @@
+{
+  "title": "BCC dilution combined production analysis",
+  "generated_utc": "2026-12-30T14:27:35.444843+00:00",
+  "energy": 3.1,
+  "inputs": [
+    {
+      "path": "data\\bcc_dilution_E3.1_large_width_pilot.h5",
+      "widths_present": [
+        9,
+        11,
+        13,
+        15
+      ],
+      "widths_used": [
+        9,
+        11,
+        13,
+        15
+      ],
+      "p_grid": [
+        0.25,
+        0.275,
+        0.3,
+        0.325,
+        0.35,
+        0.375,
+        0.4,
+        0.425,
+        0.45
+      ],
+      "points_used": {
+        "9": 9,
+        "11": 9,
+        "13": 9,
+        "15": 9
+      },
+      "n_real_by_width": {
+        "9": 100,
+        "11": 100,
+        "13": 100,
+        "15": 100
+      },
+      "metadata": {
+        "lattice": "bcc",
+        "run_type": "dilution",
+        "E": 3.1,
+        "W": 0.0,
+        "t": 1.0,
+        "L": 20000,
+        "n_real": 100,
+        "seed": 20261227,
+        "batch_size": 25,
+        "qr_method": "auto",
+        "qr_interval": 2,
+        "absent_energy": 10000000.0,
+        "burn_in": 0,
+        "positive_modes": true,
+        "code_commit": "ced13a252e96c1f2d2f42dabd941a680000db104",
+        "config_hash": "f482f4a268f0fc71ae848d03a6f4f9eb23c10f80cafa1b78b1813d72544f7691",
+        "host": "spark-d5eb",
+        "started_utc": "2026-12-30T06:00:33.215195+00:00",
+        "finished_utc": "2026-12-30T13:05:49.543675+00:00"
+      }
+    }
+  ],
+  "merge_warnings": [],
+  "settings": {
+    "widths": [
+      9,
+      11,
+      13,
+      15
+    ],
+    "windows": [
+      [
+        0.25,
+        0.45
+      ]
+    ],
+    "poly_orders": [
+      2
+    ],
+    "y_irrel": 2.8,
+    "n_corrections": 1,
+    "fit_y_irrel": false,
+    "nu_guess": 1.57,
+    "xc_guess": null,
+    "bootstrap": 100,
+    "crossing_bootstrap": 100,
+    "seed": 20261227,
+    "classical_bcc_pc": 0.2459615
+  },
+  "crossing_window": [
+    0.25,
+    0.45
+  ],
+  "crossings": [
+    {
+      "M1": 9,
+      "M2": 13,
+      "x": 0.2536393659809431,
+      "bracket": [
+        0.25,
+        0.275
+      ],
+      "n_shared_points": 9,
+      "kind": "sign_change",
+      "lambda_M1_left": 0.13031065181813808,
+      "lambda_M2_left": 0.13228743670842674,
+      "lambda_M1_right": 0.18464304168123002,
+      "lambda_M2_right": 0.17304064203333444,
+      "delta_lambda_left": -0.0019767848902886576,
+      "delta_lambda_right": 0.011602399647895584,
+      "delta_from_reference": 0.0076778659809431105,
+      "bootstrap": {
+        "n_requested": 100,
+        "n_valid": 100,
+        "bootstrap_mode": "paired",
+        "std": 0.0002748620713773656,
+        "ci68": [
+          0.25338760997258214,
+          0.25389970523562977
+        ],
+        "ci95": [
+          0.25306802596572536,
+          0.2541650164704026
+        ]
+      }
+    }
+  ],
+  "crossing_pair_status": [
+    {
+      "M1": 9,
+      "M2": 11,
+      "n_shared_points": 9,
+      "n_crossings": 0,
+      "status": "no_sign_change_in_window"
+    },
+    {
+      "M1": 9,
+      "M2": 13,
+      "n_shared_points": 9,
+      "n_crossings": 1,
+      "status": "crossing_found"
+    },
+    {
+      "M1": 9,
+      "M2": 15,
+      "n_shared_points": 9,
+      "n_crossings": 0,
+      "status": "no_sign_change_in_window"
+    },
+    {
+      "M1": 11,
+      "M2": 13,
+      "n_shared_points": 9,
+      "n_crossings": 0,
+      "status": "no_sign_change_in_window"
+    },
+    {
+      "M1": 11,
+      "M2": 15,
+      "n_shared_points": 9,
+      "n_crossings": 0,
+      "status": "no_sign_change_in_window"
+    },
+    {
+      "M1": 13,
+      "M2": 15,
+      "n_shared_points": 9,
+      "n_crossings": 0,
+      "status": "no_sign_change_in_window"
+    }
+  ],
+  "adjacent_width_drift": {
+    "selected_adjacent_crossings": [],
+    "drifts": []
+  },
+  "fits": [
+    {
+      "width_set": [
+        9,
+        11,
+        13,
+        15
+      ],
+      "poly_order": 2,
+      "y_irrel": 2.8,
+      "n_corrections": 1,
+      "n_widths": 4,
+      "n_data": 36,
+      "n_params": 6,
+      "window": [
+        0.25,
+        0.45
+      ],
+      "status": "ok",
+      "bootstrap_mode": "paired",
+      "x_c_guess": 0.2536393659809431,
+      "x_c": 0.44999999999999996,
+      "nu": 0.5000000000000002,
+      "b": -52.39898120755034,
+      "b_err": 0.10440713174847131,
+      "coeffs": [
+        0.5055904253192153,
+        0.006833010206961407,
+        3.1011507443346544e-05
+      ],
+      "chi2": 2075280.1667733404,
+      "dof": 30,
+      "chi2_dof": 69176.00555911135,
+      "converged": true,
+      "at_window_boundary": true,
+      "bootstrap": {
+        "method": "raw_realization (independent per point)",
+        "requested": 100,
+        "seed": 20266109,
+        "x_c_std": 2.7895403077993543e-16,
+        "nu_std": 0.0,
+        "b": -52.39898120755034,
+        "b_err": 0.10440713174847131,
+        "x_c_interval_68": [
+          0.44999999999999996,
+          0.44999999999999996
+        ],
+        "nu_interval_68": [
+          0.5000000000000001,
+          0.5000000000000001
+        ],
+        "x_c_interval_95": [
+          0.44999999999999996,
+          0.44999999999999996
+        ],
+        "nu_interval_95": [
+          0.5000000000000001,
+          0.5000000000000001
+        ],
+        "corr_x_c_nu": NaN
+      },
+      "warnings": [
+        "VP FSS chi2/dof=69176.006; model/window may be inadequate"
+      ],
+      "caveats": [
+        "Fitted x_c lies on the selected window boundary.",
+        "chi2/dof > 5 suggests an inadequate model or fit window."
+      ]
+    },
+    {
+      "width_set": [
+        9,
+        11,
+        13
+      ],
+      "poly_order": 2,
+      "y_irrel": 2.8,
+      "n_corrections": 1,
+      "n_widths": 3,
+      "n_data": 27,
+      "n_params": 6,
+      "window": [
+        0.25,
+        0.45
+      ],
+      "status": "ok",
+      "bootstrap_mode": "paired",
+      "x_c_guess": 0.2536393659809431,
+      "x_c": 0.44999999999999996,
+      "nu": 1.1598647219975333,
+      "b": -44.824088726984904,
+      "b_err": 0.3080413220087437,
+      "coeffs": [
+        0.8304673454546262,
+        0.2881576813984368,
+        0.03083614034677811
+      ],
+      "chi2": 595793.2149322779,
+      "dof": 21,
+      "chi2_dof": 28371.105472965613,
+      "converged": true,
+      "at_window_boundary": true,
+      "bootstrap": {
+        "method": "raw_realization (independent per point)",
+        "requested": 100,
+        "seed": 20264594,
+        "x_c_std": 2.7895403077993543e-16,
+        "nu_std": 0.005563769976236128,
+        "b": -44.824088726984904,
+        "b_err": 0.3080413220087437,
+        "x_c_interval_68": [
+          0.44999999999999996,
+          0.44999999999999996
+        ],
+        "nu_interval_68": [
+          1.1552514778644332,
+          1.1659408344605897
+        ],
+        "x_c_interval_95": [
+          0.44999999999999996,
+          0.44999999999999996
+        ],
+        "nu_interval_95": [
+          1.149157938841734,
+          1.1705697680457035
+        ],
+        "corr_x_c_nu": 1.7648432493423046e-14
+      },
+      "warnings": [
+        "VP FSS chi2/dof=28371.105; model/window may be inadequate"
+      ],
+      "caveats": [
+        "Fitted x_c lies on the selected window boundary.",
+        "chi2/dof > 5 suggests an inadequate model or fit window."
+      ]
+    },
+    {
+      "width_set": [
+        9,
+        11
+      ],
+      "poly_order": 2,
+      "y_irrel": 2.8,
+      "n_corrections": 1,
+      "n_widths": 2,
+      "n_data": 18,
+      "n_params": 6,
+      "window": [
+        0.25,
+        0.45
+      ],
+      "status": "ok",
+      "bootstrap_mode": "paired",
+      "x_c_guess": 0.35,
+      "x_c": 0.3367081675944445,
+      "nu": 2.9999999999999996,
+      "b": -13.760614440321463,
+      "b_err": 0.2197039053661134,
+      "coeffs": [
+        0.4840675633564465,
+        1.0254922427342943,
+        0.7874426981516705
+      ],
+      "chi2": 21589.308238558377,
+      "dof": 12,
+      "chi2_dof": 1799.1090198798647,
+      "converged": true,
+      "at_window_boundary": false,
+      "bootstrap": {
+        "method": "raw_realization (independent per point)",
+        "requested": 100,
+        "seed": 20263281,
+        "x_c_std": 0.0012501064861442058,
+        "nu_std": 2.0743378858907925e-15,
+        "b": -13.760614440321463,
+        "b_err": 0.2197039053661134,
+        "x_c_interval_68": [
+          0.3352528174382791,
+          0.3379338773693131
+        ],
+        "nu_interval_68": [
+          2.9999999999999996,
+          2.9999999999999996
+        ],
+        "x_c_interval_95": [
+          0.3342239446726402,
+          0.33880731364602423
+        ],
+        "nu_interval_95": [
+          2.9999999999999996,
+          2.9999999999999996
+        ],
+        "corr_x_c_nu": -0.0057849848937143655
+      },
+      "warnings": [
+        "VP FSS chi2/dof=1799.109; model/window may be inadequate"
+      ],
+      "caveats": [
+        "Two-width fit: p_q, nu, and the correction amplitude trade off; not an asymptotic determination.",
+        "chi2/dof > 5 suggests an inadequate model or fit window."
+      ]
+    }
+  ],
+  "caveats": [
+    "Merged inputs must come from the same energy; duplicates at the same (M, p) are rejected.",
+    "Crossings are linear interpolations of raw-realization mean Lambda_M curves on the common grid.",
+    "Raw-realization crossing and FSS bootstrap intervals are conditional on the fixed window and ansatz; they do not include regulator, length, QR, or model systematics.",
+    "Fitted p_q values over finite widths/windows are finite-size constraints, not an asymptotic threshold by themselves."
+  ]
+}

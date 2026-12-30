@@ -26,6 +26,8 @@ def main() -> None:
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--M", type=int, default=None,
                         help="width to assemble (default: the only manifest width)")
+    parser.add_argument("--allow-missing", action="store_true",
+                        help="skip manifest entries whose checkpoints are not local yet")
     args = parser.parse_args()
 
     manifest_path = args.checkpoint_dir / "manifest.json"
@@ -50,6 +52,8 @@ def main() -> None:
         if x in points:
             raise ValueError(f"duplicate completed point M={M}, p/W={x}")
         path = args.checkpoint_dir / Path(item["checkpoint"]).name
+        if not path.exists() and args.allow_missing:
+            continue
         with np.load(path) as data:
             if "config_hash" not in data:
                 raise ValueError(f"{path}: missing config_hash")

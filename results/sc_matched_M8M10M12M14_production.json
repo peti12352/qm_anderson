@@ -1,0 +1,671 @@
+{
+  "title": "SC dilution E=3.1 size-convergence analysis",
+  "reference": {
+    "name": "Ujfalusi-Varga PRB 90, 174203 (2014), Table II",
+    "p_q": 0.50628,
+    "literature_interval": [
+      0.50606,
+      0.50647
+    ]
+  },
+  "input_inventory": {
+    "inputs": [
+      {
+        "path": "data\\sc_dilution_E3p1_M16.h5",
+        "exists": false,
+        "role": "optional"
+      },
+      {
+        "path": "data\\sc_dilution_M8_matched_controls.h5",
+        "exists": true,
+        "role": "optional",
+        "widths_present": [
+          8
+        ],
+        "widths_loaded": [
+          8
+        ],
+        "new_widths_loaded": [
+          8
+        ],
+        "metadata": {
+          "E": 3.1,
+          "L": 20000,
+          "M_list": [
+            8
+          ],
+          "W": 0.0,
+          "absent_energy": 10000000.0,
+          "batch_size": 25,
+          "burn_in": 0,
+          "code_commit": "4e52bfc8fda3dc70ba39cea8bebd2cbed8bb0810",
+          "config_hash": "bb1adbc779be4f9b3dec3ee2f69e9ae8b5bcdfd5b3acfd89b4182ef073168a6a",
+          "finished_utc": "2026-12-28T09:22:13.180725+00:00",
+          "host": "x11",
+          "lattice": "sc",
+          "n_real": 100,
+          "qr_interval": 1,
+          "qr_method": "auto",
+          "run_type": "dilution",
+          "seed": 20261227,
+          "started_utc": "2026-12-28T08:45:33.479341+00:00",
+          "t": 1.0,
+          "x_values": [
+            0.5,
+            0.505,
+            0.51,
+            0.515
+          ]
+        }
+      },
+      {
+        "path": "data\\sc_dilution_M10_matched_controls.h5",
+        "exists": true,
+        "role": "optional",
+        "widths_present": [
+          10
+        ],
+        "widths_loaded": [
+          10
+        ],
+        "new_widths_loaded": [
+          10
+        ],
+        "metadata": {
+          "E": 3.1,
+          "L": 20000,
+          "M_list": [
+            10
+          ],
+          "W": 0.0,
+          "absent_energy": 10000000.0,
+          "batch_size": 25,
+          "burn_in": 0,
+          "code_commit": "4e52bfc8fda3dc70ba39cea8bebd2cbed8bb0810",
+          "config_hash": "31fe0d0c5ed90a04f6374c40831474d73ecab8884c52ea2d40ff74d7f34a763c",
+          "finished_utc": "2026-12-28T12:18:21.178456+00:00",
+          "host": "x11",
+          "lattice": "sc",
+          "n_real": 100,
+          "qr_interval": 1,
+          "qr_method": "auto",
+          "run_type": "dilution",
+          "seed": 20261227,
+          "started_utc": "2026-12-28T09:22:14.634020+00:00",
+          "t": 1.0,
+          "x_values": [
+            0.5,
+            0.505,
+            0.51,
+            0.515
+          ]
+        }
+      },
+      {
+        "path": "data\\sc_dilution_M12_matched_controls.h5",
+        "exists": true,
+        "role": "optional",
+        "widths_present": [
+          12
+        ],
+        "widths_loaded": [
+          12
+        ],
+        "new_widths_loaded": [
+          12
+        ],
+        "metadata": {
+          "E": 3.1,
+          "L": 20000,
+          "M_list": [
+            12
+          ],
+          "W": 0.0,
+          "absent_energy": 10000000.0,
+          "batch_size": 25,
+          "burn_in": 0,
+          "code_commit": "7a7b64b77728987b869578498f7f351423143953",
+          "config_hash": "5bf60a418c6824d80204a522d3d9cf67f64fbfa3a1a81201c6fa964809944b46",
+          "finished_utc": "2026-12-28T17:23:00.811731+00:00",
+          "host": "x11",
+          "lattice": "sc",
+          "n_real": 100,
+          "positive_modes": true,
+          "qr_interval": 1,
+          "qr_method": "auto",
+          "run_type": "dilution",
+          "seed": 20261227,
+          "spectrum_columns": "M^2",
+          "started_utc": "2026-12-28T15:47:56.997275+00:00",
+          "t": 1.0,
+          "x_values": [
+            0.5,
+            0.505,
+            0.51,
+            0.515
+          ]
+        }
+      },
+      {
+        "path": "data\\sc_dilution_E3p1_M14_production.h5",
+        "exists": true,
+        "role": "optional",
+        "widths_present": [
+          14
+        ],
+        "widths_loaded": [
+          14
+        ],
+        "new_widths_loaded": [
+          14
+        ],
+        "metadata": {
+          "E": 3.1,
+          "L": 20000,
+          "M_list": [
+            14
+          ],
+          "W": 0.0,
+          "absent_energy": 10000000.0,
+          "batch_size": 25,
+          "burn_in": 0,
+          "code_commit": "aaf96cce1571d5ff0064970e390b3f0e8e19f9e1",
+          "config_hash": "220beac998604d3aa900f78859f40cac951adb8f1273fd2d2f84d2227463b5b0",
+          "finished_utc": "2026-12-30T12:21:49.701722+00:00",
+          "host": "x11",
+          "lattice": "sc",
+          "n_real": 500,
+          "positive_modes": true,
+          "qr_interval": 2,
+          "qr_method": "auto",
+          "run_type": "dilution",
+          "seed": 20261227,
+          "spectrum_columns": "M^2",
+          "started_utc": "2026-12-28T17:23:02.376292+00:00",
+          "t": 1.0,
+          "x_values": [
+            0.48,
+            0.485,
+            0.49,
+            0.495,
+            0.5,
+            0.505,
+            0.51,
+            0.515,
+            0.52,
+            0.525,
+            0.53,
+            0.535,
+            0.54
+          ]
+        }
+      }
+    ],
+    "widths_loaded": [
+      8,
+      10,
+      12,
+      14
+    ],
+    "excluded_widths_present": [],
+    "exclusion_reason": "M=4 and M=6 are excluded from precision crossings and FSS because the vacancy regulator is not converged at those widths.",
+    "duplicate_policy": "Inputs are considered in archived-then-optional order. Identical duplicate (M,p) rows are ignored; conflicting duplicates keep the earlier input and produce a warning. Unique p points for an existing width are merged.",
+    "merge_warnings": [],
+    "jax_import_shim_used": false
+  },
+  "crossing_window": [
+    0.5,
+    0.515
+  ],
+  "crossings": [
+    {
+      "M1": 10,
+      "M2": 12,
+      "x": 0.5010732033361498,
+      "bracket": [
+        0.5,
+        0.505
+      ],
+      "delta_from_reference": -0.005206796663850155,
+      "n_shared_points": 4,
+      "lambda_M1_left": 0.512974814629056,
+      "lambda_M2_left": 0.5120395073015304,
+      "lambda_M1_right": 0.5441791320879897,
+      "lambda_M2_right": 0.5476013742388375,
+      "delta_lambda_left": 0.0009353073275256696,
+      "delta_lambda_right": -0.003422242150847743,
+      "L_M1": 20000,
+      "L_M2": 20000,
+      "source_M1": "data\\sc_dilution_M10_matched_controls.h5",
+      "source_M2": "data\\sc_dilution_M12_matched_controls.h5",
+      "bootstrap": {
+        "n_requested": 200,
+        "n_valid": 200,
+        "std": 0.0017505356350925665,
+        "ci68": [
+          0.4997620437569586,
+          0.5021855386337939
+        ],
+        "ci95": [
+          0.49784411438961135,
+          0.5044469494737138
+        ]
+      }
+    },
+    {
+      "M1": 10,
+      "M2": 14,
+      "x": 0.502266333356392,
+      "bracket": [
+        0.5,
+        0.505
+      ],
+      "delta_from_reference": -0.004013666643607916,
+      "n_shared_points": 4,
+      "lambda_M1_left": 0.512974814629056,
+      "lambda_M2_left": 0.5092345659753205,
+      "lambda_M1_right": 0.5441791320879897,
+      "lambda_M2_right": 0.5486906453455952,
+      "delta_lambda_left": 0.0037402486537355673,
+      "delta_lambda_right": -0.0045115132576054595,
+      "L_M1": 20000,
+      "L_M2": 20000,
+      "source_M1": "data\\sc_dilution_M10_matched_controls.h5",
+      "source_M2": "data\\sc_dilution_E3p1_M14_production.h5",
+      "bootstrap": {
+        "n_requested": 200,
+        "n_valid": 200,
+        "std": 0.00045329895226142573,
+        "ci68": [
+          0.5017969340817805,
+          0.5026949844247682
+        ],
+        "ci95": [
+          0.5013392212175154,
+          0.5031866557887658
+        ]
+      }
+    },
+    {
+      "M1": 12,
+      "M2": 14,
+      "x": 0.5036014231047898,
+      "bracket": [
+        0.5,
+        0.505
+      ],
+      "delta_from_reference": -0.0026785768952101163,
+      "n_shared_points": 4,
+      "lambda_M1_left": 0.5120395073015304,
+      "lambda_M2_left": 0.5092345659753205,
+      "lambda_M1_right": 0.5476013742388375,
+      "lambda_M2_right": 0.5486906453455952,
+      "delta_lambda_left": 0.0028049413262098977,
+      "delta_lambda_right": -0.0010892711067577165,
+      "L_M1": 20000,
+      "L_M2": 20000,
+      "source_M1": "data\\sc_dilution_M12_matched_controls.h5",
+      "source_M2": "data\\sc_dilution_E3p1_M14_production.h5",
+      "bootstrap": {
+        "n_requested": 200,
+        "n_valid": 200,
+        "std": 0.010967071956723768,
+        "ci68": [
+          0.5025660580940615,
+          0.504966234126018
+        ],
+        "ci95": [
+          0.5012807724726002,
+          0.5081959883564121
+        ]
+      }
+    }
+  ],
+  "crossing_pair_status": [
+    {
+      "M1": 8,
+      "M2": 10,
+      "n_shared_points": 4,
+      "n_crossings": 0,
+      "status": "no_sign_change_in_window"
+    },
+    {
+      "M1": 8,
+      "M2": 12,
+      "n_shared_points": 4,
+      "n_crossings": 0,
+      "status": "no_sign_change_in_window"
+    },
+    {
+      "M1": 8,
+      "M2": 14,
+      "n_shared_points": 4,
+      "n_crossings": 0,
+      "status": "no_sign_change_in_window"
+    },
+    {
+      "M1": 10,
+      "M2": 12,
+      "n_shared_points": 4,
+      "n_crossings": 1,
+      "status": "crossing_found"
+    },
+    {
+      "M1": 10,
+      "M2": 14,
+      "n_shared_points": 4,
+      "n_crossings": 1,
+      "status": "crossing_found"
+    },
+    {
+      "M1": 12,
+      "M2": 14,
+      "n_shared_points": 4,
+      "n_crossings": 1,
+      "status": "crossing_found"
+    }
+  ],
+  "adjacent_width_drift": {
+    "selected_adjacent_crossings": [
+      {
+        "M1": 10,
+        "M2": 12,
+        "x": 0.5010732033361498,
+        "bracket": [
+          0.5,
+          0.505
+        ],
+        "delta_from_reference": -0.005206796663850155,
+        "n_candidate_crossings": 1,
+        "selection_rule": "largest absolute secant slope; literature value not used for branch selection"
+      },
+      {
+        "M1": 12,
+        "M2": 14,
+        "x": 0.5036014231047898,
+        "bracket": [
+          0.5,
+          0.505
+        ],
+        "delta_from_reference": -0.0026785768952101163,
+        "n_candidate_crossings": 1,
+        "selection_rule": "largest absolute secant slope; literature value not used for branch selection"
+      }
+    ],
+    "drifts": [
+      {
+        "from_pair": [
+          10,
+          12
+        ],
+        "to_pair": [
+          12,
+          14
+        ],
+        "from_x": 0.5010732033361498,
+        "to_x": 0.5036014231047898,
+        "delta_x": 0.0025282197686400387,
+        "delta_M_eff": 2.013986013986015,
+        "slope_per_M": 0.0012553313434566851
+      }
+    ]
+  },
+  "fss_settings": {
+    "y_irrel": 2.8,
+    "y_fitted": false,
+    "poly_orders": [
+      2,
+      3
+    ],
+    "windows": [
+      [
+        0.5,
+        0.515
+      ]
+    ],
+    "n_corrections": 1,
+    "bootstrap": 200,
+    "crossing_bootstrap": 200,
+    "seed": 20261227
+  },
+  "fits": [
+    {
+      "width_set": "M8_10_12_14",
+      "widths": [
+        8,
+        10,
+        12,
+        14
+      ],
+      "window": [
+        0.5,
+        0.515
+      ],
+      "poly_order": 2,
+      "y_irrel": 2.8,
+      "y_fitted": false,
+      "n_data": 16,
+      "n_data_by_width": {
+        "8": 4,
+        "10": 4,
+        "12": 4,
+        "14": 4
+      },
+      "n_realizations_by_width": {
+        "8": [
+          100
+        ],
+        "10": [
+          100
+        ],
+        "12": [
+          100
+        ],
+        "14": [
+          500
+        ]
+      },
+      "n_params": 6,
+      "dof": 10,
+      "chi2": 9.055877924690678,
+      "chi2_dof": 0.9055877924690678,
+      "converged": true,
+      "x_c": 0.5112479514623307,
+      "nu": 1.4526579143625948,
+      "b": -15.377179988083698,
+      "b_err": 0.9412880296840775,
+      "polynomial_coefficients": [
+        0.6123396381494882,
+        0.7467010811599022,
+        0.39446048934825595
+      ],
+      "bootstrap": {
+        "n_requested": 200,
+        "method": "independent nonparametric resampling of raw Lambda_M realizations at each (M,p); central standard errors kept as weights",
+        "x_c": {
+          "n_valid": 200,
+          "std": 0.0007348568146387873,
+          "ci68": [
+            0.510567104119443,
+            0.5119327696723621
+          ],
+          "ci95": [
+            0.5099085591421065,
+            0.5126529025488279
+          ],
+          "fraction_near_xc_bound": 0.0
+        },
+        "nu": {
+          "n_valid": 200,
+          "std": 0.055981897385785635,
+          "ci68": [
+            1.4019616812757458,
+            1.5091569681080679
+          ],
+          "ci95": [
+            1.349279512583148,
+            1.5640684521342956
+          ]
+        },
+        "b_std": 0.9412880296840775,
+        "error": null
+      },
+      "reference_comparison": {
+        "name": "Ujfalusi-Varga PRB 90, 174203 (2014), Table II",
+        "p_q": 0.50628,
+        "delta_x_c": 0.004967951462330755,
+        "delta_over_bootstrap_std": 6.7604346361987675,
+        "bootstrap_ci95": [
+          0.5099085591421065,
+          0.5126529025488279
+        ],
+        "bootstrap_ci95_contains_reference": false
+      },
+      "lengths_in_fit": [
+        20000
+      ],
+      "mixed_lengths": false,
+      "warnings": [],
+      "scope": "finite_size_pilot_constraint",
+      "asymptotic_claim": false
+    },
+    {
+      "width_set": "M8_10_12_14",
+      "widths": [
+        8,
+        10,
+        12,
+        14
+      ],
+      "window": [
+        0.5,
+        0.515
+      ],
+      "poly_order": 3,
+      "y_irrel": 2.8,
+      "y_fitted": false,
+      "n_data": 16,
+      "n_data_by_width": {
+        "8": 4,
+        "10": 4,
+        "12": 4,
+        "14": 4
+      },
+      "n_realizations_by_width": {
+        "8": [
+          100
+        ],
+        "10": [
+          100
+        ],
+        "12": [
+          100
+        ],
+        "14": [
+          500
+        ]
+      },
+      "n_params": 7,
+      "dof": 9,
+      "chi2": 6.62405176732613,
+      "chi2_dof": 0.7360057519251256,
+      "converged": true,
+      "x_c": 0.5112352967123139,
+      "nu": 1.404009182821039,
+      "b": -15.49143383966699,
+      "b_err": 0.9128346021844488,
+      "polynomial_coefficients": [
+        0.6128497934118787,
+        0.7043115500612372,
+        0.06363396384094654,
+        -2.0140546309555045
+      ],
+      "bootstrap": {
+        "n_requested": 200,
+        "method": "independent nonparametric resampling of raw Lambda_M realizations at each (M,p); central standard errors kept as weights",
+        "x_c": {
+          "n_valid": 200,
+          "std": 0.0007464129591485581,
+          "ci68": [
+            0.5104467066889462,
+            0.5118895058591626
+          ],
+          "ci95": [
+            0.5098577837840256,
+            0.5126112095652281
+          ],
+          "fraction_near_xc_bound": 0.0
+        },
+        "nu": {
+          "n_valid": 200,
+          "std": 0.061087280283226054,
+          "ci68": [
+            1.346231297424854,
+            1.4707216654270443
+          ],
+          "ci95": [
+            1.2963043347628433,
+            1.5263007227401746
+          ]
+        },
+        "b_std": 0.9128346021844488,
+        "error": null
+      },
+      "reference_comparison": {
+        "name": "Ujfalusi-Varga PRB 90, 174203 (2014), Table II",
+        "p_q": 0.50628,
+        "delta_x_c": 0.0049552967123139835,
+        "delta_over_bootstrap_std": 6.6388138785352115,
+        "bootstrap_ci95": [
+          0.5098577837840256,
+          0.5126112095652281
+        ],
+        "bootstrap_ci95_contains_reference": false
+      },
+      "lengths_in_fit": [
+        20000
+      ],
+      "mixed_lengths": false,
+      "warnings": [],
+      "scope": "finite_size_pilot_constraint",
+      "asymptotic_claim": false
+    }
+  ],
+  "skipped_fits": [],
+  "fit_summary_by_width_set": {
+    "M8_10_12_14": {
+      "n_fits": 2,
+      "x_c_min": 0.5112352967123139,
+      "x_c_max": 0.5112479514623307,
+      "x_c_median": 0.5112416240873223,
+      "delta_from_reference_min": 0.0049552967123139835,
+      "delta_from_reference_max": 0.004967951462330755,
+      "n_bootstrap_ci95_contains_reference": 0,
+      "n_bootstrap_ci95_excludes_reference": 2,
+      "all_central_fits_converged": true,
+      "max_chi2_dof": 0.9055877924690678
+    }
+  },
+  "largest_width_stability": [],
+  "readiness": {
+    "status": "ready_archived_smoke_test_passed",
+    "message": "Larger-width data were loaded and combined with the archived widths. Check crossing drift, matched-window fit shifts, mixed lengths, and bootstrap intervals before making any asymptotic statement.",
+    "archived_M8_10_12_complete": true,
+    "larger_widths_loaded": [
+      14
+    ],
+    "missing_M14": false,
+    "missing_M16": true,
+    "n_converged_fits": 2,
+    "n_total_fits": 2,
+    "jax_import_shim_used": false
+  },
+  "caveats": [
+    "M=4 and M=6 are excluded from all precision crossings and FSS fits because the vacancy regulator is not converged there.",
+    "The reported x_c and nu values are finite-size pilot constraints over the listed widths and windows, not asymptotic threshold determinations.",
+    "The irrelevant exponent y=2.8 is fixed, not fitted; polynomial-order and window spread are model/systematic diagnostics, not bootstrap errors.",
+    "Raw-realization bootstrap intervals quantify sampling uncertainty conditional on the chosen FSS ansatz and window; they do not include regulator, length, or model systematics.",
+    "The Ujfalusi-Varga value p_q=0.50628 is a literature comparison, not a fit constraint or proof of universality.",
+    "All loaded data use L=20000; length convergence is a separate gate and is not established by this script."
+  ]
+}

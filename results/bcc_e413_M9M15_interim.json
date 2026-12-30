@@ -1,0 +1,271 @@
+{
+  "title": "BCC dilution combined production analysis",
+  "generated_utc": "2026-12-30T15:56:33.265658+00:00",
+  "energy": 4.13,
+  "inputs": [
+    {
+      "path": "data\\bcc_dilution_E4.13_M9_interim.h5",
+      "widths_present": [
+        9
+      ],
+      "widths_used": [
+        9
+      ],
+      "p_grid": [
+        0.67,
+        0.68,
+        0.69,
+        0.7,
+        0.71,
+        0.72,
+        0.73,
+        0.74
+      ],
+      "points_used": {
+        "9": 8
+      },
+      "n_real_by_width": {
+        "9": 500
+      },
+      "metadata": {
+        "lattice": "bcc",
+        "run_type": "dilution",
+        "E": 4.13,
+        "W": 0.0,
+        "L": 20000,
+        "n_real": 500,
+        "seed": 20261227,
+        "batch_size": 50,
+        "qr_method": "auto",
+        "qr_interval": 2,
+        "absent_energy": 10000000.0,
+        "burn_in": 0,
+        "positive_modes": true,
+        "code_commit": "ced13a252e96c1f2d2f42dabd941a680000db104",
+        "host": "x11",
+        "started_utc": "2026-12-30T12:22:11.179184+00:00"
+      }
+    },
+    {
+      "path": "data\\bcc_dilution_E4.13_M15_production.h5",
+      "widths_present": [
+        15
+      ],
+      "widths_used": [
+        15
+      ],
+      "p_grid": [
+        0.67,
+        0.68,
+        0.69,
+        0.7,
+        0.71,
+        0.72,
+        0.73,
+        0.74,
+        0.75,
+        0.76
+      ],
+      "points_used": {
+        "15": 10
+      },
+      "n_real_by_width": {
+        "15": 200
+      },
+      "metadata": {
+        "lattice": "bcc",
+        "run_type": "dilution",
+        "E": 4.13,
+        "W": 0.0,
+        "t": 1.0,
+        "L": 20000,
+        "n_real": 200,
+        "seed": 20261227,
+        "batch_size": 10,
+        "qr_method": "auto",
+        "qr_interval": 2,
+        "absent_energy": 10000000.0,
+        "burn_in": 0,
+        "positive_modes": true,
+        "code_commit": "cd2b472853fd0a77059f1696d6d7ca79f8bf3b78",
+        "config_hash": "1d47cd661563aea9078e8cd594d05cc19907a6914b87efd6d8a7fe6dd5387efd",
+        "host": "spark-d5eb",
+        "started_utc": "2026-12-29T17:52:12.532450+00:00",
+        "finished_utc": "2026-12-30T06:00:28.918406+00:00"
+      }
+    }
+  ],
+  "merge_warnings": [],
+  "settings": {
+    "widths": [
+      9,
+      15
+    ],
+    "windows": [
+      [
+        0.67,
+        0.76
+      ]
+    ],
+    "poly_orders": [
+      2
+    ],
+    "y_irrel": 2.8,
+    "n_corrections": 1,
+    "fit_y_irrel": false,
+    "nu_guess": 1.57,
+    "xc_guess": null,
+    "bootstrap": 200,
+    "crossing_bootstrap": 200,
+    "seed": 20261227,
+    "classical_bcc_pc": 0.2459615
+  },
+  "crossing_window": [
+    0.67,
+    0.76
+  ],
+  "crossings": [
+    {
+      "M1": 9,
+      "M2": 15,
+      "x": 0.7203674234862808,
+      "bracket": [
+        0.72,
+        0.73
+      ],
+      "n_shared_points": 8,
+      "kind": "sign_change",
+      "lambda_M1_left": 10.814175826209889,
+      "lambda_M2_left": 10.763403021906797,
+      "lambda_M1_right": 11.81886477658478,
+      "lambda_M2_right": 13.149952582691437,
+      "delta_lambda_left": 0.050772804303091945,
+      "delta_lambda_right": -1.3310878061066571,
+      "delta_from_reference": 0.4744059234862808,
+      "bootstrap": {
+        "n_requested": 200,
+        "n_valid": 200,
+        "bootstrap_mode": "independent",
+        "std": 0.0005610480150804206,
+        "ci68": [
+          0.7196882087762372,
+          0.7208159985869617
+        ],
+        "ci95": [
+          0.7191049185415618,
+          0.7213592317457483
+        ]
+      }
+    }
+  ],
+  "crossing_pair_status": [
+    {
+      "M1": 9,
+      "M2": 15,
+      "n_shared_points": 8,
+      "n_crossings": 1,
+      "status": "crossing_found"
+    }
+  ],
+  "adjacent_width_drift": {
+    "selected_adjacent_crossings": [
+      {
+        "M1": 9,
+        "M2": 15,
+        "x": 0.7203674234862808,
+        "bracket": [
+          0.72,
+          0.73
+        ],
+        "n_candidate_crossings": 1,
+        "selection_rule": "largest absolute secant slope; reference not used",
+        "bootstrap": {
+          "n_requested": 200,
+          "n_valid": 200,
+          "bootstrap_mode": "independent",
+          "std": 0.0005610480150804206,
+          "ci68": [
+            0.7196882087762372,
+            0.7208159985869617
+          ],
+          "ci95": [
+            0.7191049185415618,
+            0.7213592317457483
+          ]
+        }
+      }
+    ],
+    "drifts": []
+  },
+  "fits": [
+    {
+      "width_set": [
+        9,
+        15
+      ],
+      "poly_order": 2,
+      "y_irrel": 2.8,
+      "n_corrections": 1,
+      "n_widths": 2,
+      "n_data": 18,
+      "n_params": 6,
+      "window": [
+        0.67,
+        0.76
+      ],
+      "status": "ok",
+      "bootstrap_mode": "independent",
+      "x_c_guess": 0.7203674234862808,
+      "x_c": 0.7055067623637059,
+      "nu": 0.7329115265876487,
+      "b": 876.4137089527969,
+      "b_err": 263.9524013011219,
+      "coeffs": [
+        7.780272684568154,
+        2.856514314372815,
+        0.3860712755598722
+      ],
+      "chi2": 18.91241370404171,
+      "dof": 12,
+      "chi2_dof": 1.5760344753368092,
+      "converged": true,
+      "at_window_boundary": false,
+      "bootstrap": {
+        "method": "raw_realization (independent per point)",
+        "requested": 200,
+        "seed": 20263685,
+        "x_c_std": 0.005328727630972036,
+        "nu_std": 0.04769022122071558,
+        "b": 876.4137089527969,
+        "b_err": 263.9524013011219,
+        "x_c_interval_68": [
+          0.7004880309257898,
+          0.7109476362473515
+        ],
+        "nu_interval_68": [
+          0.6859587813134755,
+          0.7831257260113692
+        ],
+        "x_c_interval_95": [
+          0.6951577680747375,
+          0.7151974488948571
+        ],
+        "nu_interval_95": [
+          0.6482556761945165,
+          0.8292281073423394
+        ],
+        "corr_x_c_nu": -0.9822957573901153
+      },
+      "warnings": [],
+      "caveats": [
+        "Two-width fit: p_q, nu, and the correction amplitude trade off; not an asymptotic determination."
+      ]
+    }
+  ],
+  "caveats": [
+    "Merged inputs must come from the same energy; duplicates at the same (M, p) are rejected.",
+    "Crossings are linear interpolations of raw-realization mean Lambda_M curves on the common grid.",
+    "Raw-realization crossing and FSS bootstrap intervals are conditional on the fixed window and ansatz; they do not include regulator, length, QR, or model systematics.",
+    "Fitted p_q values over finite widths/windows are finite-size constraints, not an asymptotic threshold by themselves."
+  ]
+}
